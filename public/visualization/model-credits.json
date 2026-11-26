@@ -1,0 +1,484 @@
+{
+  "version": 1,
+  "convention": "Metres, +Y up, grounded Y=0, horizontally centered, front +Z and back -Z.",
+  "models": {
+    "sofa": {
+      "url": "/visualization/models/sofa.glb",
+      "bounds": {
+        "min": [
+          -1.0942215323448181,
+          -0.00004503970619170253,
+          -0.5114579412772504
+        ],
+        "max": [
+          1.0942215323448181,
+          0.7875631983529361,
+          0.5114579412772504
+        ],
+        "size": [
+          2.1884430646896362,
+          0.7876082380591278,
+          1.0229158825545008
+        ]
+      },
+      "triangles": 4196,
+      "originalTriangles": 4196,
+      "bytes": 1412820,
+      "sha256": "9ed2d4e0d466f1eeb2e6112115ceb290e9f32f3ed4b07d2e3cf1353bf89c547f",
+      "source": {
+        "name": "Glam Velvet Sofa",
+        "url": "https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/GlamVelvetSofa",
+        "author": "Eric Chadwick",
+        "copyright": "© 2021 Wayfair, LLC",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "modifications": "Removed sample lighting and material variants; selected champagne upholstery; centered, grounded, simplified and compressed geometry; resized and KTX2-compressed textures."
+      },
+      "orientation": {
+        "front": "+Z",
+        "up": "+Y",
+        "authoredYaw": 0
+      },
+      "textures": [
+        {
+          "name": "",
+          "width": 512,
+          "height": 512,
+          "type": "data",
+          "encoding": "ETC1S"
+        },
+        {
+          "name": "",
+          "width": 1024,
+          "height": 1024,
+          "type": "normal",
+          "encoding": "UASTC"
+        }
+      ],
+      "extensionsRequired": [
+        "EXT_meshopt_compression",
+        "KHR_mesh_quantization",
+        "KHR_texture_basisu",
+        "KHR_texture_transform"
+      ],
+      "normalizedBoundsBeforeQuantization": {
+        "min": [
+          -1.0942215323448181,
+          0,
+          -0.5114142894744873
+        ],
+        "max": [
+          1.0942215323448181,
+          0.7875414796253608,
+          0.5114142894744873
+        ]
+      }
+    },
+    "armchair": {
+      "url": "/visualization/models/armchair.glb",
+      "bounds": {
+        "min": [
+          -0.4101615832889224,
+          0,
+          -0.4932583628250624
+        ],
+        "max": [
+          0.4101615832889224,
+          1.0228520567470696,
+          0.4932583628250624
+        ],
+        "size": [
+          0.8203231665778448,
+          1.0228520567470696,
+          0.9865167256501248
+        ]
+      },
+      "triangles": 8916,
+      "originalTriangles": 8916,
+      "bytes": 584876,
+      "sha256": "06a5e1ccb6ea35075a86965004c20e637616df0ac8c8f800d73884f01e864997",
+      "source": {
+        "name": "Modern Arm Chair 01",
+        "url": "https://polyhaven.com/a/modern_arm_chair_01",
+        "author": "Vibrant Nordic",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://polyhaven.com/license",
+        "modifications": "Centered and grounded, simplified and compressed geometry; resized and KTX2-compressed textures."
+      },
+      "orientation": {
+        "front": "+Z",
+        "up": "+Y",
+        "authoredYaw": 0
+      },
+      "textures": [
+        {
+          "name": "modern_arm_chair_01_legs_nor_gl",
+          "width": 512,
+          "height": 512,
+          "type": "normal",
+          "encoding": "UASTC"
+        },
+        {
+          "name": "modern_arm_chair_01_legs_diff",
+          "width": 512,
+          "height": 512,
+          "type": "color",
+          "encoding": "ETC1S"
+        },
+        {
+          "name": "modern_arm_chair_01_legs_metal-modern_arm_chair_01_legs_rough",
+          "width": 512,
+          "height": 512,
+          "type": "data",
+          "encoding": "ETC1S"
+        },
+        {
+          "name": "modern_arm_chair_01_pillow_nor_gl",
+          "width": 512,
+          "height": 512,
+          "type": "normal",
+          "encoding": "UASTC"
+        },
+        {
+          "name": "modern_arm_chair_01_pillow_diff",
+          "width": 512,
+          "height": 512,
+          "type": "color",
+          "encoding": "ETC1S"
+        },
+        {
+          "name": "modern_arm_chair_01_pillow_metal-modern_arm_chair_01_pillow_rough",
+          "width": 512,
+          "height": 512,
+          "type": "data",
+          "encoding": "ETC1S"
+        }
+      ],
+      "extensionsRequired": [
+        "EXT_meshopt_compression",
+        "KHR_mesh_quantization",
+        "KHR_texture_basisu"
+      ],
+      "normalizedBoundsBeforeQuantization": {
+        "min": [
+          -0.4101722091436386,
+          0,
+          -0.4932808429002762
+        ],
+        "max": [
+          0.4101722091436386,
+          1.0228520567470696,
+          0.4932808429002762
+        ]
+      }
+    },
+    "dining-chair": {
+      "url": "/visualization/models/dining-chair.glb",
+      "bounds": {
+        "min": [
+          -0.21679202066558498,
+          0,
+          -0.28821442440476414
+        ],
+        "max": [
+          0.21679202066558498,
+          0.973299190402031,
+          0.28821442440476414
+        ],
+        "size": [
+          0.43358404133116996,
+          0.973299190402031,
+          0.5764288488095283
+        ]
+      },
+      "triangles": 11499,
+      "originalTriangles": 22013,
+      "bytes": 391576,
+      "sha256": "dfc0998c5b69db77f4a2ce84a14ee6ffeb30f21b2a2f3c88c0747f0f0ccbdb2f",
+      "source": {
+        "name": "Dining Chair 02",
+        "url": "https://polyhaven.com/a/dining_chair_02",
+        "author": "James Ray Cock",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://polyhaven.com/license",
+        "modifications": "Centered and grounded, simplified and compressed geometry; resized and KTX2-compressed textures."
+      },
+      "orientation": {
+        "front": "+Z",
+        "up": "+Y",
+        "authoredYaw": 0
+      },
+      "textures": [
+        {
+          "name": "dining_chair_02_nor_gl.png",
+          "width": 512,
+          "height": 512,
+          "type": "normal",
+          "encoding": "UASTC"
+        },
+        {
+          "name": "dining_chair_02_diff.png",
+          "width": 512,
+          "height": 512,
+          "type": "color",
+          "encoding": "ETC1S"
+        },
+        {
+          "name": "dining_chair_02_metal-dining_chair_02_rough.png",
+          "width": 512,
+          "height": 512,
+          "type": "data",
+          "encoding": "ETC1S"
+        }
+      ],
+      "extensionsRequired": [
+        "EXT_meshopt_compression",
+        "KHR_mesh_quantization",
+        "KHR_texture_basisu"
+      ],
+      "normalizedBoundsBeforeQuantization": {
+        "min": [
+          -0.21678538620471954,
+          0,
+          -0.28821005672216415
+        ],
+        "max": [
+          0.21678538620471954,
+          0.973299190402031,
+          0.28821005672216415
+        ]
+      }
+    },
+    "coffee-table": {
+      "url": "/visualization/models/coffee-table.glb",
+      "bounds": {
+        "min": [
+          -0.6009150147438049,
+          0.0000010807782608868166,
+          -0.2999715230617518
+        ],
+        "max": [
+          0.6009150147438049,
+          0.38999890491662437,
+          0.2999715230617518
+        ],
+        "size": [
+          1.2018300294876099,
+          0.3899978241383635,
+          0.5999430461235036
+        ]
+      },
+      "triangles": 4504,
+      "originalTriangles": 4504,
+      "bytes": 248020,
+      "sha256": "2bbc054a4be04d2cf4304ad9655759b4b6680ddd7b1285edfc7af0693f9851b8",
+      "source": {
+        "name": "Modern Coffee Table 01",
+        "url": "https://polyhaven.com/a/modern_coffee_table_01",
+        "author": "Amin",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://polyhaven.com/license",
+        "modifications": "Centered and grounded, simplified and compressed geometry; resized and KTX2-compressed textures."
+      },
+      "orientation": {
+        "front": "+Z",
+        "up": "+Y",
+        "authoredYaw": 1.5707963267948966
+      },
+      "textures": [
+        {
+          "name": "modern_coffee_table_01_nor_gl",
+          "width": 512,
+          "height": 512,
+          "type": "normal",
+          "encoding": "UASTC"
+        },
+        {
+          "name": "modern_coffee_table_01_diff",
+          "width": 512,
+          "height": 512,
+          "type": "color",
+          "encoding": "ETC1S"
+        },
+        {
+          "name": "modern_coffee_table_01_rough",
+          "width": 512,
+          "height": 512,
+          "type": "data",
+          "encoding": "ETC1S"
+        }
+      ],
+      "extensionsRequired": [
+        "EXT_meshopt_compression",
+        "KHR_mesh_quantization",
+        "KHR_texture_basisu"
+      ],
+      "normalizedBoundsBeforeQuantization": {
+        "min": [
+          -0.6009150147438049,
+          0,
+          -0.30000001192092907
+        ],
+        "max": [
+          0.6009150147438049,
+          0.38999998569488525,
+          0.30000001192092907
+        ]
+      }
+    },
+    "sideboard": {
+      "url": "/visualization/models/sideboard.glb",
+      "bounds": {
+        "min": [
+          -1.220000147819519,
+          0.00002604488342627942,
+          -0.2600323811264846
+        ],
+        "max": [
+          1.220000147819519,
+          0.6801164620736279,
+          0.2600323811264846
+        ],
+        "size": [
+          2.440000295639038,
+          0.6800904171902016,
+          0.5200647622529692
+        ]
+      },
+      "triangles": 14959,
+      "originalTriangles": 24976,
+      "bytes": 441456,
+      "sha256": "5e115172b2e8e96b021a4dcc6e96a101e91f13d002783cd208ff1f3bb92d5ee6",
+      "source": {
+        "name": "Modern Wooden Cabinet",
+        "url": "https://polyhaven.com/a/modern_wooden_cabinet",
+        "author": "Patrik Pangerl",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://polyhaven.com/license",
+        "modifications": "Centered and grounded, simplified and compressed geometry; resized and KTX2-compressed textures."
+      },
+      "orientation": {
+        "front": "+Z",
+        "up": "+Y",
+        "authoredYaw": 0
+      },
+      "textures": [
+        {
+          "name": "modern_wooden_cabinet_nor_gl",
+          "width": 512,
+          "height": 512,
+          "type": "normal",
+          "encoding": "UASTC"
+        },
+        {
+          "name": "modern_wooden_cabinet_diff",
+          "width": 512,
+          "height": 512,
+          "type": "color",
+          "encoding": "ETC1S"
+        },
+        {
+          "name": "modern_wooden_cabinet_rough",
+          "width": 512,
+          "height": 512,
+          "type": "data",
+          "encoding": "ETC1S"
+        }
+      ],
+      "extensionsRequired": [
+        "EXT_meshopt_compression",
+        "KHR_mesh_quantization",
+        "KHR_texture_basisu"
+      ],
+      "normalizedBoundsBeforeQuantization": {
+        "min": [
+          -1.220000147819519,
+          0,
+          -0.26000000536441803
+        ],
+        "max": [
+          1.220000147819519,
+          0.6801425069570541,
+          0.26000000536441803
+        ]
+      }
+    },
+    "plant": {
+      "url": "/visualization/models/plant.glb",
+      "bounds": {
+        "min": [
+          -0.08394316211342812,
+          -0.000001394610487051584,
+          -0.09237571805715561
+        ],
+        "max": [
+          0.08394316211342812,
+          0.2674560864952714,
+          0.09237571433186531
+        ],
+        "size": [
+          0.16788632422685623,
+          0.26745748110575845,
+          0.18475143238902092
+        ]
+      },
+      "triangles": 8929,
+      "originalTriangles": 8929,
+      "bytes": 448812,
+      "sha256": "50d8b4704e5590f8b5fac84dd6540b2175676063cb97c938c1869ee0943662cf",
+      "source": {
+        "name": "Potted Plant 04",
+        "url": "https://polyhaven.com/a/potted_plant_04",
+        "author": "James Ray Cock",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://polyhaven.com/license",
+        "modifications": "Centered and grounded, simplified and compressed geometry; resized and KTX2-compressed textures."
+      },
+      "orientation": {
+        "front": "+Z",
+        "up": "+Y",
+        "authoredYaw": 0
+      },
+      "textures": [
+        {
+          "name": "potted_plant_04_nor_gl",
+          "width": 512,
+          "height": 512,
+          "type": "normal",
+          "encoding": "UASTC"
+        },
+        {
+          "name": "potted_plant_04_diff",
+          "width": 512,
+          "height": 512,
+          "type": "color",
+          "encoding": "ETC1S"
+        },
+        {
+          "name": "potted_plant_04_rough",
+          "width": 512,
+          "height": 512,
+          "type": "data",
+          "encoding": "ETC1S"
+        }
+      ],
+      "extensionsRequired": [
+        "EXT_meshopt_compression",
+        "KHR_mesh_quantization",
+        "KHR_texture_basisu"
+      ],
+      "normalizedBoundsBeforeQuantization": {
+        "min": [
+          -0.08394316211342812,
+          0,
+          -0.09237571433186531
+        ],
+        "max": [
+          0.08394316211342812,
+          0.2674576655845158,
+          0.09237571433186531
+        ]
+      }
+    }
+  }
+}

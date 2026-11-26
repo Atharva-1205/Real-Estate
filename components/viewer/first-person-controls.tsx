@@ -1,7 +1,7 @@
 'use client';
 import {useEffect,useMemo,useRef} from 'react';
 import {useFrame,useThree} from '@react-three/fiber';
-import {Euler,Vector3} from 'three';
+import {Euler,Vector3,Quaternion} from 'three';
 import type {Floor,Wall} from '@/types/property';
 import {furnitureColliders,moveWithCollision} from '@/lib/collision.mjs';
 import {doorColliders,doorKey,nearestDoor} from '@/lib/doors.mjs';
@@ -19,6 +19,7 @@ export function FirstPersonControls({floor,floorIndex,movement,motion,onNearby,o
   const obstacles=useMemo(()=>fixedObstacles(floor),[floor]);
   const surfaces=useMemo(()=>[...(floor.surfaces||[]),...(floor.platforms||[]).filter(p=>!p.elevation)],[floor]);
   const directions=useMemo(()=>({forward:new Vector3(),right:new Vector3(),desired:new Vector3()}),[]);
+  const lookTarget=useRef(new Quaternion()),lastRotation=useRef(new Quaternion()),looking=useRef(false);
   useEffect(()=>{
     const canvas=gl.domElement;
     const down=(e:KeyboardEvent)=>{
@@ -35,7 +36,8 @@ export function FirstPersonControls({floor,floorIndex,movement,motion,onNearby,o
       const locked=document.pointerLockElement===canvas,point=drag.current;if(!locked&&!point)return;
       const dx=locked?e.movementX:e.clientX-point!.x,dy=locked?e.movementY:e.clientY-point!.y;
       if(point){point.x=e.clientX;point.y=e.clientY;point.distance+=Math.abs(dx)+Math.abs(dy);if(point.distance<5)return;}
-      euler.current.setFromQuaternion(camera.quaternion);euler.current.y-=dx*.003;euler.current.x=Math.max(-1.2,Math.min(1.2,euler.current.x-dy*.003));camera.quaternion.setFromEuler(euler.current);
+      if(!looking.current)euler.current.setFromQuaternion(camera.quaternion);
+      euler.current.y-=dx*.003;euler.current.x=Math.max(-1.2,Math.min(1.2,euler.current.x-dy*.003));lookTarget.current.setFromEuler(euler.current);lastRotation.current.copy(camera.quaternion);looking.current=true;
     };
     const lock=()=>{if(matchMedia('(pointer:fine)').matches)canvas.requestPointerLock?.()?.catch?.(()=>{});};
     window.addEventListener('keydown',down);window.addEventListener('keyup',up);window.addEventListener('blur',clear);
@@ -44,6 +46,9 @@ export function FirstPersonControls({floor,floorIndex,movement,motion,onNearby,o
   },[camera,gl,floor,movement]);
   useFrame((_,dt)=>{
     const delta=Math.min(dt,.05),k=keys.current,m=movement.current;
+    // Room navigation/reset owns camera orientation; discard any previous drag target.
+    if(looking.current&&camera.quaternion.angleTo(lastRotation.current)>.001)looking.current=false;
+    if(looking.current){camera.quaternion.slerp(lookTarget.current,1-Math.exp(-delta*20));lastRotation.current.copy(camera.quaternion);if(camera.quaternion.angleTo(lookTarget.current)<.0001)looking.current=false;}
     const forward=Number(m.forward||k.has('w')||k.has('arrowup'))-Number(m.back||k.has('s')||k.has('arrowdown'));
     const side=Number(m.right||k.has('d')||k.has('arrowright'))-Number(m.left||k.has('a')||k.has('arrowleft'));
     camera.getWorldDirection(directions.forward);directions.forward.y=0;directions.forward.normalize();directions.right.set(-directions.forward.z,0,directions.forward.x);

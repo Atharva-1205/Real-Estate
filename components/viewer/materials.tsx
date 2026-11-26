@@ -1,51 +1,62 @@
 'use client';
 import {createContext,useContext,useEffect,useMemo} from 'react';
-import {CanvasTexture,MeshStandardMaterial,MeshBasicMaterial,RepeatWrapping,SRGBColorSpace} from 'three';
+import {useLoader,useThree} from '@react-three/fiber';
+import {KTX2Loader} from 'three/examples/jsm/loaders/KTX2Loader.js';
+import {MeshStandardMaterial,MeshPhysicalMaterial,MeshBasicMaterial,RepeatWrapping,SRGBColorSpace,NoColorSpace,TextureLoader,LinearFilter,Vector2,Plane,Vector3,type Material} from 'three';
+import manifest from '@/public/visualization/texture-credits.json';
+import type {Floor,ViewingMode} from '@/types/property';
+import {architecturalShading,lightingUrl} from './baked-lighting';
 
-function pattern(kind:string){
-  const canvas=document.createElement('canvas');canvas.width=canvas.height=256;
-  const c=canvas.getContext('2d')!;
-  const colors:Record<string,string>={wood:'#b28a61',stone:'#ddd3c1',tile:'#d2d0c4',bath:'#6f7974',outdoor:'#a9a392',plaster:'#eee9dd',fabric:'#c8c6b8'};
-  c.fillStyle=colors[kind]||colors.stone;c.fillRect(0,0,256,256);
-  // Deterministic grain: no downloaded textures, consistent scale in metres.
-  let seed=17;const rand=()=>{seed=(seed*16807)%2147483647;return seed/2147483647;};
-  for(let i=0;i<1600;i++){
-    c.fillStyle=`rgba(${kind==='wood'?'55,30,12':'70,65,52'},${rand()*.065})`;
-    const x=rand()*256,y=rand()*256;
-    c.fillRect(x,y,kind==='wood'?rand()*65+5:1,1);
-  }
-  if(kind==='wood'){
-    c.strokeStyle='#836341';c.lineWidth=1;
-    for(let y=0;y<256;y+=64){c.beginPath();c.moveTo(0,y);c.lineTo(256,y);c.stroke();const x=(y/64%2)*128+50;c.beginPath();c.moveTo(x,y);c.lineTo(x,y+64);c.stroke();}
-  }else if(!['plaster','fabric'].includes(kind)){
-    c.strokeStyle=kind==='bath'?'#555f59':'#b7b3a7';c.lineWidth=2;c.strokeRect(0,0,256,256);
-    if(kind==='stone'){c.strokeStyle='#b9b3a346';c.lineWidth=.7;for(let i=0;i<5;i++){c.beginPath();c.moveTo(rand()*256,0);c.bezierCurveTo(rand()*256,80,rand()*256,180,rand()*256,256);c.stroke();}}
-  }
-  const texture=new CanvasTexture(canvas);texture.wrapS=texture.wrapT=RepeatWrapping;texture.colorSpace=SRGBColorSpace;texture.anisotropy=4;return texture;
+const entries=Object.entries(manifest.materials);
+const urls=entries.flatMap(([,v])=>[v.maps.albedo,v.maps.normal,v.maps.orm]);
+function usePalette(floor:Floor,category:string,elevation:number,mode:ViewingMode){
+  const {gl}=useThree();
+  const textures=useLoader(KTX2Loader,urls,loader=>{loader.setTranscoderPath('/visualization/basis/').setWorkerLimit(2).detectSupport(gl);});
+  const bake=useLoader(TextureLoader,lightingUrl(floor));
+  return useMemo(()=>{
+    bake.colorSpace=NoColorSpace;bake.flipY=false;bake.generateMipmaps=false;bake.minFilter=LinearFilter;bake.needsUpdate=true;
+    const mapped=(key:keyof typeof manifest.materials,color='#ffffff')=>{
+      const index=entries.findIndex(([k])=>k===key)*3,[map,normalMap,orm]=textures.slice(index,index+3);
+      for(const t of [map,normalMap,orm]){t.wrapS=t.wrapT=RepeatWrapping;t.anisotropy=Math.min(8,gl.capabilities.getMaxAnisotropy());}
+      map.colorSpace=SRGBColorSpace;normalMap.colorSpace=orm.colorSpace=NoColorSpace;
+      const material=new MeshStandardMaterial({color,map,normalMap,roughnessMap:orm,aoMap:orm,metalnessMap:orm,metalness:1,roughness:1,normalScale:new Vector2(key==='plaster'?.12:.45,key==='plaster'?.12:.45),envMapIntensity:.45});
+      material.userData.paintedPlaster=key==='plaster';
+      material.userData.softTextile=key==='fabric';
+      return architecturalShading(material,{floor,bake,elevation,scale:manifest.materials[key].scaleMeters});
+    };
+    const mat=(color:string,roughness=.65,metalness=0)=>architecturalShading(new MeshStandardMaterial({color,roughness,metalness,envMapIntensity:.45}),{floor,bake,elevation});
+    const materials={
+      plaster:mapped('plaster'),trim:mat('#f4f0e5',.55),wood:mapped('oak'),
+      floorWood:mapped('wood'),stone:mapped('stone'),tile:mapped('tile'),bath:mapped('bath'),outdoor:mapped('wood','#a9a092'),lawn:mapped('outdoor','#8daa72'),
+      fabric:mapped('fabric',category==='Farmhouses'?'#c5c2a2':'#e7dfd1'),leather:mapped('leather'),
+      cushion:mapped('fabric','#8d9b80'),linen:mapped('fabric','#fff8ea'),dark:mat('#303b36',.5),metal:mat(category==='Villas'?'#ad9665':'#a0a5a3',.24,.95),ceramic:mat('#f1f0e8',.19),black:mat('#161a19',.27,.2),leaf:mat('#5c7650',.85),soil:mat('#554135',1),terracotta:mat('#b38d73',.9),
+      // Thin panes use a single transparent surface: no opaque tint or refraction render target on mobile.
+      glass:new MeshPhysicalMaterial({color:'#ffffff',transparent:true,opacity:.13,roughness:.055,metalness:0,ior:1.5,reflectivity:.65,envMapIntensity:1.1,depthWrite:false}),
+      mirror:mat('#e5edea',.055,1),screen:new MeshStandardMaterial({color:'#293d42',roughness:.18,emissive:'#1c292e',emissiveIntensity:.2}),
+      lamp:new MeshStandardMaterial({color:'#fff2db',roughness:.65,emissive:'#ffd6a0',emissiveIntensity:2}),
+      shadow:new MeshBasicMaterial({color:'#453e33',transparent:true,opacity:0,depthWrite:false}),
+    };
+    return materials;
+  },[textures,bake,gl,floor,category,elevation,mode]);
 }
-
-function makeMaterials(premium:boolean,rustic:boolean){
-  const textures={wood:pattern('wood'),stone:pattern('stone'),tile:pattern('tile'),bath:pattern('bath'),outdoor:pattern('outdoor'),plaster:pattern('plaster'),fabric:pattern('fabric')};
-  const mat=(color:string,roughness=.65,metalness=0)=>new MeshStandardMaterial({color,roughness,metalness});
-  return{
-    plaster:new MeshStandardMaterial({color:'#faf6ed',map:textures.plaster,roughness:.94,bumpMap:textures.plaster,bumpScale:.008}),
-    trim:mat('#f4f0e5',.6),wood:new MeshStandardMaterial({map:textures.wood,roughness:rustic?.8:.5}),
-    stone:new MeshStandardMaterial({map:textures.stone,roughness:premium?.32:.65}),
-    tile:new MeshStandardMaterial({map:textures.tile,roughness:.6}),bath:new MeshStandardMaterial({map:textures.bath,roughness:.9}),outdoor:new MeshStandardMaterial({map:textures.outdoor,roughness:.95}),
-    fabric:new MeshStandardMaterial({color:premium?'#e0d7c6':rustic?'#bdc0a5':'#d4d1c6',map:textures.fabric,roughness:.97}),
-    cushion:mat(rustic?'#6f7e59':'#929d83',.96),linen:mat('#f9f4e7',.98),dark:mat('#303b36',.6),metal:mat(premium?'#a79365':'#6b716b',.28,.72),ceramic:mat('#f1f0e8',.23),black:mat('#1c2221',.28,.2),leaf:mat('#5c7650',.85),soil:mat('#554135',1),terracotta:mat('#b38d73',.9),
-    glass:new MeshStandardMaterial({color:'#c3d8d4',transparent:true,opacity:.18,roughness:.15,metalness:.08,depthWrite:false}),
-    mirror:mat('#b6c7c4',.12,.85),screen:new MeshStandardMaterial({color:'#293d42',roughness:.2,emissive:'#1c292e',emissiveIntensity:.2}),
-    lamp:new MeshStandardMaterial({color:'#f5e7c8',roughness:.65,emissive:'#ffd8a1',emissiveIntensity:.5}),
-    shadow:new MeshBasicMaterial({color:'#453e33',transparent:true,opacity:.08,depthWrite:false}),
-    textures,
-  };
-}
-export type InteriorMaterials=ReturnType<typeof makeMaterials>;
+export type InteriorMaterials=ReturnType<typeof usePalette>;
 const MaterialContext=createContext<InteriorMaterials|null>(null);
-export function MaterialProvider({category,children}:{category:string;children:React.ReactNode}){
-  const materials=useMemo(()=>makeMaterials(category==='Villas',category==='Farmhouses'),[category]);
-  useEffect(()=>()=>{for(const value of Object.values(materials))if('dispose' in value)value.dispose();Object.values(materials.textures).forEach(t=>t.dispose());},[materials]);
-  return <MaterialContext.Provider value={materials}>{children}</MaterialContext.Provider>;
+const ModelMaterialContext=createContext<Map<MeshStandardMaterial,MeshStandardMaterial>|null>(null);
+export function MaterialProvider({category,floor,elevation=0,mode,children}:{category:string;floor:Floor;elevation?:number;mode:ViewingMode;children:React.ReactNode}){
+  const materials=usePalette(floor,category,elevation,mode);
+  const modelMaterials=useMemo(()=>new Map<MeshStandardMaterial,MeshStandardMaterial>(),[floor,elevation]);
+  useEffect(()=>()=>Object.values(materials).forEach(value=>value.dispose()),[materials]);
+  useEffect(()=>()=>modelMaterials.forEach(value=>value.dispose()),[modelMaterials]);
+  return <ModelMaterialContext.Provider value={modelMaterials}><MaterialContext.Provider value={materials}>{children}</MaterialContext.Provider></ModelMaterialContext.Provider>;
+}
+export function CutawayMaterials({height,children}:{height:number;children:React.ReactNode}){
+  const original=useMaterials();
+  const clipped=useMemo(()=>Object.fromEntries(Object.entries(original).map(([key,value])=>{
+    const material=value.clone();material.onBeforeCompile=value.onBeforeCompile;material.customProgramCacheKey=value.customProgramCacheKey;
+    material.clippingPlanes=[new Plane(new Vector3(0,-1,0),height)];material.clipShadows=true;return [key,material];
+  })) as InteriorMaterials,[original,height]);
+  useEffect(()=>()=>Object.values(clipped).forEach((value:Material)=>value.dispose()),[clipped]);
+  return <MaterialContext.Provider value={clipped}>{children}</MaterialContext.Provider>;
 }
 export function useMaterials(){const value=useContext(MaterialContext);if(!value)throw Error('Interior materials unavailable');return value;}
+export function useModelMaterials(){const value=useContext(ModelMaterialContext);if(!value)throw Error('Model materials unavailable');return value;}

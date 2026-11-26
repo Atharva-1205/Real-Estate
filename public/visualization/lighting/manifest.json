@@ -1,0 +1,746 @@
+{
+  "version": 1,
+  "resolution": 32,
+  "slices": [
+    0.02,
+    0.2,
+    0.4,
+    0.6,
+    0.8,
+    0.98
+  ],
+  "atlasSize": [
+    192,
+    32
+  ],
+  "colorSpace": "linear",
+  "channels": {
+    "rgb": "diffuse irradiance",
+    "a": "ambient visibility"
+  },
+  "method": "Offline window solid-angle visibility with oriented wall/furniture ray tests, distance-weighted warm diffuse bounce, room fixture irradiance and static near-field occlusion. Approximate diffuse probes; not path-traced global illumination.",
+  "coordinates": {
+    "x": "minX + column / 31 * (maxX - minX)",
+    "z": "minZ + row / 31 * (maxZ - minZ)",
+    "y": "normalizedSliceHeight * floor.height",
+    "u": "(sliceIndex * 32 + 0.5 + normalizedX * 31) / 192",
+    "v": "(0.5 + normalizedZ * 31) / 32",
+    "textureFlipY": false,
+    "filtering": "linear; no mipmaps; clamp to edge; interpolate the two neighbouring height slices"
+  },
+  "hash": "FNV-1a uint32 hexadecimal over UTF-16 code units of serialized walls, furniture, windows, rooms, height, bounds and doors (in that order)",
+  "dynamicDoors": "Excluded from bake; opening panels remain independently animated and use runtime light and shadows.",
+  "floors": {
+    "557961a3": {
+      "url": "/visualization/lighting/557961a3.png",
+      "bounds": {
+        "minX": -0.12,
+        "maxX": 12.02,
+        "minZ": -0.12,
+        "maxZ": 10.16
+      },
+      "height": 2.7,
+      "slices": [
+        0.02,
+        0.2,
+        0.4,
+        0.6,
+        0.8,
+        0.98
+      ],
+      "resolution": 32,
+      "bytes": 21189,
+      "windows": 9,
+      "sources": [
+        {
+          "plan": "compact-three-bedroom.json",
+          "floorIndex": 0,
+          "name": "Ground floor"
+        }
+      ]
+    },
+    "e591450d": {
+      "url": "/visualization/lighting/e591450d.png",
+      "bounds": {
+        "minX": -0.12,
+        "maxX": 7.52,
+        "minZ": -0.12,
+        "maxZ": 9.56
+      },
+      "height": 2.7,
+      "slices": [
+        0.02,
+        0.2,
+        0.4,
+        0.6,
+        0.8,
+        0.98
+      ],
+      "resolution": 32,
+      "bytes": 19933,
+      "windows": 7,
+      "sources": [
+        {
+          "plan": "cottage.json",
+          "floorIndex": 0,
+          "name": "Ground floor"
+        }
+      ]
+    },
+    "77a1af02": {
+      "url": "/visualization/lighting/77a1af02.png",
+      "bounds": {
+        "minX": 0,
+        "maxX": 10,
+        "minZ": 0,
+        "maxZ": 9
+      },
+      "height": 2.8,
+      "slices": [
+        0.02,
+        0.2,
+        0.4,
+        0.6,
+        0.8,
+        0.98
+      ],
+      "resolution": 32,
+      "bytes": 13047,
+      "windows": 0,
+      "sources": [
+        {
+          "plan": "forty-sixty-villa.json",
+          "floorIndex": 0,
+          "name": "Ground floor"
+        }
+      ]
+    },
+    "834559c0": {
+      "url": "/visualization/lighting/834559c0.png",
+      "bounds": {
+        "minX": 0,
+        "maxX": 10,
+        "minZ": 0,
+        "maxZ": 10
+      },
+      "height": 2.8,
+      "slices": [
+        0.02,
+        0.2,
+        0.4,
+        0.6,
+        0.8,
+        0.98
+      ],
+      "resolution": 32,
+      "bytes": 12867,
+      "windows": 0,
+      "sources": [
+        {
+          "plan": "indian-bungalow.json",
+          "floorIndex": 0,
+          "name": "Ground floor"
+        },
+        {
+          "plan": "two-bedroom-apartment.json",
+          "floorIndex": 0,
+          "name": "Ground floor"
+        }
+      ]
+    },
+    "4174ffc6": {
+      "url": "/visualization/lighting/4174ffc6.png",
+      "bounds": {
+        "minX": 0,
+        "maxX": 10,
+        "minZ": 0,
+        "maxZ": 10
+      },
+      "height": 2.8,
+      "slices": [
+        0.02,
+        0.2,
+        0.4,
+        0.6,
+        0.8,
+        0.98
+      ],
+      "resolution": 32,
+      "bytes": 12837,
+      "windows": 0,
+      "sources": [
+        {
+          "plan": "indian-bungalow.json",
+          "floorIndex": 1,
+          "name": "First floor"
+        }
+      ]
+    },
+    "52f9810": {
+      "url": "/visualization/lighting/52f9810.png",
+      "bounds": {
+        "minX": -3.54,
+        "maxX": 12.22,
+        "minZ": -0.12,
+        "maxZ": 20.46
+      },
+      "height": 2.7,
+      "slices": [
+        0.02,
+        0.2,
+        0.4,
+        0.6,
+        0.8,
+        0.98
+      ],
+      "resolution": 32,
+      "bytes": 18324,
+      "windows": 11,
+      "sources": [
+        {
+          "plan": "l-shaped-house.json",
+          "floorIndex": 0,
+          "name": "Ground floor"
+        }
+      ]
+    },
+    "e1f7dbc1": {
+      "url": "/visualization/lighting/e1f7dbc1.png",
+      "bounds": {
+        "minX": 0,
+        "maxX": 11,
+        "minZ": 0,
+        "maxZ": 10
+      },
+      "height": 2.8,
+      "slices": [
+        0.02,
+        0.2,
+        0.4,
+        0.6,
+        0.8,
+        0.98
+      ],
+      "resolution": 32,
+      "bytes": 12697,
+      "windows": 0,
+      "sources": [
+        {
+          "plan": "mediterranean-villa.json",
+          "floorIndex": 0,
+          "name": "Ground floor"
+        }
+      ]
+    },
+    "8177cb6d": {
+      "url": "/visualization/lighting/8177cb6d.png",
+      "bounds": {
+        "minX": 0,
+        "maxX": 11,
+        "minZ": 0,
+        "maxZ": 10
+      },
+      "height": 2.8,
+      "slices": [
+        0.02,
+        0.2,
+        0.4,
+        0.6,
+        0.8,
+        0.98
+      ],
+      "resolution": 32,
+      "bytes": 12678,
+      "windows": 0,
+      "sources": [
+        {
+          "plan": "mediterranean-villa.json",
+          "floorIndex": 1,
+          "name": "First floor"
+        }
+      ]
+    },
+    "6bfa5df": {
+      "url": "/visualization/lighting/6bfa5df.png",
+      "bounds": {
+        "minX": 0,
+        "maxX": 11,
+        "minZ": 0,
+        "maxZ": 9
+      },
+      "height": 2.8,
+      "slices": [
+        0.02,
+        0.2,
+        0.4,
+        0.6,
+        0.8,
+        0.98
+      ],
+      "resolution": 32,
+      "bytes": 12877,
+      "windows": 0,
+      "sources": [
+        {
+          "plan": "modern-bungalow.json",
+          "floorIndex": 0,
+          "name": "Ground floor"
+        },
+        {
+          "plan": "two-bedroom-garage.json",
+          "floorIndex": 0,
+          "name": "Ground floor"
+        }
+      ]
+    },
+    "e849e390": {
+      "url": "/visualization/lighting/e849e390.png",
+      "bounds": {
+        "minX": 0,
+        "maxX": 11,
+        "minZ": 0,
+        "maxZ": 9
+      },
+      "height": 2.8,
+      "slices": [
+        0.02,
+        0.2,
+        0.4,
+        0.6,
+        0.8,
+        0.98
+      ],
+      "resolution": 32,
+      "bytes": 12874,
+      "windows": 0,
+      "sources": [
+        {
+          "plan": "modern-bungalow.json",
+          "floorIndex": 1,
+          "name": "First floor"
+        }
+      ]
+    },
+    "8a4fc332": {
+      "url": "/visualization/lighting/8a4fc332.png",
+      "bounds": {
+        "minX": -3.54,
+        "maxX": 10.42,
+        "minZ": -0.12,
+        "maxZ": 10.16
+      },
+      "height": 2.7,
+      "slices": [
+        0.02,
+        0.2,
+        0.4,
+        0.6,
+        0.8,
+        0.98
+      ],
+      "resolution": 32,
+      "bytes": 19269,
+      "windows": 4,
+      "sources": [
+        {
+          "plan": "modern-farmhouse.json",
+          "floorIndex": 0,
+          "name": "Ground floor"
+        }
+      ]
+    },
+    "50ccf25e": {
+      "url": "/visualization/lighting/50ccf25e.png",
+      "bounds": {
+        "minX": -0.12,
+        "maxX": 10.42,
+        "minZ": -0.12,
+        "maxZ": 10.16
+      },
+      "height": 2.7,
+      "slices": [
+        0.02,
+        0.2,
+        0.4,
+        0.6,
+        0.8,
+        0.98
+      ],
+      "resolution": 32,
+      "bytes": 20876,
+      "windows": 9,
+      "sources": [
+        {
+          "plan": "modern-farmhouse.json",
+          "floorIndex": 1,
+          "name": "First floor"
+        }
+      ]
+    },
+    "91f1494e": {
+      "url": "/visualization/lighting/91f1494e.png",
+      "bounds": {
+        "minX": -0.12,
+        "maxX": 9.56,
+        "minZ": -0.12,
+        "maxZ": 9.52
+      },
+      "height": 2.7,
+      "slices": [
+        0.02,
+        0.2,
+        0.4,
+        0.6,
+        0.8,
+        0.98
+      ],
+      "resolution": 32,
+      "bytes": 21009,
+      "windows": 7,
+      "sources": [
+        {
+          "plan": "modern-one-bedroom.json",
+          "floorIndex": 0,
+          "name": "Ground floor"
+        }
+      ]
+    },
+    "5e96cc45": {
+      "url": "/visualization/lighting/5e96cc45.png",
+      "bounds": {
+        "minX": -3.54,
+        "maxX": 12.22,
+        "minZ": -0.12,
+        "maxZ": 19.46
+      },
+      "height": 2.7,
+      "slices": [
+        0.02,
+        0.2,
+        0.4,
+        0.6,
+        0.8,
+        0.98
+      ],
+      "resolution": 32,
+      "bytes": 18124,
+      "windows": 10,
+      "sources": [
+        {
+          "plan": "single-storey-farmhouse.json",
+          "floorIndex": 0,
+          "name": "Ground floor"
+        }
+      ]
+    },
+    "ac28258": {
+      "url": "/visualization/lighting/ac28258.png",
+      "bounds": {
+        "minX": -0.12,
+        "maxX": 11.12,
+        "minZ": -0.12,
+        "maxZ": 10.16
+      },
+      "height": 2.7,
+      "slices": [
+        0.02,
+        0.2,
+        0.4,
+        0.6,
+        0.8,
+        0.98
+      ],
+      "resolution": 32,
+      "bytes": 20865,
+      "windows": 8,
+      "sources": [
+        {
+          "plan": "small-farmhouse.json",
+          "floorIndex": 0,
+          "name": "Ground floor"
+        }
+      ]
+    },
+    "fc009d02": {
+      "url": "/visualization/lighting/fc009d02.png",
+      "bounds": {
+        "minX": -3.54,
+        "maxX": 7.62,
+        "minZ": -0.12,
+        "maxZ": 9.56
+      },
+      "height": 2.7,
+      "slices": [
+        0.02,
+        0.2,
+        0.4,
+        0.6,
+        0.8,
+        0.98
+      ],
+      "resolution": 32,
+      "bytes": 18836,
+      "windows": 4,
+      "sources": [
+        {
+          "plan": "three-bedroom-duplex.json",
+          "floorIndex": 0,
+          "name": "Ground floor"
+        }
+      ]
+    },
+    "99e7f6f0": {
+      "url": "/visualization/lighting/99e7f6f0.png",
+      "bounds": {
+        "minX": -0.12,
+        "maxX": 7.62,
+        "minZ": -0.12,
+        "maxZ": 9.56
+      },
+      "height": 2.7,
+      "slices": [
+        0.02,
+        0.2,
+        0.4,
+        0.6,
+        0.8,
+        0.98
+      ],
+      "resolution": 32,
+      "bytes": 21059,
+      "windows": 7,
+      "sources": [
+        {
+          "plan": "three-bedroom-duplex.json",
+          "floorIndex": 1,
+          "name": "First floor"
+        }
+      ]
+    },
+    "ea7b3f7c": {
+      "url": "/visualization/lighting/ea7b3f7c.png",
+      "bounds": {
+        "minX": -0.12,
+        "maxX": 7.92,
+        "minZ": -0.12,
+        "maxZ": 9.56
+      },
+      "height": 2.7,
+      "slices": [
+        0.02,
+        0.2,
+        0.4,
+        0.6,
+        0.8,
+        0.98
+      ],
+      "resolution": 32,
+      "bytes": 20369,
+      "windows": 7,
+      "sources": [
+        {
+          "plan": "three-storey-house.json",
+          "floorIndex": 0,
+          "name": "Ground floor"
+        }
+      ]
+    },
+    "cb9187d6": {
+      "url": "/visualization/lighting/cb9187d6.png",
+      "bounds": {
+        "minX": -0.12,
+        "maxX": 7.92,
+        "minZ": -0.12,
+        "maxZ": 9.56
+      },
+      "height": 2.7,
+      "slices": [
+        0.02,
+        0.2,
+        0.4,
+        0.6,
+        0.8,
+        0.98
+      ],
+      "resolution": 32,
+      "bytes": 20642,
+      "windows": 7,
+      "sources": [
+        {
+          "plan": "three-storey-house.json",
+          "floorIndex": 1,
+          "name": "First floor"
+        }
+      ]
+    },
+    "e7b34125": {
+      "url": "/visualization/lighting/e7b34125.png",
+      "bounds": {
+        "minX": -0.12,
+        "maxX": 7.92,
+        "minZ": -0.12,
+        "maxZ": 9.56
+      },
+      "height": 2.7,
+      "slices": [
+        0.02,
+        0.2,
+        0.4,
+        0.6,
+        0.8,
+        0.98
+      ],
+      "resolution": 32,
+      "bytes": 20978,
+      "windows": 7,
+      "sources": [
+        {
+          "plan": "three-storey-house.json",
+          "floorIndex": 2,
+          "name": "Second floor"
+        }
+      ]
+    },
+    "b26c0d9b": {
+      "url": "/visualization/lighting/b26c0d9b.png",
+      "bounds": {
+        "minX": -0.12,
+        "maxX": 9.54,
+        "minZ": -0.12,
+        "maxZ": 5.04
+      },
+      "height": 2.7,
+      "slices": [
+        0.02,
+        0.2,
+        0.4,
+        0.6,
+        0.8,
+        0.98
+      ],
+      "resolution": 32,
+      "bytes": 18830,
+      "windows": 5,
+      "sources": [
+        {
+          "plan": "tiny-house.json",
+          "floorIndex": 0,
+          "name": "Ground floor"
+        }
+      ]
+    },
+    "e9993a8e": {
+      "url": "/visualization/lighting/e9993a8e.png",
+      "bounds": {
+        "minX": -0.12,
+        "maxX": 7.12,
+        "minZ": -0.12,
+        "maxZ": 9.56
+      },
+      "height": 2.7,
+      "slices": [
+        0.02,
+        0.2,
+        0.4,
+        0.6,
+        0.8,
+        0.98
+      ],
+      "resolution": 32,
+      "bytes": 19828,
+      "windows": 7,
+      "sources": [
+        {
+          "plan": "two-bedroom-duplex.json",
+          "floorIndex": 0,
+          "name": "Ground floor"
+        }
+      ]
+    },
+    "73a3eb4f": {
+      "url": "/visualization/lighting/73a3eb4f.png",
+      "bounds": {
+        "minX": -0.12,
+        "maxX": 7.12,
+        "minZ": -0.12,
+        "maxZ": 9.56
+      },
+      "height": 2.7,
+      "slices": [
+        0.02,
+        0.2,
+        0.4,
+        0.6,
+        0.8,
+        0.98
+      ],
+      "resolution": 32,
+      "bytes": 21230,
+      "windows": 8,
+      "sources": [
+        {
+          "plan": "two-bedroom-duplex.json",
+          "floorIndex": 1,
+          "name": "First floor"
+        }
+      ]
+    },
+    "9393fc83": {
+      "url": "/visualization/lighting/9393fc83.png",
+      "bounds": {
+        "minX": 0,
+        "maxX": 12,
+        "minZ": 0,
+        "maxZ": 9
+      },
+      "height": 2.8,
+      "slices": [
+        0.02,
+        0.2,
+        0.4,
+        0.6,
+        0.8,
+        0.98
+      ],
+      "resolution": 32,
+      "bytes": 12702,
+      "windows": 0,
+      "sources": [
+        {
+          "plan": "two-storey-villa.json",
+          "floorIndex": 0,
+          "name": "Ground floor"
+        }
+      ]
+    },
+    "b07e444d": {
+      "url": "/visualization/lighting/b07e444d.png",
+      "bounds": {
+        "minX": 0,
+        "maxX": 12,
+        "minZ": 0,
+        "maxZ": 9
+      },
+      "height": 2.8,
+      "slices": [
+        0.02,
+        0.2,
+        0.4,
+        0.6,
+        0.8,
+        0.98
+      ],
+      "resolution": 32,
+      "bytes": 12645,
+      "windows": 0,
+      "sources": [
+        {
+          "plan": "two-storey-villa.json",
+          "floorIndex": 1,
+          "name": "First floor"
+        }
+      ]
+    }
+  },
+  "floorCount": 27
+}

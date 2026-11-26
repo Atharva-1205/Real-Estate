@@ -1,0 +1,38 @@
+import {chromium} from '@playwright/test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+const base=process.env.VIEWER_BASE_URL||'http://127.0.0.1:3002';
+const browser=await chromium.launch({executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe',headless:true,args:['--use-angle=swiftshader','--enable-unsafe-swiftshader']});
+const page=await browser.newPage({viewport:{width:1440,height:1000}}),errors=[],requests=[];
+page.setDefaultTimeout(90000);fs.mkdirSync('test-results',{recursive:true});
+page.on('pageerror',e=>errors.push(e.message));
+page.on('console',m=>{if(m.type()==='error'&&/THREE|WebGL|shader/i.test(m.text()))errors.push(m.text());});
+page.on('response',r=>{if(r.url().includes('/visualization/'))requests.push({url:r.url(),status:r.status()});if(r.status()>=400&&r.url().includes('__next.'))errors.push(`Static navigation asset missing: ${r.url()}`);});
+try{
+  await page.goto(`${base}/property/tiny-house/?debug3d`,{waitUntil:'networkidle'});await page.locator('canvas[data-camera]').waitFor();await page.locator('.viewer-shell').scrollIntoViewIfNeeded();
+  await page.waitForFunction(()=>document.querySelector('canvas')?.dataset.wallHeight==='1.25');
+  assert.equal(await page.locator('canvas').getAttribute('data-ceilings'),'0');
+  await page.locator('.viewer-shell').screenshot({path:'test-results/archviz-final-dollhouse.png'});
+  await page.getByRole('combobox',{name:'Navigate to room'}).selectOption({label:'Main bedroom'});
+  await page.waitForFunction(()=>{const d=document.querySelector('canvas')?.dataset;return d?.background==='Texture'&&d.ceilings==='1'&&+d.wallHeight>2.5;});
+  assert.equal(await page.locator('canvas').getAttribute('data-environment'),'true');
+  assert.equal(await page.locator('canvas').getAttribute('data-output-space'),'srgb');
+  await page.waitForTimeout(1000);
+  const lamps=await page.locator('canvas').evaluate(c=>JSON.parse(c.dataset.lamps));
+  const lamp=lamps.filter(l=>l.distance<2.6).sort((a,b)=>a.distance-b.distance)[0];assert.ok(lamp,'a bedside lamp is within reach');
+  const bounds=await page.locator('canvas').boundingBox();
+  await page.mouse.click(bounds.x+lamp.x*bounds.width,bounds.y+lamp.y*bounds.height);
+  await page.waitForFunction(id=>JSON.parse(document.querySelector('canvas').dataset.lamps).some(l=>l.id===id&&l.on),lamp.id);
+  await page.locator('.viewer-shell').screenshot({path:'test-results/archviz-final-bedroom.png'});
+  await page.getByRole('combobox',{name:'Navigate to room'}).selectOption({label:'Living and kitchen'});
+  await page.waitForTimeout(1500);assert.equal(await page.locator('canvas').getAttribute('data-background'),'Texture');
+  await page.locator('.viewer-shell').screenshot({path:'test-results/archviz-final-living.png'});
+  await page.getByRole('button',{name:'Dollhouse',exact:true}).click();await page.waitForFunction(()=>document.querySelector('canvas').dataset.ceilings==='0');
+  await page.getByRole('button',{name:'Walkthrough',exact:true}).click();await page.waitForFunction(()=>document.querySelector('canvas').dataset.background==='Texture');
+  assert.ok(requests.some(r=>r.url.endsWith('.glb')));assert.ok(requests.some(r=>r.url.endsWith('.ktx2')));assert.ok(requests.some(r=>r.url.endsWith('.hdr')));
+  assert.ok(requests.every(r=>r.status===200),JSON.stringify(requests.filter(r=>r.status!==200)));
+  await page.getByRole('navigation',{name:'Main navigation'}).getByRole('link',{name:'Explore properties'}).click();
+  await page.waitForURL('**/explore/');await page.locator('.property-card').first().waitFor();assert.equal(await page.locator('.property-card').count(),18);
+  assert.deepEqual(errors,[]);
+  console.log('PASS: HDR/PBR/GLB loading, shader compilation, cutaway/full walls, ceilings, persistent garden panorama, bedside-lamp interaction.');
+}finally{await browser.close();}

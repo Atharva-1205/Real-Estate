@@ -1,0 +1,624 @@
+{
+  "version": 1,
+  "licenseUrl": "https://polyhaven.com/license",
+  "encoding": {
+    "albedo": "KTX2 ETC1S / sRGB",
+    "normal": "KTX2 UASTC / linear OpenGL +Y",
+    "orm": "KTX2 ETC1S / linear",
+    "mipmaps": true
+  },
+  "materials": {
+    "plaster": {
+      "assetId": "painted_plaster_wall",
+      "name": "Painted Plaster Wall",
+      "source": "https://polyhaven.com/a/painted_plaster_wall",
+      "license": "CC0-1.0",
+      "authors": [
+        "Amal Kumar"
+      ],
+      "scaleMeters": [
+        2,
+        2
+      ],
+      "size": 512,
+      "maps": {
+        "albedo": "/visualization/textures/plaster-albedo.ktx2",
+        "normal": "/visualization/textures/plaster-normal.ktx2",
+        "orm": "/visualization/textures/plaster-orm.ktx2"
+      },
+      "sourceMaps": {
+        "albedo": {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/painted_plaster_wall/painted_plaster_wall_diff_1k.png",
+          "md5": "a579bdf62c32e5d8ada9b167da322416"
+        },
+        "normal": {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/painted_plaster_wall/painted_plaster_wall_nor_gl_1k.png",
+          "md5": "a040e68bcbc18ce5f9bb84649c877d01"
+        },
+        "orm": {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/painted_plaster_wall/painted_plaster_wall_arm_1k.png",
+          "md5": "49999d9339d68766779ba7208aad0a7a"
+        }
+      },
+      "bytes": {
+        "albedo": 53015,
+        "normal": 278179,
+        "orm": 31366
+      },
+      "mapDimensions": {
+        "albedo": [
+          512,
+          512
+        ],
+        "normal": [
+          512,
+          512
+        ],
+        "orm": [
+          512,
+          512
+        ]
+      },
+      "channels": {
+        "orm": {
+          "r": "occlusion",
+          "g": "roughness",
+          "b": "metalness"
+        }
+      },
+      "colorSpace": {
+        "albedo": "srgb",
+        "normal": "linear",
+        "orm": "linear"
+      }
+    },
+    "wood": {
+      "assetId": "wood_floor",
+      "name": "Wood Floor",
+      "source": "https://polyhaven.com/a/wood_floor",
+      "license": "CC0-1.0",
+      "authors": [
+        "Dimitrios Savva"
+      ],
+      "scaleMeters": [
+        1.7,
+        1.7
+      ],
+      "size": 1024,
+      "maps": {
+        "albedo": "/visualization/textures/wood-albedo.ktx2",
+        "normal": "/visualization/textures/wood-normal.ktx2",
+        "orm": "/visualization/textures/wood-orm.ktx2"
+      },
+      "sourceMaps": {
+        "albedo": {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/wood_floor/wood_floor_diff_1k.png",
+          "md5": "579769f7d1fe9f8e61eab7e8fca95090"
+        },
+        "normal": {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/wood_floor/wood_floor_nor_gl_1k.png",
+          "md5": "2ae3e80b1a9b5e0aba44047839b75837"
+        },
+        "orm": {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/wood_floor/wood_floor_arm_1k.png",
+          "md5": "e4656743be7807e62f884cd7c28650d3"
+        }
+      },
+      "bytes": {
+        "albedo": 186899,
+        "normal": 131871,
+        "orm": 43991
+      },
+      "mapDimensions": {
+        "albedo": [
+          1024,
+          1024
+        ],
+        "normal": [
+          512,
+          512
+        ],
+        "orm": [
+          512,
+          512
+        ]
+      },
+      "channels": {
+        "orm": {
+          "r": "occlusion",
+          "g": "roughness",
+          "b": "metalness"
+        }
+      },
+      "colorSpace": {
+        "albedo": "srgb",
+        "normal": "linear",
+        "orm": "linear"
+      }
+    },
+    "stone": {
+      "assetId": "marble_01",
+      "name": "Marble 01",
+      "source": "https://polyhaven.com/a/marble_01",
+      "license": "CC0-1.0",
+      "authors": [
+        "Rob Tuytel"
+      ],
+      "scaleMeters": [
+        1.5,
+        1.5
+      ],
+      "size": 1024,
+      "maps": {
+        "albedo": "/visualization/textures/stone-albedo.ktx2",
+        "normal": "/visualization/textures/stone-normal.ktx2",
+        "orm": "/visualization/textures/stone-orm.ktx2"
+      },
+      "sourceMaps": {
+        "albedo": {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/marble_01/marble_01_diff_1k.png",
+          "md5": "44220ada5f12a7d192bbcaae185173e4"
+        },
+        "normal": {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/marble_01/marble_01_nor_gl_1k.png",
+          "md5": "795c424f8a8e24be7229d08c6d66fe21"
+        },
+        "orm": {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/marble_01/marble_01_arm_1k.png",
+          "md5": "1dd2e9f27f28b3e09ed1991c087684b1"
+        }
+      },
+      "bytes": {
+        "albedo": 168913,
+        "normal": 115159,
+        "orm": 27218
+      },
+      "mapDimensions": {
+        "albedo": [
+          1024,
+          1024
+        ],
+        "normal": [
+          512,
+          512
+        ],
+        "orm": [
+          512,
+          512
+        ]
+      },
+      "channels": {
+        "orm": {
+          "r": "occlusion",
+          "g": "roughness",
+          "b": "metalness"
+        }
+      },
+      "colorSpace": {
+        "albedo": "srgb",
+        "normal": "linear",
+        "orm": "linear"
+      }
+    },
+    "tile": {
+      "assetId": "interior_tiles",
+      "name": "Interior Tiles",
+      "source": "https://polyhaven.com/a/interior_tiles",
+      "license": "CC0-1.0",
+      "authors": [
+        "Charlotte Baglioni"
+      ],
+      "scaleMeters": [
+        1.9,
+        1.9
+      ],
+      "size": 1024,
+      "maps": {
+        "albedo": "/visualization/textures/tile-albedo.ktx2",
+        "normal": "/visualization/textures/tile-normal.ktx2",
+        "orm": "/visualization/textures/tile-orm.ktx2"
+      },
+      "sourceMaps": {
+        "albedo": {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/interior_tiles/interior_tiles_diff_1k.png",
+          "md5": "96cbb90d815c9baf968a92f7986ab227"
+        },
+        "normal": {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/interior_tiles/interior_tiles_nor_gl_1k.png",
+          "md5": "3b5f111a2685f0e4d6ccb15ca32d4648"
+        },
+        "orm": {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/interior_tiles/interior_tiles_arm_1k.png",
+          "md5": "26ea81c0a1e623fe48a21f03167e36a1"
+        }
+      },
+      "bytes": {
+        "albedo": 187617,
+        "normal": 179036,
+        "orm": 39022
+      },
+      "mapDimensions": {
+        "albedo": [
+          1024,
+          1024
+        ],
+        "normal": [
+          512,
+          512
+        ],
+        "orm": [
+          512,
+          512
+        ]
+      },
+      "channels": {
+        "orm": {
+          "r": "occlusion",
+          "g": "roughness",
+          "b": "metalness"
+        }
+      },
+      "colorSpace": {
+        "albedo": "srgb",
+        "normal": "linear",
+        "orm": "linear"
+      }
+    },
+    "fabric": {
+      "assetId": "denim_fabric_05",
+      "name": "Denim Fabric 05",
+      "source": "https://polyhaven.com/a/denim_fabric_05",
+      "license": "CC0-1.0",
+      "authors": [
+        "colormass",
+        "Rico Cilliers"
+      ],
+      "scaleMeters": [
+        0.27,
+        0.271
+      ],
+      "size": 512,
+      "maps": {
+        "albedo": "/visualization/textures/fabric-albedo.ktx2",
+        "normal": "/visualization/textures/fabric-normal.ktx2",
+        "orm": "/visualization/textures/fabric-orm.ktx2"
+      },
+      "sourceMaps": {
+        "albedo": {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/denim_fabric_05/denim_fabric_05_diff_1k.png",
+          "md5": "22d91b3e73e61e7b3f826c211768ccd9"
+        },
+        "normal": {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/denim_fabric_05/denim_fabric_05_nor_gl_1k.png",
+          "md5": "7044fee4042858f9d4d8489c91a6141c"
+        },
+        "orm": {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/denim_fabric_05/denim_fabric_05_arm_1k.png",
+          "md5": "2cfd582e37bc0e4d6787289f2a85e444"
+        }
+      },
+      "bytes": {
+        "albedo": 50895,
+        "normal": 253917,
+        "orm": 43160
+      },
+      "mapDimensions": {
+        "albedo": [
+          512,
+          512
+        ],
+        "normal": [
+          512,
+          512
+        ],
+        "orm": [
+          512,
+          512
+        ]
+      },
+      "channels": {
+        "orm": {
+          "r": "occlusion",
+          "g": "roughness",
+          "b": "metalness"
+        }
+      },
+      "colorSpace": {
+        "albedo": "srgb",
+        "normal": "linear",
+        "orm": "linear"
+      }
+    },
+    "bath": {
+      "assetId": "slate_floor_02",
+      "name": "Slate Floor 02",
+      "source": "https://polyhaven.com/a/slate_floor_02",
+      "license": "CC0-1.0",
+      "authors": [
+        "Dimitrios Savva"
+      ],
+      "scaleMeters": [
+        2,
+        2
+      ],
+      "size": 1024,
+      "maps": {
+        "albedo": "/visualization/textures/bath-albedo.ktx2",
+        "normal": "/visualization/textures/bath-normal.ktx2",
+        "orm": "/visualization/textures/bath-orm.ktx2"
+      },
+      "sourceMaps": {
+        "albedo": {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/slate_floor_02/slate_floor_02_diff_1k.png",
+          "md5": "c8c8dd8b8e6c976946609f483ba1c7d1"
+        },
+        "normal": {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/slate_floor_02/slate_floor_02_nor_gl_1k.png",
+          "md5": "3ff2e31573131905e3be4791007ec61c"
+        },
+        "orm": {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/slate_floor_02/slate_floor_02_arm_1k.png",
+          "md5": "acc569cf4fed152b2d7e3793ae105442"
+        }
+      },
+      "bytes": {
+        "albedo": 181732,
+        "normal": 178203,
+        "orm": 38947
+      },
+      "mapDimensions": {
+        "albedo": [
+          1024,
+          1024
+        ],
+        "normal": [
+          512,
+          512
+        ],
+        "orm": [
+          512,
+          512
+        ]
+      },
+      "channels": {
+        "orm": {
+          "r": "occlusion",
+          "g": "roughness",
+          "b": "metalness"
+        }
+      },
+      "colorSpace": {
+        "albedo": "srgb",
+        "normal": "linear",
+        "orm": "linear"
+      }
+    },
+    "outdoor": {
+      "assetId": "grass_ground",
+      "name": "Grass Ground",
+      "source": "https://polyhaven.com/a/grass_ground",
+      "license": "CC0-1.0",
+      "authors": [
+        "Charlotte Baglioni"
+      ],
+      "scaleMeters": [
+        2.51,
+        2.51
+      ],
+      "size": 1024,
+      "maps": {
+        "albedo": "/visualization/textures/outdoor-albedo.ktx2",
+        "normal": "/visualization/textures/outdoor-normal.ktx2",
+        "orm": "/visualization/textures/outdoor-orm.ktx2"
+      },
+      "sourceMaps": {
+        "albedo": {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/grass_ground/grass_ground_diff_1k.png",
+          "md5": "8501412ae79eea2cf8ab31e68caa5cf4"
+        },
+        "normal": {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/grass_ground/grass_ground_nor_gl_1k.png",
+          "md5": "2e799a8262487811e672cb8a847bd64c"
+        },
+        "orm": {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/grass_ground/grass_ground_arm_1k.png",
+          "md5": "a081f1a80097fbb3f29e0b2ad3dcff75"
+        }
+      },
+      "bytes": {
+        "albedo": 201462,
+        "normal": 328991,
+        "orm": 55912
+      },
+      "mapDimensions": {
+        "albedo": [
+          1024,
+          1024
+        ],
+        "normal": [
+          512,
+          512
+        ],
+        "orm": [
+          512,
+          512
+        ]
+      },
+      "channels": {
+        "orm": {
+          "r": "occlusion",
+          "g": "roughness",
+          "b": "metalness"
+        }
+      },
+      "colorSpace": {
+        "albedo": "srgb",
+        "normal": "linear",
+        "orm": "linear"
+      }
+    },
+    "leather": {
+      "assetId": "brown_leather",
+      "name": "Brown Leather",
+      "source": "https://polyhaven.com/a/brown_leather",
+      "license": "CC0-1.0",
+      "authors": [
+        "Rob Tuytel"
+      ],
+      "scaleMeters": [
+        0.4,
+        0.4
+      ],
+      "size": 512,
+      "maps": {
+        "albedo": "/visualization/textures/leather-albedo.ktx2",
+        "normal": "/visualization/textures/leather-normal.ktx2",
+        "orm": "/visualization/textures/leather-orm.ktx2"
+      },
+      "sourceMaps": {
+        "albedo": {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/brown_leather/brown_leather_albedo_1k.png",
+          "md5": "5b135b9fb7e8ff79dd9e9887abfe8bc2"
+        },
+        "normal": {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/brown_leather/brown_leather_nor_gl_1k.png",
+          "md5": "dce9f0828b9dd7c3fb560f6c27b7c6d0"
+        },
+        "orm": {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/brown_leather/brown_leather_arm_1k.png",
+          "md5": "c2b8be578f109cb59af9583e64dfa71e"
+        }
+      },
+      "bytes": {
+        "albedo": 59092,
+        "normal": 304001,
+        "orm": 59299
+      },
+      "mapDimensions": {
+        "albedo": [
+          512,
+          512
+        ],
+        "normal": [
+          512,
+          512
+        ],
+        "orm": [
+          512,
+          512
+        ]
+      },
+      "channels": {
+        "orm": {
+          "r": "occlusion",
+          "g": "roughness",
+          "b": "metalness"
+        }
+      },
+      "colorSpace": {
+        "albedo": "srgb",
+        "normal": "linear",
+        "orm": "linear"
+      }
+    },
+    "oak": {
+      "assetId": "oak_veneer_01",
+      "name": "Oak Veneer 01",
+      "source": "https://polyhaven.com/a/oak_veneer_01",
+      "license": "CC0-1.0",
+      "authors": [
+        "Jenelle van Heerden"
+      ],
+      "scaleMeters": [
+        1.83,
+        1.83
+      ],
+      "size": 1024,
+      "maps": {
+        "albedo": "/visualization/textures/oak-albedo.ktx2",
+        "normal": "/visualization/textures/oak-normal.ktx2",
+        "orm": "/visualization/textures/oak-orm.ktx2"
+      },
+      "sourceMaps": {
+        "albedo": {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/oak_veneer_01/oak_veneer_01_diff_1k.png",
+          "md5": "4d3459d7bc794f29f8cbe984003bd70b"
+        },
+        "normal": {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/oak_veneer_01/oak_veneer_01_nor_gl_1k.png",
+          "md5": "f46bbdbec255bcb4f053de220e53153f"
+        },
+        "orm": {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/oak_veneer_01/oak_veneer_01_arm_1k.png",
+          "md5": "0b5d0cb2fe2064695e6dd79565032f8a"
+        }
+      },
+      "bytes": {
+        "albedo": 186480,
+        "normal": 122319,
+        "orm": 53003
+      },
+      "mapDimensions": {
+        "albedo": [
+          1024,
+          1024
+        ],
+        "normal": [
+          512,
+          512
+        ],
+        "orm": [
+          512,
+          512
+        ]
+      },
+      "channels": {
+        "orm": {
+          "r": "occlusion",
+          "g": "roughness",
+          "b": "metalness"
+        }
+      },
+      "colorSpace": {
+        "albedo": "srgb",
+        "normal": "linear",
+        "orm": "linear"
+      }
+    }
+  },
+  "environment": {
+    "assetId": "symmetrical_garden",
+    "name": "Symmetrical Garden",
+    "source": "https://polyhaven.com/a/symmetrical_garden",
+    "license": "CC0-1.0",
+    "authors": [
+      "Greg Zaal"
+    ],
+    "hdr": "/visualization/environment/garden.hdr",
+    "background": "/visualization/environment/garden.jpg",
+    "resolution": {
+      "hdr": [
+        1024,
+        512
+      ],
+      "background": [
+        2048,
+        1024
+      ]
+    },
+    "sourceFiles": {
+      "hdr": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/symmetrical_garden_1k.hdr",
+      "background": "https://dl.polyhaven.org/file/ph-assets/HDRIs/extra/Tonemapped%20JPG/symmetrical_garden.jpg"
+    },
+    "bytes": {
+      "hdr": 1651349,
+      "background": 377606
+    }
+  },
+  "transcoder": {
+    "version": "0.181.2",
+    "source": "https://github.com/mrdoob/three.js/tree/dev/examples/jsm/libs/basis",
+    "license": "Apache-2.0",
+    "licenseUrl": "https://github.com/BinomialLLC/basis_universal/blob/master/LICENSE"
+  }
+}

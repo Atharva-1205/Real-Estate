@@ -4,7 +4,7 @@ import {useFrame,useThree,type ThreeEvent} from '@react-three/fiber';
 import {BufferGeometry,Float32BufferAttribute,Group,InstancedMesh,Matrix4,Quaternion,Vector3} from 'three';
 import type {Door,Floor,FloorSurface,ViewingMode,WindowOpening} from '@/types/property';
 import {advanceDoor,doorKey} from '@/lib/doors.mjs';
-import {useMaterials} from './materials';
+import {useMaterials,CutawayMaterials} from './materials';
 import {Part} from './furniture';
 import {StaticInteriors} from './static-interiors';
 
@@ -12,12 +12,13 @@ export type DoorMotion=React.RefObject<Record<string,number>>;
 export type DoorTargets=Record<string,boolean>;
 
 function WallInstances({floor,mode,skirting=false}:{floor:Floor;mode:ViewingMode;skirting?:boolean}){
-  const ref=useRef<InstancedMesh>(null);const materials=useMaterials();
-  const walls=useMemo(()=>floor.walls.filter(w=>!skirting||w.y-w.height/2<.05).filter(w=>mode!=='plan'||w.y-w.height/2<.1),[floor,mode,skirting]);
+  const ref=useRef<InstancedMesh>(null);const materials=useMaterials(),{gl}=useThree();
+  const walls=useMemo(()=>floor.walls.filter(w=>!skirting||w.y-w.height/2<.05).filter(w=>mode!=='plan'||w.y-w.height/2<.1).filter(w=>mode!=='dollhouse'||w.y-w.height/2<1.25),[floor,mode,skirting]);
   useEffect(()=>{const mesh=ref.current;if(!mesh)return;const matrix=new Matrix4(),q=new Quaternion(),axis=new Vector3(0,1,0);walls.forEach((w,i)=>{
-    q.setFromAxisAngle(axis,w.angle);matrix.compose(new Vector3(w.x,skirting?.06:mode==='plan'?.11:w.y,w.z),q,new Vector3(w.length,skirting?.12:mode==='plan'?.22:w.height,w.thickness+(skirting?.018:0)));mesh.setMatrixAt(i,matrix);
-  });mesh.instanceMatrix.needsUpdate=true;mesh.computeBoundingSphere();},[walls,mode,skirting]);
-  return <instancedMesh ref={ref} args={[undefined,undefined,walls.length]} material={skirting?materials.trim:materials.plaster} castShadow receiveShadow><boxGeometry args={[1,1,1]}/></instancedMesh>;
+    const bottom=w.y-w.height/2,height=mode==='dollhouse'?Math.min(w.height,1.25-bottom):w.height;
+    q.setFromAxisAngle(axis,w.angle);matrix.compose(new Vector3(w.x,skirting?.06:mode==='plan'?.11:bottom+height/2,w.z),q,new Vector3(w.length,skirting?.12:mode==='plan'?.22:height,w.thickness+(skirting?.018:0)));mesh.setMatrixAt(i,matrix);
+  });mesh.instanceMatrix.needsUpdate=true;mesh.computeBoundingSphere();gl.shadowMap.needsUpdate=true;},[walls,mode,skirting,gl]);
+  return <instancedMesh ref={ref} args={[undefined,undefined,walls.length]} userData={{wallHeight:skirting?0:mode==='walk'?floor.height:mode==='dollhouse'?1.25:.22}} material={skirting?materials.trim:materials.plaster} castShadow receiveShadow><boxGeometry args={[1,1,1]}/></instancedMesh>;
 }
 
 function SurfaceMesh({surfaces,finish,y=0,ceiling=false}:{surfaces:FloorSurface[];finish:FloorSurface['finish'];y?:number;ceiling?:boolean}){
@@ -32,7 +33,7 @@ function SurfaceMesh({surfaces,finish,y=0,ceiling=false}:{surfaces:FloorSurface[
     const g=new BufferGeometry();g.setAttribute('position',new Float32BufferAttribute(positions,3));g.setAttribute('uv',new Float32BufferAttribute(uv,2));g.setAttribute('normal',new Float32BufferAttribute(normals,3));return g;
   },[surfaces,finish,y,ceiling]);
   useEffect(()=>()=>geometry.dispose(),[geometry]);
-  return <mesh geometry={geometry} material={ceiling?m.plaster:m[finish]} receiveShadow/>;
+  return <mesh geometry={geometry} userData={{isCeiling:ceiling}} material={ceiling?m.plaster:finish==='wood'?m.floorWood:m[finish]} receiveShadow castShadow={ceiling}/>;
 }
 
 function FinishedFloors({floor,mode}:{floor:Floor;mode:ViewingMode}){
@@ -48,7 +49,7 @@ function WindowFrame({window:w}:{window:WindowOpening}){
 function DoorObject({door:d,floorIndex,mode,targets,motion,onToggle,interactive=true}:{door:Door;floorIndex:number;mode:ViewingMode;targets:DoorTargets;motion:DoorMotion;onToggle:(key:string)=>void;interactive?:boolean}){
   const panel=useRef<Group>(null),{camera,gl}=useThree();const[hover,setHover]=useState(false);const key=doorKey(floorIndex,d.id),width=d.width-.08,hinge=d.hinge||1;
   useFrame((_,dt)=>{
-    const progress=advanceDoor(d,motion.current[key]||0,!!targets[key],dt,mode==='walk'?camera.position:null);motion.current[key]=progress;
+    const previous=motion.current[key]||0,progress=advanceDoor(d,previous,!!targets[key],dt,mode==='walk'?camera.position:null);motion.current[key]=progress;if(progress!==previous)gl.shadowMap.needsUpdate=true;
     if(panel.current){
       if(d.kind==='sliding')panel.current.position.x=progress*d.width*hinge;
       else if(d.kind==='garage')panel.current.position.y=progress*d.height;
@@ -86,8 +87,9 @@ function StairsAndTerraces({floor}:{floor:Floor}){
   </group>)}{floor.platforms?.map(p=><group key={p.id} position={[p.x,p.elevation||0,p.z]} rotation={[0,p.rotation,0]}><Part at={[0,-p.height/2,0]} size={[p.width,p.height,p.length]} material="outdoor"/>{p.railing&&[-1,1].map(side=><group key={side}><Part at={[side*p.width/2,.52,0]} size={[.02,1.04,p.length]} material="glass" cast={false}/><Part at={[side*p.width/2,1.05,0]} size={[.04,.04,p.length]} material="metal"/></group>)}</group>)}</>;
 }
 
-export function Architecture({floor,floorIndex,mode,targets,motion,onToggle,interactive=true}:{floor:Floor;floorIndex:number;mode:ViewingMode;targets:DoorTargets;motion:DoorMotion;onToggle:(key:string)=>void;interactive?:boolean}){
-  return <><FinishedFloors floor={floor} mode={mode}/><WallInstances floor={floor} mode={mode}/>{mode!=='plan'&&<WallInstances floor={floor} mode={mode} skirting/>}<StaticInteriors floor={floor}/>{mode!=='plan'&&floor.windows?.map(w=><WindowFrame key={w.id} window={w}/>)}{floor.doors?.map(d=><DoorObject key={d.id} door={d} floorIndex={floorIndex} mode={mode} targets={targets} motion={motion} onToggle={onToggle} interactive={interactive}/>)}<StairsAndTerraces floor={floor}/></>;
+export function Architecture({floor,floorIndex,mode,targets,motion,onToggle,interactive=true,elevation=0}:{floor:Floor;floorIndex:number;mode:ViewingMode;targets:DoorTargets;motion:DoorMotion;onToggle:(key:string)=>void;interactive?:boolean;elevation?:number}){
+  const openings=<>{mode!=='plan'&&floor.windows?.map(w=><WindowFrame key={w.id} window={w}/>)}{floor.doors?.map(d=><DoorObject key={d.id} door={d} floorIndex={floorIndex} mode={mode} targets={targets} motion={motion} onToggle={onToggle} interactive={interactive}/>)}</>;
+  return <><FinishedFloors floor={floor} mode={mode}/><WallInstances floor={floor} mode={mode}/>{mode!=='plan'&&<WallInstances floor={floor} mode={mode} skirting/>}<StaticInteriors floor={floor} elevation={elevation}/>{mode==='dollhouse'?<CutawayMaterials height={elevation+1.25}>{openings}</CutawayMaterials>:openings}<StairsAndTerraces floor={floor}/></>;
 }
 
 

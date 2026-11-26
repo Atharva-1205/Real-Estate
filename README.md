@@ -24,7 +24,7 @@ Original files remain unchanged in the workspace `assets/` folder and are copied
 
 ## Model registry
 
-`data/catalogue.json` is generated from the supplied designs; `data/properties.ts` adds thumbnails, default cameras, and supported modes. Each normalized file at `public/plans/<slug>.json` contains floor geometry and room metadata. `Property.modelUrl` optionally loads GLB/GLTF through Drei's GLTFLoader-backed `useGLTF`; normalization and loading/error boundaries are provided. For a replacement model, supply matching room positions and collision walls in its `planUrl`; their coordinates must align with the normalized model. No GLB is bundled in this demo.
+`data/catalogue.json` is generated from the supplied designs; `data/properties.ts` adds thumbnails, default cameras, and supported modes. Each normalized file at `public/plans/<slug>.json` contains floor geometry and room metadata. Six optimized furniture GLBs are bundled in `public/visualization/models`, with source attribution, dimensions and compression metadata in `model-credits.json`. Suitable furniture footprints use these assets; custom cabinetry, beds and bathroom fixtures retain dimensioned geometry. `Property.modelUrl` optionally loads a complete replacement GLB/GLTF; provide matching room positions and collision walls in its `planUrl`.
 
 ## Controls
 
@@ -32,13 +32,20 @@ Original files remain unchanged in the workspace `assets/` folder and are copied
 - Floor plan: overhead orthographic camera, zoom/pan, click room markers to enter.
 - Walkthrough: WASD/arrow keys and drag-to-look. Double-click for pointer lock; Escape releases it. Touch movement pad and drag-to-look are included. Movement uses acceleration smoothing and substeps against walls, furniture and the current animated door panel.
 - Doors: click/tap a panel or press E/use the nearby action button. The Doors menu in dollhouse/floor-plan modes also exposes each door to keyboard users. Repeated toggles reverse the same animation; panels stop before intersecting the visitor. Door state persists between floors and viewing modes, and resets when switching properties.
+- Bedside lamps: tap within reach to switch the warm light on or off. Camera rotation and movement both ease toward input; room navigation resets the view immediately.
 - Mobile/tablet: portrait rotation overlay, landscape canvas, optional fullscreen with best-effort orientation locking. Browser orientation APIs vary; the overlay remains the fallback.
 
 The contact form validates locally and explicitly reports that nothing is sent or stored. Social/contact placeholders are labelled and do not navigate to invented profiles.
 
 ## Rendering budget
 
-The viewer loads lazily. Seven deterministic 256px textures are generated locally and reused, avoiding texture downloads; these canvas textures are uncompressed. Geometry and materials are shared; furniture, walls and skirting use instancing, and room surfaces are merged by finish. Desktop uses one 1024px shadow map; coarse-pointer devices disable real-time shadows and cap pixel ratio at 1.25. Frame-rate monitoring lowers pixel ratio when needed. Browser touch emulation verifies controls; physical-device GPU performance still needs device testing. Add `?debug3d` locally to expose camera, door and draw statistics on the canvas for the browser audit.
+The viewer loads lazily with ACES tone mapping, explicit sRGB output, HDR garden illumination/reflections, a separate panorama, and thin reflective glazing. The installed Three.js r181 already uses physical light units; deprecated legacy-light switches are not used. Walkthroughs retain ceilings and full walls at 1.65m eye height / 68° FOV. Dollhouse walls and openings cut away at 1.25m.
+
+Nine real PBR texture sets use KTX2 (ETC1S colour/ORM, UASTC normals) with mipmaps and metre-based projection. Furniture GLBs contain KTX2 textures and Meshopt geometry. Texture and model credits are available below every viewer. Shared geometry, instancing and merged floor surfaces limit draw calls. One soft sun shadow uses 2048px on desktop and 1024px on coarse-pointer devices; interior fixture illumination is baked, and bedside lights activate on demand. Adaptive resolution ranges from 0.75 to 1.5 on desktop, capped at 1.25 on touch devices. Physical-device GPU performance still needs device testing.
+
+`node scripts/bake-interior-lighting.mjs` regenerates small six-height irradiance/occlusion atlases for every source floor. This is an approximate offline window-visibility and diffuse-bounce bake, not path-traced GI. Dynamic doors retain runtime shadows and collisions; the static bake does not change when they open. Re-bake after geometry/furniture changes; hashes include every relevant layout input. Generation scripts for textures and models document their isolated tooling and original asset URLs. No source design coordinates are changed by the visual upgrade.
+
+For production browser checks, set `VIEWER_BASE_URL=http://127.0.0.1:3002`. `node scripts/archviz-check.mjs` checks asset loading, shaders, viewing modes, the garden background and lamp interaction. Add `?debug3d` to expose camera, door and draw statistics on the canvas. `npm test` also validates asset compression, licensing, budgets and baked-light coverage across all 27 floors. The production build includes static segment-cache aliases needed by Next's client navigation on Windows exports.
 
 ## Photography
 

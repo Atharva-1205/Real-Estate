@@ -1,19 +1,40 @@
 'use client';
-import {memo} from 'react';
-import {BoxGeometry,CylinderGeometry,SphereGeometry,TorusGeometry} from 'three';
+import {memo,useMemo,useEffect} from 'react';
+import {BoxGeometry,CylinderGeometry,SphereGeometry,TorusGeometry,PlaneGeometry,DoubleSide,Mesh,type Raycaster,type Intersection} from 'three';
 import {RoundedBoxGeometry} from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 import type {Furniture,WindowOpening} from '@/types/property';
 import {useMaterials,type InteriorMaterials} from './materials';
 
 type Vec=[number,number,number];
 type MaterialKey=Exclude<keyof InteriorMaterials,'textures'>;
-const geometries={box:new BoxGeometry(1,1,1),soft:new RoundedBoxGeometry(1,1,1,2,.07),cylinder:new CylinderGeometry(.5,.5,1,12),sphere:new SphereGeometry(.5,12,8),ring:new TorusGeometry(.35,.04,6,16)};
+function clippedRaycast(this:Mesh,ray:Raycaster,hits:Intersection[]){
+  const candidates:Intersection[]=[];Mesh.prototype.raycast.call(this,ray,candidates);
+  const material=Array.isArray(this.material)?this.material[0]:this.material;
+  hits.push(...candidates.filter(hit=>!material.clippingPlanes?.some(plane=>plane.distanceToPoint(hit.point)<0)));
+}
+const geometries={box:new BoxGeometry(1,1,1),soft:new RoundedBoxGeometry(1,1,1,2,.07),pillow:new RoundedBoxGeometry(1,1,1,3,.23),cylinder:new CylinderGeometry(.5,.5,1,12),sphere:new SphereGeometry(.5,12,8),ring:new TorusGeometry(.35,.04,6,16)};
+function Duvet({w,d,h}:{w:number;d:number;h:number}){
+  const materials=useMaterials();
+  const cloth=useMemo(()=>{
+    const geometry=new PlaneGeometry(w*1.08,d*.71,36,28);geometry.rotateX(-Math.PI/2);
+    const position=geometry.attributes.position;
+    for(let i=0;i<position.count;i++){
+      const x=position.getX(i),z=position.getZ(i),edge=Math.max(0,Math.abs(x)-w*.45);
+      const folds=.006*Math.sin(z*18+x*6)+.003*Math.sin(x*29-z*7);
+      position.setY(i,folds-edge*1.8-Math.max(0,z-d*.26)*1.1);
+    }
+    geometry.computeVertexNormals();const material=materials.cushion.clone();material.side=DoubleSide;material.onBeforeCompile=materials.cushion.onBeforeCompile;material.customProgramCacheKey=materials.cushion.customProgramCacheKey;
+    return {geometry,material};
+  },[w,d,materials]);
+  useEffect(()=>()=>{cloth.geometry.dispose();cloth.material.dispose();},[cloth]);
+  return <mesh position={[0,h+.075,d*.15]} geometry={cloth.geometry} material={cloth.material} castShadow receiveShadow/>;
+}
 export function Part({at=[0,0,0],size=[1,1,1],material='wood',shape='box',rotation=[0,0,0],cast=true}:{at?:Vec;size?:Vec;material?:MaterialKey;shape?:keyof typeof geometries;rotation?:Vec;cast?:boolean}){
-  const m=useMaterials();return <mesh geometry={geometries[shape]} material={m[material]} position={at} scale={size} rotation={rotation} castShadow={cast} receiveShadow/>;
+  const m=useMaterials();return <mesh geometry={geometries[shape]} material={m[material]} raycast={clippedRaycast} position={at} scale={size} rotation={rotation} castShadow={cast} receiveShadow/>;
 }
 function Legs({w,d,h,y=0}:{w:number;d:number;h:number;y?:number}){return <>{[-1,1].flatMap(x=>[-1,1].map(z=><Part key={`${x}-${z}`} at={[x*(w/2-.09),y+h/2,z*(d/2-.09)]} size={[.055,h,.055]} material="dark"/>))}</>}
 function Plant({height=1}:{height?:number}){return <><Part at={[0,height*.15,0]} size={[height*.3,height*.3,height*.3]} shape="cylinder" material="terracotta"/><Part at={[0,height*.302,0]} size={[height*.25,.01,height*.25]} shape="cylinder" material="soil"/>{[0,1,2,3,4].map(i=><group key={i} rotation={[0,i*2.4,0]}><Part at={[height*.1,height*(.5+i*.07),0]} size={[height*.04,height*.5,height*.04]} shape="cylinder" material="leaf" rotation={[0,0,-.25]}/><Part at={[height*.15,height*(.6+i*.07),0]} size={[height*.35,height*.13,height*.18]} shape="sphere" material="leaf" rotation={[0,0,.3]}/></group>)}</>}
-function Bed({w,d,h,headboard}:{w:number;d:number;h:number;headboard:number}){return <><Legs w={w} d={d} h={.14}/><Part at={[0,.23,0]} size={[w,.25,d]} material="wood"/><Part at={[0,h-.08,0]} size={[w*.97,.24,d*.96]} shape="soft" material="linen"/><Part at={[0,h+.05,d*.18]} size={[w*.98,.13,d*.58]} shape="soft" material="cushion"/><Part at={[0,headboard/2,-d/2+.04]} size={[w,headboard,.08]} material="fabric" shape="soft"/>{[-1,1].map(x=><Part key={x} at={[x*w*.24,h+.1,-d*.33]} size={[w*.43,.16,.42]} shape="soft" material="linen"/>)}</>}
+function Bed({w,d,h,headboard}:{w:number;d:number;h:number;headboard:number}){return <><Legs w={w} d={d} h={.14}/><Part at={[0,.23,0]} size={[w,.25,d]} material="wood"/><Part at={[0,h-.08,0]} size={[w*.97,.24,d*.96]} shape="soft" material="linen"/><Duvet w={w} d={d} h={h}/><Part at={[0,headboard/2,-d/2+.04]} size={[w,headboard,.08]} material="fabric" shape="soft"/>{[-1,1].map(x=><Part key={x} at={[x*w*.24,h+.1,-d*.33]} size={[w*.43,.16,.42]} shape="pillow" material="linen"/>)}</>}
 function Sofa({w,d,h}:{w:number;d:number;h:number}){const n=w>1.7?3:2;return <><Legs w={w} d={d} h={.13}/><Part at={[0,.27,0]} size={[w,.3,d]} shape="soft" material="fabric"/><Part at={[0,h*.72,-d*.4]} size={[w,h*.55,d*.2]} shape="soft" material="fabric"/>{[-1,1].map(x=><Part key={x} at={[x*(w/2-.1),h*.52,0]} size={[.2,h*.65,d]} shape="soft" material="fabric"/>)}{Array.from({length:n},(_,i)=><Part key={i} at={[(i-(n-1)/2)*(w-.4)/n,.5,d*.04]} size={[(w-.45)/n,.17,d*.7]} shape="soft" material="linen"/>)}{[-1,1].map(x=><Part key={`p${x}`} at={[x*w*.3,.67,-d*.17]} size={[.35,.35,.15]} shape="soft" material="cushion" rotation={[.12,0,x*.15]}/>)}</>}
 function Table({w,d,h,dining=false}:{w:number;d:number;h:number;dining?:boolean}){return <><Legs w={w} d={d} h={h-.08}/><Part at={[0,h-.04,0]} size={[w,.08,d]} material="wood" shape="soft"/><Part at={[w*.2,h+.015,0]} size={[w*.24,.03,d*.35]} material="linen"/>{dining?<><Part at={[0,h+.1,0]} size={[.16,.2,.16]} shape="cylinder" material="ceramic"/><Part at={[0,h+.28,0]} size={[.25,.25,.25]} shape="sphere" material="leaf"/></>:<Part at={[-w*.2,h+.04,0]} size={[.2,.07,.2]} shape="cylinder" material="terracotta"/>}</>}
 function Chair({w,d,h}:{w:number;d:number;h:number}){return <><Legs w={w} d={d} h={.42}/><Part at={[0,.45,0]} size={[w,.09,d]} material="fabric" shape="soft"/><Part at={[0,(h+.48)/2,-d*.42]} size={[w,h-.46,.075]} material="wood" shape="soft"/></>}
@@ -45,7 +66,7 @@ export const Furnishing=memo(function Furnishing({f,windows=[]}:{f:Furniture;win
   else if(/tv|television/.test(item))object=<><Cabinet w={w} d={d} h={Math.min(h,.5)}/><Part at={[0,1,-d*.15]} size={[w*.9,.67,.045]} material="black"/><Part at={[0,1,-d*.15+.025]} size={[w*.86,.61,.008]} material="screen"/><Part at={[0,.6,-d*.15]} size={[.12,.2,.08]} material="dark"/></>;
   else if(/rug/.test(item))object=<><Part at={[0,.025,0]} size={[w,.025,d]} material="linen" cast={false}/><Part at={[0,.04,0]} size={[w*.9,.008,d*.9]} material="fabric" cast={false}/></>;
   else if(/plant|shrub/.test(item))object=<Plant height={h}/>;
-  else if(/table_night|table_side/.test(item))object=<><Cabinet w={w} d={d} h={h}/><Part at={[0,h+.15,0]} size={[.04,.3,.04]} material="metal" shape="cylinder"/><Part at={[0,h+.35,0]} size={[.23,.2,.23]} material="lamp" shape="cylinder"/></>;
+  else if(/table_night|table_side/.test(item))object=<Cabinet w={w} d={d} h={h}/>;
   else if(/mirror/.test(item))object=<Part at={[0,h/2,0]} size={[w,h,.035]} material="mirror"/>;
   else if(/washing_machine|dryer/.test(item))object=<><Part at={[0,h/2,0]} size={[w,h,d]} material="ceramic"/><Part at={[0,h*.46,d/2+.01]} size={[w*.65,.05,w*.65]} material="dark" shape="cylinder" rotation={[Math.PI/2,0,0]}/><Part at={[w*.3,h*.87,d/2+.01]} size={[.06,.03,.06]} material="metal" shape="cylinder" rotation={[Math.PI/2,0,0]}/></>;
   else if(item==='carport')object=<><Part at={[0,h,0]} size={[w,.12,d]} material="wood"/>{[-1,1].flatMap(x=>[-1,1].map(z=><Part key={`${x}${z}`} at={[x*(w/2-.08),h/2,z*(d/2-.08)]} size={[.1,h,.1]} material="dark"/>))}</>;
