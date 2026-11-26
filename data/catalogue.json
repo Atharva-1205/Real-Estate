@@ -1,0 +1,464 @@
+[
+  {
+    "slug": "tiny-house",
+    "name": "The Little Retreat",
+    "category": "Apartments",
+    "configuration": "1BHK",
+    "bedrooms": 1,
+    "bathrooms": 1,
+    "area": 431,
+    "floorCount": 1,
+    "location": "Concept design",
+    "description": "A compact one-bedroom design with an open living space and a garden-facing deck.",
+    "modelKind": "plan",
+    "planUrl": "/plans/tiny-house.json",
+    "previewUrl": "/plan-previews/tiny-house.svg",
+    "sourceFiles": [
+      {
+        "name": "one-bedroom-tiny-house-metric.pdf",
+        "url": "/source-plans/tiny-house-one-bedroom-tiny-house-metric.pdf"
+      },
+      {
+        "name": "one-bedroom-tiny-house.plan",
+        "url": "/source-plans/tiny-house-one-bedroom-tiny-house.plan"
+      }
+    ],
+    "thumbnailUrl": "",
+    "measurementNote": "Area and room counts from the source plan brief."
+  },
+  {
+    "slug": "cottage",
+    "name": "The Garden Cottage",
+    "category": "Apartments",
+    "configuration": "1BHK",
+    "bedrooms": 1,
+    "bathrooms": 1,
+    "area": 700,
+    "floorCount": 1,
+    "location": "Concept design",
+    "description": "A generous one-bedroom cottage, designed around quiet corners and everyday comfort.",
+    "modelKind": "plan",
+    "planUrl": "/plans/cottage.json",
+    "previewUrl": "/plan-previews/cottage.svg",
+    "sourceFiles": [
+      {
+        "name": "one-bedroom-cottage-metric.pdf",
+        "url": "/source-plans/cottage-one-bedroom-cottage-metric.pdf"
+      },
+      {
+        "name": "one-bedroom-cottage.plan",
+        "url": "/source-plans/cottage-one-bedroom-cottage.plan"
+      }
+    ],
+    "thumbnailUrl": "",
+    "measurementNote": "Area and room counts from the source plan brief."
+  },
+  {
+    "slug": "modern-one-bedroom",
+    "name": "The Modern Studio",
+    "category": "Apartments",
+    "configuration": "1BHK",
+    "bedrooms": 1,
+    "bathrooms": 1,
+    "area": 915,
+    "floorCount": 1,
+    "location": "Concept design",
+    "description": "A modern one-bedroom home with a simple, light-filled arrangement.",
+    "modelKind": "plan",
+    "planUrl": "/plans/modern-one-bedroom.json",
+    "previewUrl": "/plan-previews/modern-one-bedroom.svg",
+    "sourceFiles": [
+      {
+        "name": "one-bedroom-modern-house-metric.pdf",
+        "url": "/source-plans/modern-one-bedroom-one-bedroom-modern-house-metric.pdf"
+      },
+      {
+        "name": "one-bedroom-modern-house.plan",
+        "url": "/source-plans/modern-one-bedroom-one-bedroom-modern-house.plan"
+      }
+    ],
+    "thumbnailUrl": "",
+    "measurementNote": "Area and room counts from the source plan brief."
+  },
+  {
+    "slug": "two-bedroom-apartment",
+    "name": "The Courtyard Apartment",
+    "category": "Apartments",
+    "configuration": "2BHK",
+    "bedrooms": 2,
+    "bathrooms": 2,
+    "area": 1066,
+    "floorCount": 1,
+    "location": "Concept design",
+    "description": "A two-bedroom apartment concept with a balcony and a connected living and dining area.",
+    "modelKind": "illustrative",
+    "planUrl": "/plans/two-bedroom-apartment.json",
+    "previewUrl": "/plan-previews/two-bedroom-apartment.svg",
+    "sourceFiles": [
+      {
+        "name": "2bhk-apartment-plan-drawing.dxf",
+        "url": "/source-plans/two-bedroom-apartment-2bhk-apartment-plan-drawing.dxf"
+      }
+    ],
+    "thumbnailUrl": "",
+    "measurementNote": "Concept specifications. Check source drawings for dimensions; illustrative model is not to scale."
+  },
+  {
+    "slug": "two-bedroom-garage",
+    "name": "The Parkside House",
+    "category": "Independent houses",
+    "configuration": "2BHK",
+    "bedrooms": 2,
+    "bathrooms": 2,
+    "area": 1631,
+    "floorCount": 1,
+    "location": "Concept design",
+    "description": "A two-bedroom house concept with a study, utility room and integrated single-car garage.",
+    "modelKind": "illustrative",
+    "planUrl": "/plans/two-bedroom-garage.json",
+    "previewUrl": "/plan-previews/two-bedroom-garage.svg",
+    "sourceFiles": [
+      {
+        "name": "two-bedroom-two-bath-house-with-one-car-garage-plan-drawing.dxf",
+        "url": "/source-plans/two-bedroom-garage-two-bedroom-two-bath-house-with-one-car-garage-plan-drawing.dxf"
+      }
+    ],
+    "thumbnailUrl": "",
+    "measurementNote": "Concept specifications. Check source drawings for dimensions; illustrative model is not to scale."
+  },
+  {
+    "slug": "two-bedroom-duplex",
+    "name": "The Linden Duplex",
+    "category": "Independent houses",
+    "configuration": "2BHK",
+    "bedrooms": 2,
+    "bathrooms": 2,
+    "area": 1345,
+    "floorCount": 2,
+    "location": "Concept design",
+    "description": "A two-storey, two-bedroom layout with room to work, gather and unwind.",
+    "modelKind": "plan",
+    "planUrl": "/plans/two-bedroom-duplex.json",
+    "previewUrl": "/plan-previews/two-bedroom-duplex.svg",
+    "sourceFiles": [
+      {
+        "name": "two-bedroom-two-story-house-metric.pdf",
+        "url": "/source-plans/two-bedroom-duplex-two-bedroom-two-story-house-metric.pdf"
+      },
+      {
+        "name": "two-bedroom-two-story-house.plan",
+        "url": "/source-plans/two-bedroom-duplex-two-bedroom-two-story-house.plan"
+      }
+    ],
+    "thumbnailUrl": "",
+    "measurementNote": "Area and room counts from the source plan brief."
+  },
+  {
+    "slug": "compact-three-bedroom",
+    "name": "The Family Courtyard",
+    "category": "Independent houses",
+    "configuration": "3BHK",
+    "bedrooms": 3,
+    "bathrooms": 2,
+    "area": 1206,
+    "floorCount": 1,
+    "location": "Concept design",
+    "description": "A thoughtfully arranged three-bedroom home with all living spaces on one level.",
+    "modelKind": "plan",
+    "planUrl": "/plans/compact-three-bedroom.json",
+    "previewUrl": "/plan-previews/compact-three-bedroom.svg",
+    "sourceFiles": [
+      {
+        "name": "compact-three-bedroom-house-metric.pdf",
+        "url": "/source-plans/compact-three-bedroom-compact-three-bedroom-house-metric.pdf"
+      },
+      {
+        "name": "compact-three-bedroom-house.plan",
+        "url": "/source-plans/compact-three-bedroom-compact-three-bedroom-house.plan"
+      }
+    ],
+    "thumbnailUrl": "",
+    "measurementNote": "Area and room counts from the source plan brief."
+  },
+  {
+    "slug": "three-bedroom-duplex",
+    "name": "The Terrace House",
+    "category": "Independent houses",
+    "configuration": "3BHK",
+    "bedrooms": 3,
+    "bathrooms": 2,
+    "area": 1399,
+    "floorCount": 2,
+    "location": "Concept design",
+    "description": "A three-bedroom home that balances shared living with a private upper floor.",
+    "modelKind": "plan",
+    "planUrl": "/plans/three-bedroom-duplex.json",
+    "previewUrl": "/plan-previews/three-bedroom-duplex.svg",
+    "sourceFiles": [
+      {
+        "name": "three-bedroom-two-story-house-metric.pdf",
+        "url": "/source-plans/three-bedroom-duplex-three-bedroom-two-story-house-metric.pdf"
+      },
+      {
+        "name": "three-bedroom-two-story-house.plan",
+        "url": "/source-plans/three-bedroom-duplex-three-bedroom-two-story-house.plan"
+      }
+    ],
+    "thumbnailUrl": "",
+    "measurementNote": "Area and room counts from the source plan brief."
+  },
+  {
+    "slug": "l-shaped-house",
+    "name": "The L-shaped Residence",
+    "category": "Independent houses",
+    "configuration": "3BHK",
+    "bedrooms": 3,
+    "bathrooms": 2,
+    "area": 1830,
+    "floorCount": 1,
+    "location": "Concept design",
+    "description": "An expansive three-bedroom layout with an L-shaped footprint and garden connections.",
+    "modelKind": "plan",
+    "planUrl": "/plans/l-shaped-house.json",
+    "previewUrl": "/plan-previews/l-shaped-house.svg",
+    "sourceFiles": [
+      {
+        "name": "three-bedroom-l-shaped-house-metric.pdf",
+        "url": "/source-plans/l-shaped-house-three-bedroom-l-shaped-house-metric.pdf"
+      },
+      {
+        "name": "three-bedroom-l-shaped-house.plan",
+        "url": "/source-plans/l-shaped-house-three-bedroom-l-shaped-house.plan"
+      }
+    ],
+    "thumbnailUrl": "",
+    "measurementNote": "Area and room counts from the source plan brief."
+  },
+  {
+    "slug": "indian-bungalow",
+    "name": "The Northlight Bungalow",
+    "category": "Bungalows",
+    "configuration": "3BHK",
+    "bedrooms": 3,
+    "bathrooms": 3,
+    "area": 3140,
+    "floorCount": 2,
+    "location": "Concept design",
+    "description": "A north-facing G+1 bungalow concept, with separate ground and first-floor source drawings.",
+    "modelKind": "illustrative",
+    "planUrl": "/plans/indian-bungalow.json",
+    "previewUrl": "/plan-previews/indian-bungalow.svg",
+    "sourceFiles": [
+      {
+        "name": "3bhk-house-first-floor-plan-60-x-120-ft-north-facing-plot.dxf",
+        "url": "/source-plans/indian-bungalow-3bhk-house-first-floor-plan-60-x-120-ft-north-facing-plot.dxf"
+      },
+      {
+        "name": "3bhk-house-ground-floor-plan-60-x-120-ft-north-facing-plot.dxf",
+        "url": "/source-plans/indian-bungalow-3bhk-house-ground-floor-plan-60-x-120-ft-north-facing-plot.dxf"
+      }
+    ],
+    "thumbnailUrl": "",
+    "measurementNote": "Concept specifications. Check source drawings for dimensions; illustrative model is not to scale."
+  },
+  {
+    "slug": "modern-bungalow",
+    "name": "The Linear Bungalow",
+    "category": "Bungalows",
+    "configuration": "3BHK",
+    "bedrooms": 3,
+    "bathrooms": 2,
+    "area": 3014,
+    "floorCount": 2,
+    "location": "Concept design",
+    "description": "A modern 14 × 10 metre G+1 house concept with three bedrooms and two distinct living levels.",
+    "modelKind": "illustrative",
+    "planUrl": "/plans/modern-bungalow.json",
+    "previewUrl": "/plan-previews/modern-bungalow.svg",
+    "sourceFiles": [
+      {
+        "name": "modern-house-14-x-10-m-ground-and-first-floor-plans-1-100.dxf",
+        "url": "/source-plans/modern-bungalow-modern-house-14-x-10-m-ground-and-first-floor-plans-1-100.dxf"
+      }
+    ],
+    "thumbnailUrl": "",
+    "measurementNote": "Concept specifications. Check source drawings for dimensions; illustrative model is not to scale."
+  },
+  {
+    "slug": "three-storey-house",
+    "name": "The Three-level Residence",
+    "category": "Bungalows",
+    "configuration": "4BHK",
+    "bedrooms": 4,
+    "bathrooms": 4,
+    "area": 2368,
+    "floorCount": 3,
+    "location": "Concept design",
+    "description": "A vertical family home with four bedrooms arranged over three storeys.",
+    "modelKind": "plan",
+    "planUrl": "/plans/three-storey-house.json",
+    "previewUrl": "/plan-previews/three-storey-house.svg",
+    "sourceFiles": [
+      {
+        "name": "three-story-house-metric.pdf",
+        "url": "/source-plans/three-storey-house-three-story-house-metric.pdf"
+      },
+      {
+        "name": "three-story-house.plan",
+        "url": "/source-plans/three-storey-house-three-story-house.plan"
+      }
+    ],
+    "thumbnailUrl": "",
+    "measurementNote": "Area and room counts from the source plan brief."
+  },
+  {
+    "slug": "forty-sixty-villa",
+    "name": "The Courtyard Villa",
+    "category": "Villas",
+    "configuration": "2BHK",
+    "bedrooms": 2,
+    "bathrooms": 2,
+    "area": 1700,
+    "floorCount": 1,
+    "location": "Concept design",
+    "description": "A ground-floor villa design for a 40 × 60 foot plot, with two suites and a double-height lounge.",
+    "modelKind": "illustrative",
+    "planUrl": "/plans/forty-sixty-villa.json",
+    "previewUrl": "/plan-previews/forty-sixty-villa.svg",
+    "sourceFiles": [
+      {
+        "name": "FreeHousePlanner_40x60ft_G.dxf",
+        "url": "/source-plans/forty-sixty-villa-FreeHousePlanner_40x60ft_G.dxf"
+      }
+    ],
+    "thumbnailUrl": "",
+    "measurementNote": "Concept specifications. Check source drawings for dimensions; illustrative model is not to scale."
+  },
+  {
+    "slug": "mediterranean-villa",
+    "name": "The Mediterranean Villa",
+    "category": "Villas",
+    "configuration": "4BHK",
+    "bedrooms": 4,
+    "bathrooms": 5,
+    "area": 4613,
+    "floorCount": 2,
+    "location": "Concept design",
+    "description": "A four-bedroom villa concept with a loggia, family rooms and generous entertaining spaces.",
+    "modelKind": "illustrative",
+    "planUrl": "/plans/mediterranean-villa.json",
+    "previewUrl": "/plan-previews/mediterranean-villa.svg",
+    "sourceFiles": [
+      {
+        "name": "mediterranean-villa-plan-drawing.dxf",
+        "url": "/source-plans/mediterranean-villa-mediterranean-villa-plan-drawing.dxf"
+      }
+    ],
+    "thumbnailUrl": "",
+    "measurementNote": "Concept specifications. Check source drawings for dimensions; illustrative model is not to scale."
+  },
+  {
+    "slug": "two-storey-villa",
+    "name": "The Horizon Villa",
+    "category": "Villas",
+    "configuration": "4BHK",
+    "bedrooms": 4,
+    "bathrooms": 3,
+    "area": 3617,
+    "floorCount": 2,
+    "location": "Concept design",
+    "description": "A contemporary two-storey villa concept with four bedrooms and open family spaces.",
+    "modelKind": "illustrative",
+    "planUrl": "/plans/two-storey-villa.json",
+    "previewUrl": "/plan-previews/two-storey-villa.svg",
+    "sourceFiles": [
+      {
+        "name": "two-storey-villa-plan-drawing.dxf",
+        "url": "/source-plans/two-storey-villa-two-storey-villa-plan-drawing.dxf"
+      }
+    ],
+    "thumbnailUrl": "",
+    "measurementNote": "Concept specifications. Check source drawings for dimensions; illustrative model is not to scale."
+  },
+  {
+    "slug": "small-farmhouse",
+    "name": "The Field House",
+    "category": "Farmhouses",
+    "configuration": "2BHK",
+    "bedrooms": 2,
+    "bathrooms": 2,
+    "area": 1184,
+    "floorCount": 1,
+    "location": "Concept design",
+    "description": "An intimate two-bedroom farmhouse with an easy connection to the outdoors.",
+    "modelKind": "plan",
+    "planUrl": "/plans/small-farmhouse.json",
+    "previewUrl": "/plan-previews/small-farmhouse.svg",
+    "sourceFiles": [
+      {
+        "name": "small-farmhouse-metric.pdf",
+        "url": "/source-plans/small-farmhouse-small-farmhouse-metric.pdf"
+      },
+      {
+        "name": "small-farmhouse.plan",
+        "url": "/source-plans/small-farmhouse-small-farmhouse.plan"
+      }
+    ],
+    "thumbnailUrl": "",
+    "measurementNote": "Area and room counts from the source plan brief."
+  },
+  {
+    "slug": "single-storey-farmhouse",
+    "name": "The Meadow Farmhouse",
+    "category": "Farmhouses",
+    "configuration": "3BHK",
+    "bedrooms": 3,
+    "bathrooms": 2,
+    "area": 1776,
+    "floorCount": 1,
+    "location": "Concept design",
+    "description": "A single-storey farmhouse with three bedrooms and generous shared living spaces.",
+    "modelKind": "plan",
+    "planUrl": "/plans/single-storey-farmhouse.json",
+    "previewUrl": "/plan-previews/single-storey-farmhouse.svg",
+    "sourceFiles": [
+      {
+        "name": "one-story-farmhouse-metric.pdf",
+        "url": "/source-plans/single-storey-farmhouse-one-story-farmhouse-metric.pdf"
+      },
+      {
+        "name": "one-story-farmhouse.plan",
+        "url": "/source-plans/single-storey-farmhouse-one-story-farmhouse.plan"
+      }
+    ],
+    "thumbnailUrl": "",
+    "measurementNote": "Area and room counts from the source plan brief."
+  },
+  {
+    "slug": "modern-farmhouse",
+    "name": "The Modern Farmhouse",
+    "category": "Farmhouses",
+    "configuration": "4BHK",
+    "bedrooms": 4,
+    "bathrooms": 3,
+    "area": 2207,
+    "floorCount": 2,
+    "location": "Concept design",
+    "description": "A modern four-bedroom farmhouse with a spacious layout across two floors.",
+    "modelKind": "plan",
+    "planUrl": "/plans/modern-farmhouse.json",
+    "previewUrl": "/plan-previews/modern-farmhouse.svg",
+    "sourceFiles": [
+      {
+        "name": "modern-farmhouse-metric.pdf",
+        "url": "/source-plans/modern-farmhouse-modern-farmhouse-metric.pdf"
+      },
+      {
+        "name": "modern-farmhouse.plan",
+        "url": "/source-plans/modern-farmhouse-modern-farmhouse.plan"
+      }
+    ],
+    "thumbnailUrl": "",
+    "measurementNote": "Area and room counts from the source plan brief."
+  }
+]
