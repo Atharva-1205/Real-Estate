@@ -12,7 +12,18 @@ function clippedRaycast(this:Mesh,ray:Raycaster,hits:Intersection[]){
   const material=Array.isArray(this.material)?this.material[0]:this.material;
   hits.push(...candidates.filter(hit=>!material.clippingPlanes?.some(plane=>plane.distanceToPoint(hit.point)<0)));
 }
-const geometries={box:new BoxGeometry(1,1,1),soft:new RoundedBoxGeometry(1,1,1,2,.07),pillow:new RoundedBoxGeometry(1,1,1,3,.23),cylinder:new CylinderGeometry(.5,.5,1,12),sphere:new SphereGeometry(.5,12,8),ring:new TorusGeometry(.35,.04,6,16)};
+function pillowGeometry(){
+  const geometry=new SphereGeometry(1,40,24),p=geometry.attributes.position;
+  for(let i=0;i<p.count;i++){
+    const x=p.getX(i),y=p.getY(i),z=p.getZ(i);
+    // Inflated fabric tapers to a pinched perimeter instead of flat box sides.
+    const px=Math.sign(x)*Math.pow(Math.abs(x),.55)*.5,pz=Math.sign(z)*Math.pow(Math.abs(z),.55)*.5;
+    const crease=.018*Math.sin(px*48+pz*7)*Math.pow(Math.max(Math.abs(px),Math.abs(pz))*2,6);
+    p.setXYZ(i,px,y*(.48+crease),pz);
+  }
+  geometry.computeVertexNormals();return geometry;
+}
+const geometries={box:new BoxGeometry(1,1,1),soft:new RoundedBoxGeometry(1,1,1,2,.07),pillow:pillowGeometry(),cylinder:new CylinderGeometry(.5,.5,1,12),sphere:new SphereGeometry(.5,12,8),ring:new TorusGeometry(.35,.04,6,16)};
 function Duvet({w,d,h}:{w:number;d:number;h:number}){
   const materials=useMaterials();
   const cloth=useMemo(()=>{

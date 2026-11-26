@@ -7,6 +7,7 @@ import {advanceDoor,doorKey} from '@/lib/doors.mjs';
 import {useMaterials,CutawayMaterials} from './materials';
 import {Part} from './furniture';
 import {StaticInteriors} from './static-interiors';
+import {PlanFurniture} from './plan-furniture';
 
 export type DoorMotion=React.RefObject<Record<string,number>>;
 export type DoorTargets=Record<string,boolean>;
@@ -18,10 +19,10 @@ function WallInstances({floor,mode,skirting=false}:{floor:Floor;mode:ViewingMode
     const bottom=w.y-w.height/2,height=mode==='dollhouse'?Math.min(w.height,1.25-bottom):w.height;
     q.setFromAxisAngle(axis,w.angle);matrix.compose(new Vector3(w.x,skirting?.06:mode==='plan'?.11:bottom+height/2,w.z),q,new Vector3(w.length,skirting?.12:mode==='plan'?.22:height,w.thickness+(skirting?.018:0)));mesh.setMatrixAt(i,matrix);
   });mesh.instanceMatrix.needsUpdate=true;mesh.computeBoundingSphere();gl.shadowMap.needsUpdate=true;},[walls,mode,skirting,gl]);
-  return <instancedMesh ref={ref} args={[undefined,undefined,walls.length]} userData={{wallHeight:skirting?0:mode==='walk'?floor.height:mode==='dollhouse'?1.25:.22}} material={skirting?materials.trim:materials.plaster} castShadow receiveShadow><boxGeometry args={[1,1,1]}/></instancedMesh>;
+  return <instancedMesh ref={ref} args={[undefined,undefined,walls.length]} userData={{wallHeight:skirting?0:mode==='walk'?floor.height:mode==='dollhouse'?1.25:.22}} material={skirting?materials.trim:mode==='plan'?materials.dark:materials.plaster} castShadow receiveShadow><boxGeometry args={[1,1,1]}/></instancedMesh>;
 }
 
-function SurfaceMesh({surfaces,finish,y=0,ceiling=false}:{surfaces:FloorSurface[];finish:FloorSurface['finish'];y?:number;ceiling?:boolean}){
+function SurfaceMesh({surfaces,finish,y=0,ceiling=false,plan=false}:{plan?:boolean;surfaces:FloorSurface[];finish:FloorSurface['finish'];y?:number;ceiling?:boolean}){
   const m=useMaterials();
   const geometry=useMemo(()=>{
     const positions:number[]=[],uv:number[]=[],normals:number[]=[];
@@ -33,13 +34,13 @@ function SurfaceMesh({surfaces,finish,y=0,ceiling=false}:{surfaces:FloorSurface[
     const g=new BufferGeometry();g.setAttribute('position',new Float32BufferAttribute(positions,3));g.setAttribute('uv',new Float32BufferAttribute(uv,2));g.setAttribute('normal',new Float32BufferAttribute(normals,3));return g;
   },[surfaces,finish,y,ceiling]);
   useEffect(()=>()=>geometry.dispose(),[geometry]);
-  return <mesh geometry={geometry} userData={{isCeiling:ceiling}} material={ceiling?m.plaster:finish==='wood'?m.floorWood:m[finish]} receiveShadow castShadow={ceiling}/>;
+  return <mesh geometry={geometry} userData={{isCeiling:ceiling}} material={plan?m.trim:ceiling?m.plaster:finish==='wood'?m.floorWood:m[finish]} receiveShadow castShadow={ceiling}/>;
 }
 
 function FinishedFloors({floor,mode}:{floor:Floor;mode:ViewingMode}){
   const surfaces=useMemo(()=>floor.surfaces?.length?floor.surfaces:[{x:(floor.bounds.minX+floor.bounds.maxX)/2,z:(floor.bounds.minZ+floor.bounds.maxZ)/2,width:floor.bounds.maxX-floor.bounds.minX,length:floor.bounds.maxZ-floor.bounds.minZ,finish:'stone' as const,roomId:''}],[floor]);
   const groups=useMemo(()=>Object.fromEntries(['wood','stone','tile','bath','outdoor'].map(f=>[f,surfaces.filter(s=>s.finish===f)])),[surfaces]);
-  return <>{Object.entries(groups).map(([finish,list])=>list.length?<SurfaceMesh key={finish} finish={finish as FloorSurface['finish']} surfaces={list} y={.008}/>:null)}{mode==='walk'&&<SurfaceMesh surfaces={surfaces} finish="stone" ceiling y={floor.height-.015}/>}</>;
+  return <>{Object.entries(groups).map(([finish,list])=>list.length?<SurfaceMesh key={finish} finish={finish as FloorSurface['finish']} surfaces={list} plan={mode==='plan'} y={.008}/>:null)}{mode==='walk'&&<SurfaceMesh surfaces={surfaces} finish="stone" ceiling y={floor.height-.015}/>}</>;
 }
 
 function WindowFrame({window:w}:{window:WindowOpening}){
@@ -89,7 +90,7 @@ function StairsAndTerraces({floor}:{floor:Floor}){
 
 export function Architecture({floor,floorIndex,mode,targets,motion,onToggle,interactive=true,elevation=0}:{floor:Floor;floorIndex:number;mode:ViewingMode;targets:DoorTargets;motion:DoorMotion;onToggle:(key:string)=>void;interactive?:boolean;elevation?:number}){
   const openings=<>{mode!=='plan'&&floor.windows?.map(w=><WindowFrame key={w.id} window={w}/>)}{floor.doors?.map(d=><DoorObject key={d.id} door={d} floorIndex={floorIndex} mode={mode} targets={targets} motion={motion} onToggle={onToggle} interactive={interactive}/>)}</>;
-  return <><FinishedFloors floor={floor} mode={mode}/><WallInstances floor={floor} mode={mode}/>{mode!=='plan'&&<WallInstances floor={floor} mode={mode} skirting/>}<StaticInteriors floor={floor} elevation={elevation}/>{mode==='dollhouse'?<CutawayMaterials height={elevation+1.25}>{openings}</CutawayMaterials>:openings}<StairsAndTerraces floor={floor}/></>;
+  return <><FinishedFloors floor={floor} mode={mode}/><WallInstances floor={floor} mode={mode}/>{mode!=='plan'&&<WallInstances floor={floor} mode={mode} skirting/>}{mode==='plan'?<PlanFurniture floor={floor}/>:<StaticInteriors floor={floor} elevation={elevation}/>}{mode!=='walk'?<CutawayMaterials height={elevation+(mode==='plan'?.22:1.25)}>{openings}</CutawayMaterials>:openings}<StairsAndTerraces floor={floor}/></>;
 }
 
 

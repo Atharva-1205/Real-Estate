@@ -12,7 +12,7 @@ export function fixedObstacles(floor:Floor):Wall[]{
   return [...floor.walls,...furnitureColliders(floor.furniture),...(floor.stairs||[]).map(s=>({x:s.x,z:s.z,length:s.width,thickness:s.length,height:s.height,y:s.height/2,angle:s.rotation}))];
 }
 
-export function FirstPersonControls({floor,floorIndex,movement,motion,onNearby,onToggle}:{floor:Floor;floorIndex:number;movement:React.RefObject<Movement>;motion:DoorMotion;onNearby:(key:string|null)=>void;onToggle:(key:string)=>void}){
+export function FirstPersonControls({floor,floorIndex,movement,motion,onNearby,onToggle,exploring}:{exploring:boolean;floor:Floor;floorIndex:number;movement:React.RefObject<Movement>;motion:DoorMotion;onNearby:(key:string|null)=>void;onToggle:(key:string)=>void}){
   const{camera,gl}=useThree();const keys=useRef(new Set<string>()),euler=useRef(new Euler(0,0,0,'YXZ'));
   const drag=useRef<{x:number;y:number;distance:number}|null>(null),velocity=useRef(new Vector3()),nearby=useRef<string|null>(null),elapsed=useRef(0);
   const callbacks=useRef({onNearby,onToggle});callbacks.current={onNearby,onToggle};
@@ -21,29 +21,29 @@ export function FirstPersonControls({floor,floorIndex,movement,motion,onNearby,o
   const directions=useMemo(()=>({forward:new Vector3(),right:new Vector3(),desired:new Vector3()}),[]);
   const lookTarget=useRef(new Quaternion()),lastRotation=useRef(new Quaternion()),looking=useRef(false);
   useEffect(()=>{
-    const canvas=gl.domElement;
+    const canvas=gl.domElement;nearby.current=null;canvas.tabIndex=0;canvas.setAttribute('aria-label','3D property view. Drag to look around.');
     const down=(e:KeyboardEvent)=>{
-      if((e.target as HTMLElement)?.closest('input,select,textarea'))return;
+      if((e.target as HTMLElement)?.closest('input,select,textarea,button,a')||!canvas.matches(':focus'))return;
       const key=e.key.toLowerCase();
-      if(key==='e'&&!e.repeat&&nearby.current){e.preventDefault();callbacks.current.onToggle(nearby.current);}
-      if(['w','a','s','d','arrowup','arrowdown','arrowleft','arrowright'].includes(key)){e.preventDefault();keys.current.add(key);}
+      if(key==='e'&&!e.repeat){const door=nearestDoor(floor.doors||[],camera.position,floor.walls);if(door){e.preventDefault();callbacks.current.onToggle(doorKey(floorIndex,door.id));}}
+      if(exploring&&['w','a','s','d','arrowup','arrowdown','arrowleft','arrowright'].includes(key)){e.preventDefault();keys.current.add(key);}
     };
     const up=(e:KeyboardEvent)=>keys.current.delete(e.key.toLowerCase());
     const clear=()=>{keys.current.clear();drag.current=null;velocity.current.set(0,0,0);Object.keys(movement.current).forEach(k=>movement.current[k as keyof Movement]=false);};
-    const start=(e:PointerEvent)=>{if(e.button!==0)return;drag.current={x:e.clientX,y:e.clientY,distance:0};canvas.setPointerCapture(e.pointerId);};
+    const start=(e:PointerEvent)=>{if(e.button!==0)return;canvas.focus({preventScroll:true});drag.current={x:e.clientX,y:e.clientY,distance:0};canvas.setPointerCapture(e.pointerId);};
     const end=()=>{drag.current=null;};
     const look=(e:PointerEvent)=>{
       const locked=document.pointerLockElement===canvas,point=drag.current;if(!locked&&!point)return;
       const dx=locked?e.movementX:e.clientX-point!.x,dy=locked?e.movementY:e.clientY-point!.y;
       if(point){point.x=e.clientX;point.y=e.clientY;point.distance+=Math.abs(dx)+Math.abs(dy);if(point.distance<5)return;}
       if(!looking.current)euler.current.setFromQuaternion(camera.quaternion);
-      euler.current.y-=dx*.003;euler.current.x=Math.max(-1.2,Math.min(1.2,euler.current.x-dy*.003));lookTarget.current.setFromEuler(euler.current);lastRotation.current.copy(camera.quaternion);looking.current=true;
+      euler.current.y-=dx*.0022;euler.current.x=Math.max(-.85,Math.min(.85,euler.current.x-dy*.0022));lookTarget.current.setFromEuler(euler.current);lastRotation.current.copy(camera.quaternion);looking.current=true;
     };
-    const lock=()=>{if(matchMedia('(pointer:fine)').matches)canvas.requestPointerLock?.()?.catch?.(()=>{});};
+    const lock=()=>{if(exploring&&matchMedia('(pointer:fine)').matches)canvas.requestPointerLock?.()?.catch?.(()=>{});};
     window.addEventListener('keydown',down);window.addEventListener('keyup',up);window.addEventListener('blur',clear);
     canvas.addEventListener('pointerdown',start);canvas.addEventListener('pointerup',end);canvas.addEventListener('pointercancel',end);canvas.addEventListener('lostpointercapture',end);canvas.addEventListener('pointermove',look);canvas.addEventListener('dblclick',lock);
     return()=>{clear();callbacks.current.onNearby(null);window.removeEventListener('keydown',down);window.removeEventListener('keyup',up);window.removeEventListener('blur',clear);canvas.removeEventListener('pointerdown',start);canvas.removeEventListener('pointerup',end);canvas.removeEventListener('pointercancel',end);canvas.removeEventListener('lostpointercapture',end);canvas.removeEventListener('pointermove',look);canvas.removeEventListener('dblclick',lock);if(document.pointerLockElement===canvas)document.exitPointerLock();};
-  },[camera,gl,floor,movement]);
+  },[camera,gl,floor,floorIndex,movement,exploring]);
   useFrame((_,dt)=>{
     const delta=Math.min(dt,.05),k=keys.current,m=movement.current;
     // Room navigation/reset owns camera orientation; discard any previous drag target.
@@ -53,7 +53,8 @@ export function FirstPersonControls({floor,floorIndex,movement,motion,onNearby,o
     const side=Number(m.right||k.has('d')||k.has('arrowright'))-Number(m.left||k.has('a')||k.has('arrowleft'));
     camera.getWorldDirection(directions.forward);directions.forward.y=0;directions.forward.normalize();directions.right.set(-directions.forward.z,0,directions.forward.x);
     directions.desired.copy(directions.forward).multiplyScalar(forward).addScaledVector(directions.right,side);
-    if(directions.desired.lengthSq()>0)directions.desired.normalize().multiplyScalar(1.85);
+    if(!exploring)directions.desired.set(0,0,0);
+    if(directions.desired.lengthSq()>0)directions.desired.normalize().multiplyScalar(1.35);
     velocity.current.lerp(directions.desired,1-Math.exp(-delta*14));
     if(velocity.current.lengthSq()>.00001){
       const dynamic=[...obstacles,...doorColliders(floor.doors||[],motion.current,floorIndex)];

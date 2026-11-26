@@ -10,11 +10,13 @@ page.on('console',m=>{if(m.type()==='error'&&/THREE|WebGL|shader/i.test(m.text()
 page.on('response',r=>{if(r.url().includes('/visualization/'))requests.push({url:r.url(),status:r.status()});if(r.status()>=400&&r.url().includes('__next.'))errors.push(`Static navigation asset missing: ${r.url()}`);});
 try{
   await page.goto(`${base}/property/tiny-house/?debug3d`,{waitUntil:'networkidle'});await page.locator('canvas[data-camera]').waitFor();await page.locator('.viewer-shell').scrollIntoViewIfNeeded();
-  await page.waitForFunction(()=>document.querySelector('canvas')?.dataset.wallHeight==='1.25');
+  await page.getByRole('button',{name:'Dollhouse',exact:true}).click();
+  await page.waitForFunction(()=>document.querySelector('.viewer-stage')?.getAttribute('aria-busy')==='false'&&document.querySelector('canvas')?.dataset.wallHeight==='1.25');
   assert.equal(await page.locator('canvas').getAttribute('data-ceilings'),'0');
   await page.locator('.viewer-shell').screenshot({path:'test-results/archviz-final-dollhouse.png'});
   await page.getByRole('combobox',{name:'Navigate to room'}).selectOption({label:'Main bedroom'});
   await page.waitForFunction(()=>{const d=document.querySelector('canvas')?.dataset;return d?.background==='Texture'&&d.ceilings==='1'&&+d.wallHeight>2.5;});
+  await page.waitForFunction(()=>document.querySelector('.viewer-stage').getAttribute('aria-busy')==='false');
   assert.equal(await page.locator('canvas').getAttribute('data-environment'),'true');
   assert.equal(await page.locator('canvas').getAttribute('data-output-space'),'srgb');
   await page.waitForTimeout(1000);
@@ -25,7 +27,7 @@ try{
   await page.waitForFunction(id=>JSON.parse(document.querySelector('canvas').dataset.lamps).some(l=>l.id===id&&l.on),lamp.id);
   await page.locator('.viewer-shell').screenshot({path:'test-results/archviz-final-bedroom.png'});
   await page.getByRole('combobox',{name:'Navigate to room'}).selectOption({label:'Living and kitchen'});
-  await page.waitForTimeout(1500);assert.equal(await page.locator('canvas').getAttribute('data-background'),'Texture');
+  await page.waitForFunction(()=>document.querySelector('.viewer-stage').getAttribute('aria-busy')==='false');await page.waitForTimeout(500);assert.equal(await page.locator('canvas').getAttribute('data-background'),'Texture');
   await page.locator('.viewer-shell').screenshot({path:'test-results/archviz-final-living.png'});
   await page.getByRole('button',{name:'Dollhouse',exact:true}).click();await page.waitForFunction(()=>document.querySelector('canvas').dataset.ceilings==='0');
   await page.getByRole('button',{name:'Walkthrough',exact:true}).click();await page.waitForFunction(()=>document.querySelector('canvas').dataset.background==='Texture');
