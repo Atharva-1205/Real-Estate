@@ -5,7 +5,8 @@ import {BufferGeometry,Float32BufferAttribute,Group,InstancedMesh,Matrix4,Quater
 import type {Door,Floor,FloorSurface,ViewingMode,WindowOpening} from '@/types/property';
 import {advanceDoor,doorKey} from '@/lib/doors.mjs';
 import {useMaterials} from './materials';
-import {Part,Furnishing} from './furniture';
+import {Part} from './furniture';
+import {StaticInteriors} from './static-interiors';
 
 export type DoorMotion=React.RefObject<Record<string,number>>;
 export type DoorTargets=Record<string,boolean>;
@@ -86,6 +87,7 @@ function StairsAndTerraces({floor}:{floor:Floor}){
 }
 
 export function Architecture({floor,floorIndex,mode,targets,motion,onToggle,interactive=true}:{floor:Floor;floorIndex:number;mode:ViewingMode;targets:DoorTargets;motion:DoorMotion;onToggle:(key:string)=>void;interactive?:boolean}){
-  return <><FinishedFloors floor={floor} mode={mode}/><WallInstances floor={floor} mode={mode}/>{mode!=='plan'&&<WallInstances floor={floor} mode={mode} skirting/>}{floor.furniture.map((f,i)=><Furnishing key={f.id||i} f={f} windows={floor.windows}/>)}{mode!=='plan'&&floor.windows?.map(w=><WindowFrame key={w.id} window={w}/>)}{floor.doors?.map(d=><DoorObject key={d.id} door={d} floorIndex={floorIndex} mode={mode} targets={targets} motion={motion} onToggle={onToggle} interactive={interactive}/>)}<StairsAndTerraces floor={floor}/></>;
+  return <><FinishedFloors floor={floor} mode={mode}/><WallInstances floor={floor} mode={mode}/>{mode!=='plan'&&<WallInstances floor={floor} mode={mode} skirting/>}<StaticInteriors floor={floor}/>{mode!=='plan'&&floor.windows?.map(w=><WindowFrame key={w.id} window={w}/>)}{floor.doors?.map(d=><DoorObject key={d.id} door={d} floorIndex={floorIndex} mode={mode} targets={targets} motion={motion} onToggle={onToggle} interactive={interactive}/>)}<StairsAndTerraces floor={floor}/></>;
 }
+
 

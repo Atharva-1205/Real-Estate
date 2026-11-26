@@ -9,7 +9,7 @@ npm install
 npm run dev
 ```
 
-Open http://127.0.0.1:3000. `npm run build` exports the complete site into `out/`; no backend or server-side GPU is needed. `npm test` checks catalogue integrity, source geometry, furnishing clearance, room entry, door mechanics and collision behavior. `node scripts/browser-check.mjs` checks the existing pages; `node scripts/viewer-check.mjs` exercises all 18 tours, every room and door, and desktop/phone/tablet landscape interaction against a running local server using installed Windows Chrome.
+Open http://127.0.0.1:3000. To inspect the exported production build, run `node scripts/preview-static.mjs` and open http://127.0.0.1:3002. `npm run build` exports the complete site into `out/`; no backend or server-side GPU is needed. `npm test` checks catalogue integrity, source geometry, furnishing clearance, room entry, door mechanics and collision behavior. `node scripts/browser-check.mjs` checks the existing pages; `node scripts/viewer-check.mjs` exercises all 18 tours, every room and door, and desktop/phone/tablet landscape interaction against a running local server using installed Windows Chrome.
 
 ## Design assets
 
@@ -38,7 +38,7 @@ The contact form validates locally and explicitly reports that nothing is sent o
 
 ## Rendering budget
 
-The viewer loads lazily. Seven deterministic 256px textures are generated locally and reused, avoiding texture downloads; these canvas textures are uncompressed. Geometry and materials are shared, walls and skirting are instanced, and room surfaces are merged by finish. Desktop uses one 1024px shadow map; coarse-pointer devices disable real-time shadows and cap pixel ratio at 1.25. Frame-rate monitoring lowers pixel ratio when needed. Browser touch emulation verifies controls; physical-device GPU performance still needs device testing. Add `?debug3d` locally to expose camera, door and draw statistics on the canvas for the browser audit.
+The viewer loads lazily. Seven deterministic 256px textures are generated locally and reused, avoiding texture downloads; these canvas textures are uncompressed. Geometry and materials are shared; furniture, walls and skirting use instancing, and room surfaces are merged by finish. Desktop uses one 1024px shadow map; coarse-pointer devices disable real-time shadows and cap pixel ratio at 1.25. Frame-rate monitoring lowers pixel ratio when needed. Browser touch emulation verifies controls; physical-device GPU performance still needs device testing. Add `?debug3d` locally to expose camera, door and draw statistics on the canvas for the browser audit.
 
 ## Photography
 

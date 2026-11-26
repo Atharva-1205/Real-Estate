@@ -3,6 +3,8 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {safeRoomPosition,furnitureColliders} from '../lib/collision.mjs';
 import {doorColliders} from '../lib/doors.mjs';
+const base=process.env.VIEWER_BASE_URL||'http://127.0.0.1:3000';
+const interactionsOnly=process.argv.includes('--interactions-only');
 const catalogue=JSON.parse(fs.readFileSync('data/catalogue.json'));
 fs.mkdirSync('test-results',{recursive:true});
 const browser=await chromium.launch({executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe',headless:true,args:['--use-angle=swiftshader','--enable-unsafe-swiftshader']});
@@ -13,8 +15,8 @@ const waitData=async page=>{await page.locator('canvas[data-camera]').waitFor();
 const data=page=>page.locator('canvas').evaluate(c=>({camera:JSON.parse(c.dataset.camera),progress:JSON.parse(c.dataset.doorProgress),targets:JSON.parse(c.dataset.doorTargets),quaternion:c.dataset.quaternion,calls:+c.dataset.drawCalls,triangles:+c.dataset.triangles,clickable:JSON.parse(c.dataset.clickableDoors)}));
 const settle=async(page,keys,value)=>page.waitForFunction(({keys,value})=>{const c=document.querySelector('canvas');if(!c?.dataset.doorProgress)return false;const p=JSON.parse(c.dataset.doorProgress);return keys.every(k=>Math.abs((p[k]||0)-value)<.001);},{keys,value},{timeout:60000});
 try{
-  for(const property of catalogue){
-    await page.goto(`http://127.0.0.1:3000/property/${property.slug}/?debug3d`,{waitUntil:'networkidle'});await waitData(page);
+  for(const property of interactionsOnly?[]:catalogue){
+    await page.goto(`${base}/property/${property.slug}/?debug3d`,{waitUntil:'networkidle'});await waitData(page);
     const plan=JSON.parse(fs.readFileSync(`public/plans/${property.slug}.json`));
     assert.deepEqual((await data(page)).targets,{});
     for(let index=0;index<plan.floors.length;index++){
@@ -42,7 +44,7 @@ try{
     console.log(`PASS ${property.slug}: ${plan.floors.length} floors`);
   }
   // Real canvas pointer events: hit the rendered door, then verify a drag cannot toggle it.
-  await page.goto('http://127.0.0.1:3000/property/tiny-house/?debug3d',{waitUntil:'networkidle'});await waitData(page);
+  await page.goto(`${base}/property/tiny-house/?debug3d`,{waitUntil:'networkidle'});await waitData(page);
   await page.waitForFunction(()=>JSON.parse(document.querySelector('canvas').dataset.clickableDoors||'[]').length>0);
   let hit=(await data(page)).clickable[0],bounds=await page.locator('canvas').boundingBox();
   const px=bounds.x+hit.x*bounds.width,py=bounds.y+hit.y*bounds.height;
@@ -56,12 +58,12 @@ try{
   await page.route('**/plans/tiny-house.json',route=>route.fulfill({status:503,body:'unavailable'}));await page.reload({waitUntil:'networkidle'});await page.getByText('The design could not be loaded.',{exact:true}).waitFor();await page.unroute('**/plans/tiny-house.json');await page.getByRole('button',{name:'Try again',exact:true}).click();await waitData(page);
   for(const viewport of [{width:844,height:390},{width:1024,height:768}]){
     const touch=await browser.newContext({viewport,hasTouch:true,isMobile:true,deviceScaleFactor:1}),p=await touch.newPage();p.setDefaultTimeout(60000);p.on('pageerror',e=>errors.push(e.message));
-    await p.goto('http://127.0.0.1:3000/property/tiny-house/?debug3d',{waitUntil:'networkidle'});await waitData(p);await p.locator('.rotate-overlay').waitFor({state:'hidden'});
+    await p.goto(`${base}/property/tiny-house/?debug3d`,{waitUntil:'networkidle'});await waitData(p);await p.locator('.rotate-overlay').waitFor({state:'hidden'});
     await p.getByRole('combobox',{name:'Navigate to room'}).selectOption({label:'Main bedroom'});await p.locator('.door-interact').waitFor();await p.locator('.door-interact').tap();await p.waitForTimeout(700);assert.ok(Object.values((await data(p)).targets).some(Boolean));
     const session=await touch.newCDPSession(p),canvas=await p.locator('canvas').boundingBox();const x=canvas.x+canvas.width*.55,y=Math.min(viewport.height-70,canvas.y+canvas.height*.4);
     const before=await data(p);await session.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x,y,id:1}]});await session.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:x+60,y:y+10,id:1}]});await session.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});await p.waitForTimeout(300);const after=await data(p);assert.notEqual(after.quaternion,before.quaternion);assert.deepEqual(after.targets,before.targets);
     const button=await p.getByRole('button',{name:'Move back',exact:true}).boundingBox();await session.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:button.x+button.width/2,y:button.y+button.height/2,id:2}]});await p.waitForTimeout(600);await session.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});await p.waitForTimeout(200);assert.notDeepEqual((await data(p)).camera,after.camera);
     assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));await p.locator('.viewer-shell').screenshot({path:`test-results/tour-touch-${viewport.width}.png`});await touch.close();
   }
-  assert.deepEqual(errors,[]);fs.writeFileSync('test-results/viewer-report.json',JSON.stringify({properties:catalogue.length,floors:report.length,rooms,doors,report},null,2));console.log(`Viewer checks passed: ${catalogue.length} properties, ${report.length} floors, ${rooms} rooms, ${doors} doors; desktop and two touch landscape viewports.`);
+  assert.deepEqual(errors,[]);fs.writeFileSync(interactionsOnly?'test-results/interaction-report.json':'test-results/viewer-report.json',JSON.stringify({properties:catalogue.length,floors:report.length,rooms,doors,report},null,2));console.log(interactionsOnly?'Interaction checks passed: mesh click, independent state, drag distinction, E, movement, load retry, phone and tablet touch.':`Viewer checks passed: ${catalogue.length} properties, ${report.length} floors, ${rooms} rooms, ${doors} doors; desktop and two touch landscape viewports.`);
 }finally{await browser.close();}
