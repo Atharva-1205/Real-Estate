@@ -6,6 +6,7 @@ import {doorColliders} from '../lib/doors.mjs';
 const base=process.env.VIEWER_BASE_URL||'http://127.0.0.1:3000';
 const interactionsOnly=process.argv.includes('--interactions-only');
 const catalogue=JSON.parse(fs.readFileSync('data/catalogue.json'));
+const selected=interactionsOnly?[]:catalogue.filter(p=>!process.env.VIEWER_PROPERTY||p.slug===process.env.VIEWER_PROPERTY);
 fs.mkdirSync('test-results',{recursive:true});
 const browser=await chromium.launch({executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe',headless:true,args:['--use-angle=swiftshader','--enable-unsafe-swiftshader']});
 const errors=[],report=[];let rooms=0,doors=0;
@@ -15,7 +16,7 @@ const waitData=async page=>{await page.locator('canvas[data-camera]').waitFor();
 const data=page=>page.locator('canvas').evaluate(c=>({camera:JSON.parse(c.dataset.camera),progress:JSON.parse(c.dataset.doorProgress),targets:JSON.parse(c.dataset.doorTargets),quaternion:c.dataset.quaternion,calls:+c.dataset.drawCalls,triangles:+c.dataset.triangles,clickable:JSON.parse(c.dataset.clickableDoors)}));
 const settle=async(page,keys,value)=>page.waitForFunction(({keys,value})=>{const c=document.querySelector('canvas');if(!c?.dataset.doorProgress)return false;const p=JSON.parse(c.dataset.doorProgress);return keys.every(k=>Math.abs((p[k]||0)-value)<.001);},{keys,value},{timeout:60000});
 try{
-  for(const property of interactionsOnly?[]:catalogue){
+  for(const property of selected){
     await page.goto(`${base}/property/${property.slug}/?debug3d`,{waitUntil:'networkidle'});await waitData(page);
     const plan=JSON.parse(fs.readFileSync(`public/plans/${property.slug}.json`));
     assert.deepEqual((await data(page)).targets,{});
@@ -65,5 +66,5 @@ try{
     const button=await p.getByRole('button',{name:'Move back',exact:true}).boundingBox();await session.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:button.x+button.width/2,y:button.y+button.height/2,id:2}]});await p.waitForTimeout(600);await session.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});await p.waitForTimeout(200);assert.notDeepEqual((await data(p)).camera,after.camera);
     assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));await p.locator('.viewer-shell').screenshot({path:`test-results/tour-touch-${viewport.width}.png`});await touch.close();
   }
-  assert.deepEqual(errors,[]);fs.writeFileSync(interactionsOnly?'test-results/interaction-report.json':'test-results/viewer-report.json',JSON.stringify({properties:catalogue.length,floors:report.length,rooms,doors,report},null,2));console.log(interactionsOnly?'Interaction checks passed: mesh click, independent state, drag distinction, E, movement, load retry, phone and tablet touch.':`Viewer checks passed: ${catalogue.length} properties, ${report.length} floors, ${rooms} rooms, ${doors} doors; desktop and two touch landscape viewports.`);
-}finally{await browser.close();}
+  assert.deepEqual(errors,[]);fs.writeFileSync(interactionsOnly?'test-results/interaction-report.json':'test-results/viewer-report.json',JSON.stringify({properties:selected.length,floors:report.length,rooms,doors,report},null,2));console.log(interactionsOnly?'Interaction checks passed: mesh click, independent state, drag distinction, E, movement, load retry, phone and tablet touch.':`Viewer checks passed: ${selected.length} properties, ${report.length} floors, ${rooms} rooms, ${doors} doors; desktop and two touch landscape viewports.`);
+}catch(error){console.error('Viewer audit failure',page.url(),await data(page).catch(()=>null),errors);await page.screenshot({path:'test-results/viewer-failure.png'}).catch(()=>{});throw error;}finally{await browser.close();}
