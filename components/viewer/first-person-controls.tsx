@@ -1,0 +1,62 @@
+'use client';
+import {useEffect,useMemo,useRef} from 'react';
+import {useFrame,useThree} from '@react-three/fiber';
+import {Euler,Vector3} from 'three';
+import type {Floor,Wall} from '@/types/property';
+import {furnitureColliders,moveWithCollision} from '@/lib/collision.mjs';
+import {doorColliders,doorKey,nearestDoor} from '@/lib/doors.mjs';
+import type {DoorMotion} from './architecture';
+export type Movement={forward:boolean;back:boolean;left:boolean;right:boolean};
+
+export function fixedObstacles(floor:Floor):Wall[]{
+  return [...floor.walls,...furnitureColliders(floor.furniture),...(floor.stairs||[]).map(s=>({x:s.x,z:s.z,length:s.width,thickness:s.length,height:s.height,y:s.height/2,angle:s.rotation}))];
+}
+
+export function FirstPersonControls({floor,floorIndex,movement,motion,onNearby,onToggle}:{floor:Floor;floorIndex:number;movement:React.RefObject<Movement>;motion:DoorMotion;onNearby:(key:string|null)=>void;onToggle:(key:string)=>void}){
+  const{camera,gl}=useThree();const keys=useRef(new Set<string>()),euler=useRef(new Euler(0,0,0,'YXZ'));
+  const drag=useRef<{x:number;y:number;distance:number}|null>(null),velocity=useRef(new Vector3()),nearby=useRef<string|null>(null),elapsed=useRef(0);
+  const callbacks=useRef({onNearby,onToggle});callbacks.current={onNearby,onToggle};
+  const obstacles=useMemo(()=>fixedObstacles(floor),[floor]);
+  const surfaces=useMemo(()=>[...(floor.surfaces||[]),...(floor.platforms||[]).filter(p=>!p.elevation)],[floor]);
+  const directions=useMemo(()=>({forward:new Vector3(),right:new Vector3(),desired:new Vector3()}),[]);
+  useEffect(()=>{
+    const canvas=gl.domElement;
+    const down=(e:KeyboardEvent)=>{
+      if((e.target as HTMLElement)?.closest('input,select,textarea'))return;
+      const key=e.key.toLowerCase();
+      if(key==='e'&&!e.repeat&&nearby.current){e.preventDefault();callbacks.current.onToggle(nearby.current);}
+      if(['w','a','s','d','arrowup','arrowdown','arrowleft','arrowright'].includes(key)){e.preventDefault();keys.current.add(key);}
+    };
+    const up=(e:KeyboardEvent)=>keys.current.delete(e.key.toLowerCase());
+    const clear=()=>{keys.current.clear();drag.current=null;velocity.current.set(0,0,0);Object.keys(movement.current).forEach(k=>movement.current[k as keyof Movement]=false);};
+    const start=(e:PointerEvent)=>{if(e.button!==0)return;drag.current={x:e.clientX,y:e.clientY,distance:0};canvas.setPointerCapture(e.pointerId);};
+    const end=()=>{drag.current=null;};
+    const look=(e:PointerEvent)=>{
+      const locked=document.pointerLockElement===canvas,point=drag.current;if(!locked&&!point)return;
+      const dx=locked?e.movementX:e.clientX-point!.x,dy=locked?e.movementY:e.clientY-point!.y;
+      if(point){point.x=e.clientX;point.y=e.clientY;point.distance+=Math.abs(dx)+Math.abs(dy);if(point.distance<5)return;}
+      euler.current.setFromQuaternion(camera.quaternion);euler.current.y-=dx*.003;euler.current.x=Math.max(-1.2,Math.min(1.2,euler.current.x-dy*.003));camera.quaternion.setFromEuler(euler.current);
+    };
+    const lock=()=>{if(matchMedia('(pointer:fine)').matches)canvas.requestPointerLock?.()?.catch?.(()=>{});};
+    window.addEventListener('keydown',down);window.addEventListener('keyup',up);window.addEventListener('blur',clear);
+    canvas.addEventListener('pointerdown',start);canvas.addEventListener('pointerup',end);canvas.addEventListener('pointercancel',end);canvas.addEventListener('lostpointercapture',end);canvas.addEventListener('pointermove',look);canvas.addEventListener('dblclick',lock);
+    return()=>{clear();callbacks.current.onNearby(null);window.removeEventListener('keydown',down);window.removeEventListener('keyup',up);window.removeEventListener('blur',clear);canvas.removeEventListener('pointerdown',start);canvas.removeEventListener('pointerup',end);canvas.removeEventListener('pointercancel',end);canvas.removeEventListener('lostpointercapture',end);canvas.removeEventListener('pointermove',look);canvas.removeEventListener('dblclick',lock);if(document.pointerLockElement===canvas)document.exitPointerLock();};
+  },[camera,gl,floor,movement]);
+  useFrame((_,dt)=>{
+    const delta=Math.min(dt,.05),k=keys.current,m=movement.current;
+    const forward=Number(m.forward||k.has('w')||k.has('arrowup'))-Number(m.back||k.has('s')||k.has('arrowdown'));
+    const side=Number(m.right||k.has('d')||k.has('arrowright'))-Number(m.left||k.has('a')||k.has('arrowleft'));
+    camera.getWorldDirection(directions.forward);directions.forward.y=0;directions.forward.normalize();directions.right.set(-directions.forward.z,0,directions.forward.x);
+    directions.desired.copy(directions.forward).multiplyScalar(forward).addScaledVector(directions.right,side);
+    if(directions.desired.lengthSq()>0)directions.desired.normalize().multiplyScalar(1.85);
+    velocity.current.lerp(directions.desired,1-Math.exp(-delta*14));
+    if(velocity.current.lengthSq()>.00001){
+      const dynamic=[...obstacles,...doorColliders(floor.doors||[],motion.current,floorIndex)];
+      const next=moveWithCollision(camera.position,velocity.current.x*delta,velocity.current.z*delta,dynamic,floor.bounds,surfaces);
+      camera.position.set(next.x,1.65,next.z);
+    }
+    elapsed.current+=dt;
+    if(elapsed.current>.15){elapsed.current=0;const door=nearestDoor(floor.doors||[],camera.position,floor.walls);const key=door?doorKey(floorIndex,door.id):null;if(nearby.current!==key){nearby.current=key;callbacks.current.onNearby(key);}}
+  });
+  return null;
+}

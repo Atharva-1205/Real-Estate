@@ -9,7 +9,7 @@ npm install
 npm run dev
 ```
 
-Open http://127.0.0.1:3000. `npm run build` exports the complete site into `out/`; no backend or server-side GPU is needed. `npm test` checks catalogue integrity, filters, and collision behavior. `node scripts/browser-check.mjs` runs browser checks against a running local server using installed Windows Chrome.
+Open http://127.0.0.1:3000. `npm run build` exports the complete site into `out/`; no backend or server-side GPU is needed. `npm test` checks catalogue integrity, source geometry, furnishing clearance, room entry, door mechanics and collision behavior. `node scripts/browser-check.mjs` checks the existing pages; `node scripts/viewer-check.mjs` exercises all 18 tours, every room and door, and desktop/phone/tablet landscape interaction against a running local server using installed Windows Chrome.
 
 ## Design assets
 
@@ -17,7 +17,9 @@ Original files remain unchanged in the workspace `assets/` folder and are copied
 
 - 11 tours reconstruct walls, openings, rooms, and furniture footprints from structured `.plan` files.
 - 7 DXF-only designs use clearly identified illustrative layouts, alongside actual DXF linework previews and downloadable original files.
-- Materials, furniture forms, and rectangular bounding slabs are simplified. These are exploratory models, not construction documentation. Upper floors are accessed with the floor selector; continuous stair climbing is not implemented.
+- Room surfaces follow wall partitions and use wood, stone, ceramic, bathroom and outdoor finishes. Reusable furnishings add cushions, mattresses, cabinet fronts, handles, appliances and fixtures. Authored furniture footprints are retained; additional furniture is fitted with clearance checks. Tight rooms omit optional pieces that cannot fit safely.
+- Doors have independent animated panels, frames and handles, with hinged, sliding and raised garage behavior. Windows, authored staircases and platforms are retained. Ceilings are hidden in dollhouse mode and visible during walkthroughs.
+- These are exploratory models, not construction documentation. Furniture and finishes are illustrative. Upper floors are accessed with the floor selector; continuous stair climbing is not implemented.
 - Catalogue dimensions come from source briefs or documented estimates. Photographs are architectural inspiration, not photographs of the supplied plans. There are no sale prices or availability claims.
 
 ## Model registry
@@ -28,10 +30,15 @@ Original files remain unchanged in the workspace `assets/` folder and are copied
 
 - Dollhouse: orbit, zoom, pan; choose floors or an exploded view of all floors.
 - Floor plan: overhead orthographic camera, zoom/pan, click room markers to enter.
-- Walkthrough: WASD/arrow keys and drag-to-look. Double-click for pointer lock; Escape releases it. Touch movement pad and drag-to-look are included. Wall collision uses substeps to prevent tunnelling.
+- Walkthrough: WASD/arrow keys and drag-to-look. Double-click for pointer lock; Escape releases it. Touch movement pad and drag-to-look are included. Movement uses acceleration smoothing and substeps against walls, furniture and the current animated door panel.
+- Doors: click/tap a panel or press E/use the nearby action button. The Doors menu in dollhouse/floor-plan modes also exposes each door to keyboard users. Repeated toggles reverse the same animation; panels stop before intersecting the visitor. Door state persists between floors and viewing modes, and resets when switching properties.
 - Mobile/tablet: portrait rotation overlay, landscape canvas, optional fullscreen with best-effort orientation locking. Browser orientation APIs vary; the overlay remains the fallback.
 
 The contact form validates locally and explicitly reports that nothing is sent or stored. Social/contact placeholders are labelled and do not navigate to invented profiles.
+
+## Rendering budget
+
+The viewer loads lazily. Seven deterministic 256px textures are generated locally and reused, avoiding texture downloads; these canvas textures are uncompressed. Geometry and materials are shared, walls and skirting are instanced, and room surfaces are merged by finish. Desktop uses one 1024px shadow map; coarse-pointer devices disable real-time shadows and cap pixel ratio at 1.25. Frame-rate monitoring lowers pixel ratio when needed. Browser touch emulation verifies controls; physical-device GPU performance still needs device testing. Add `?debug3d` locally to expose camera, door and draw statistics on the canvas for the browser audit.
 
 ## Photography
 

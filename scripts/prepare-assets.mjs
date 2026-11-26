@@ -1,10 +1,12 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { enrichFloor } from './interior-assets.mjs';
 
 // Converts the supplied design catalogue. Original files are copied unchanged.
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const source = path.resolve(root, '../assets');
+const source = [path.join(root, 'assets'), path.resolve(root, '../assets')].find(candidate => fs.existsSync(candidate));
+if (!source) throw new Error('Design assets folder not found. Expected habitat-3d/assets.');
 const publicDir = path.join(root, 'public');
 for (const dir of ['plans', 'source-plans', 'plan-previews']) fs.mkdirSync(path.join(publicDir, dir), { recursive: true });
 fs.mkdirSync(path.join(root, 'data'), { recursive: true });
@@ -73,15 +75,18 @@ function normalizePlan(plan) {
     }
     const rooms = elements.filter(e => e.type === 'Room').map(e => ({ id: e.id, name: e.name, x: e.at[0] / 1000, z: e.at[1] / 1000 }));
     const furniture = elements.filter(e => e.type === 'Furnishing' && e.at && !/tree|shrub|dining_set/.test(e.item)).map(e => ({
-      item: e.item, x: e.at[0] / 1000, z: e.at[1] / 1000, width: (e.width || 500) / 1000,
+      id: e.id, item: e.item, x: e.at[0] / 1000, z: e.at[1] / 1000, width: (e.width || 500) / 1000,
       length: (e.length || 500) / 1000, height: (e.height || 800) / 1000, rotation: -(e.rotation || 0) * Math.PI / 180,
     }));
     for (const e of elements.filter(e => e.type === 'BuiltIn' && e.from && e.to)) {
-      furniture.push({ item: e.style || 'counter', x: (e.from[0] + e.to[0]) / 2000, z: (e.from[1] + e.to[1]) / 2000,
+      furniture.push({ id: e.id, item: e.style || 'counter', x: (e.from[0] + e.to[0]) / 2000, z: (e.from[1] + e.to[1]) / 2000,
         width: Math.hypot(e.to[0] - e.from[0], e.to[1] - e.from[1]) / 1000,
         length: 0.6, height: 0.9, rotation: Math.atan2(-(e.to[1] - e.from[1]), e.to[0] - e.from[0]) });
     }
-    return { name: floor.name, height, walls, rooms, furniture, bounds };
+    const structure = rawWalls.map(w => ({ x: (w.from[0] + w.to[0]) / 2000, z: (w.from[1] + w.to[1]) / 2000,
+      length: Math.hypot(w.to[0] - w.from[0], w.to[1] - w.from[1]) / 1000,
+      angle: Math.atan2(-(w.to[1] - w.from[1]), w.to[0] - w.from[0]), thickness: (w.thickness || 120) / 1000 }));
+    return enrichFloor({ name: floor.name, height, walls, rooms, furniture, bounds }, structure, elements);
   }) };
 }
 
@@ -89,10 +94,13 @@ function normalizePlan(plan) {
 function illustrativePlan(bedrooms, floorCount, index) {
   const width = 10 + index % 3, depth = 9 + index % 2;
   return { floors: Array.from({ length: floorCount }, (_, floor) => {
-    const walls = [];
+    const walls = [], structure = [], doors = [];
     function wall(x1, z1, x2, z2, opening = false) {
       const len = Math.hypot(x2 - x1, z2 - z1);
       const angle = Math.atan2(-(z2 - z1), x2 - x1);
+      structure.push({ x: (x1 + x2) / 2, z: (z1 + z2) / 2, length: len, angle, thickness: .16 });
+      if (opening) doors.push({ id: `door-${floor}-${doors.length}`, x: (x1 + x2) / 2, z: (z1 + z2) / 2,
+        width: 1.2, height: 2.15, angle, thickness: .16, kind: 'hinged', hinge: 1, swing: 1, label: 'Door' });
       const add = (a, b, height = 2.8, y = 1.4) => walls.push({ x: x1 + (x2 - x1) * (a + b) / 2 / len, z: z1 + (z2 - z1) * (a + b) / 2 / len,
         length: b - a, angle, thickness: 0.16, height, y });
       if (opening) { add(0, len / 2 - 0.6); add(len / 2 + 0.6, len); add(len / 2 - 0.6, len / 2 + 0.6, 0.65, 2.475); }
@@ -108,10 +116,11 @@ function illustrativePlan(bedrooms, floorCount, index) {
       { item: 'sofa_triple', x: 1, z: depth / 2, width: 2.3, length: 0.9, height: 0.8, rotation: Math.PI / 2 },
       { item: 'table_coffee', x: 2.3, z: depth / 2, width: 0.7, length: 1.1, height: 0.4, rotation: 0 },
       { item: 'bed_double', x: width - 1.5, z: depth - 1.7, width: 1.6, length: 2, height: 0.5, rotation: 0 },
-      { item: 'counter', x: width - 0.5, z: 2, width: 2.8, length: 0.6, height: 0.9, rotation: Math.PI / 2 },
+      floor ? { item: 'bed_double', x: width - 1.5, z: 1.65, width: 1.6, length: 2, height: .5, rotation: Math.PI }
+        : { item: 'counter', x: width - 0.5, z: 2, width: 2.8, length: 0.6, height: 0.9, rotation: Math.PI / 2 },
     ];
-    return { name: ['Ground floor', 'First floor', 'Second floor'][floor], height: 2.8, walls, rooms, furniture,
-      bounds: { minX: 0, maxX: width, minZ: 0, maxZ: depth } };
+    return enrichFloor({ name: ['Ground floor', 'First floor', 'Second floor'][floor], height: 2.8, walls, rooms, furniture, doors,
+      bounds: { minX: 0, maxX: width, minZ: 0, maxZ: depth } }, structure);
   }) };
 }
 
