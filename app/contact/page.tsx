@@ -1,0 +1,3 @@
+import {ContactForm} from '@/components/contact-form';
+export const metadata={title:'Let’s connect'};
+export default function Contact(){return <main id="main" className="page-main section contact-layout"><div className="page-heading"><span className="eyebrow">GOOD CONVERSATIONS START HERE</span><h1>Let’s <em>connect.</em></h1><p>A question about a design? A thought about the experience? There’s always room for a conversation.</p><div className="contact-info"><span className="eyebrow">THE HABITAT STUDIO</span><p>Email and phone details coming soon.</p><p>This is a frontend demonstration.<br/>No properties are offered for purchase.</p></div></div><ContactForm/></main>}

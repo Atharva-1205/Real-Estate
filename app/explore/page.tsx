@@ -1,0 +1,3 @@
+import {Explore} from '@/components/explore';
+export const metadata={title:'Explore the collection'};
+export default function ExplorePage(){return <main id="main" className="page-main section"><div className="page-heading"><span className="eyebrow">THE DESIGN COLLECTION</span><h1>Find a space.<br/><em>Feel the possibility.</em></h1><p>Eighteen architectural concepts. Every layout, a new perspective.<br/>Step inside the designs that speak to you.</p></div><Explore/><p className="section-note">Concept designs, not sale listings. Locations are unspecified. Area measurements and model fidelity are explained on each design page.</p></main>}

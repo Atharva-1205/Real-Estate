@@ -1,0 +1,287 @@
+{
+  "format": "Simple House Planner",
+  "version": 3,
+  "id": "bcc03dc1-8bb7-4e5b-9903-c4c758d8c80b",
+  "info": {
+    "title": "Small farmhouse"
+  },
+  "brief": {
+    "floors": 1,
+    "bedrooms": 2,
+    "bathrooms": 2,
+    "area": 110,
+    "kitchen": "open",
+    "office": false,
+    "roof": "Gable",
+    "plot": [24000,32000],
+    "street": "south",
+    "site": "flat",
+    "slope": 15,
+    "downhill": "north",
+    "patio": true,
+    "pool": false,
+    "beds": true,
+    "fence": true,
+    "basement": false,
+    "roofTerrace": false,
+    "notes": "",
+    "parking": "carport",
+    "porch": true,
+    "cladding": "siding"
+  },
+  "floors": [
+    {
+      "name": "Ground floor",
+      "height": 2700,
+      "elements": [
+        {"id":"wall1","type":"Wall","from":[11120,10160],"to":[-120,10160],"thickness":240,"material":"Wood","finish":"siding-painted"},
+        {"id":"wall2","type":"Wall","from":[-120,10160],"to":[-120,-120],"thickness":240,"material":"Wood","finish":"siding-painted"},
+        {"id":"wall3","type":"Wall","from":[-120,-120],"to":[11120,-120],"thickness":240,"material":"Wood","finish":"siding-painted"},
+        {"id":"wall4","type":"Wall","from":[11120,-120],"to":[11120,10160],"thickness":240,"material":"Wood","finish":"siding-painted"},
+        {"id":"wall5","type":"Wall","from":[1800,3660],"to":[11120,3660],"thickness":120},
+        {"id":"wall6","type":"Wall","from":[-120,4980],"to":[9052.381,4980],"thickness":120},
+        {"id":"wall7","type":"Wall","from":[8992.381,3600],"to":[8992.381,5040],"thickness":120},
+        {"id":"wall8","type":"Wall","from":[1860,-120],"to":[1860,3720],"thickness":120},
+        {"id":"wall9","type":"Wall","from":[4716.1905,-120],"to":[4716.1905,3720],"thickness":120},
+        {"id":"wall10","type":"Wall","from":[7572.381,-120],"to":[7572.381,3720],"thickness":120},
+        {"id":"wall11","type":"Wall","from":[6983.6364,4920],"to":[6983.6364,10160],"thickness":120},
+        {"id":"room12","type":"Room","name":"Entry","at":[4466.1905,4320],"floorFinish":"stone-tiles"},
+        {"id":"room13","type":"Room","name":"Bathroom","at":[3288.0952,1800],"floorFinish":"mosaic","wallFinish":"tiles-white"},
+        {"id":"room14","type":"Room","name":"Bathroom","at":[6144.2857,1800],"floorFinish":"mosaic","wallFinish":"tiles-white"},
+        {"id":"room15","type":"Room","name":"Bedroom","at":[9316.1905,1800],"wallColor":"#eef0f2"},
+        {"id":"room16","type":"Room","name":"Living and kitchen","at":[3461.8182,7540]},
+        {"id":"room17","type":"Room","name":"Main bedroom","at":[9021.8182,7540],"wallColor":"#eef0f2"},
+        {"id":"door18","type":"Door","wall":"wall3","offset":1020,"width":1000,"height":2100},
+        {"id":"door19","type":"Door","wall":"wall5","offset":570,"width":700,"height":2100},
+        {"id":"door20","type":"Door","wall":"wall5","offset":3426.1905,"width":700,"height":2100},
+        {"id":"door21","type":"Door","wall":"wall5","offset":6332.381,"width":800,"height":2100},
+        {"id":"door22","type":"Door","wall":"wall6","offset":720,"width":1000,"height":2100,"kind":"open"},
+        {"id":"door23","type":"Door","wall":"wall6","offset":7663.6364,"width":800,"height":2100},
+        {"id":"window24","type":"Window","wall":"wall2","offset":5840,"width":800,"height":1300,"sill":900},
+        {"id":"window25","type":"Window","wall":"wall2","offset":8360,"width":1000,"height":1300,"sill":900},
+        {"id":"window26","type":"Window","wall":"wall3","offset":3408.0952,"width":700,"height":700,"sill":1500},
+        {"id":"window27","type":"Window","wall":"wall3","offset":6264.2857,"width":700,"height":700,"sill":1500},
+        {"id":"window28","type":"Window","wall":"wall3","offset":9436.1905,"width":1800,"height":1400,"sill":800},
+        {"id":"window29","type":"Window","wall":"wall2","offset":2620,"width":1800,"height":1400,"sill":800},
+        {"id":"window30","type":"Window","wall":"wall1","offset":9520,"width":1400,"height":1000,"sill":1050},
+        {"id":"door31","type":"Door","wall":"wall1","offset":5958.1818,"width":2400,"height":2100,"kind":"sliding"},
+        {"id":"window32","type":"Window","wall":"wall1","offset":2098.1818,"width":1800,"height":1400,"sill":800},
+        {"id":"furnishing33","type":"Furnishing","item":"toilet","at":[4386.1905,370],"width":500,"length":700,"height":800,"rotation":180},
+        {"id":"furnishing34","type":"Furnishing","item":"sink","at":[3766.1905,270],"width":600,"length":500,"height":850,"rotation":180},
+        {"id":"furnishing35","type":"Furnishing","item":"shower","at":[4186.1905,3130],"width":900,"length":900,"height":2000},
+        {"id":"furnishing36","type":"Furnishing","item":"toilet","at":[7242.381,370],"width":500,"length":700,"height":800,"rotation":180},
+        {"id":"furnishing37","type":"Furnishing","item":"sink","at":[6622.381,270],"width":600,"length":500,"height":850,"rotation":180},
+        {"id":"furnishing38","type":"Furnishing","item":"shower","at":[7042.381,3130],"width":900,"length":900,"height":2000},
+        {"id":"furnishing39","type":"Furnishing","item":"bed_queen_xl","at":[9316.1905,1020],"width":1600,"length":2000,"height":500,"rotation":180},
+        {"id":"furnishing40","type":"Furnishing","item":"table_night","at":[8296.1905,220],"width":400,"length":400,"height":500,"rotation":180},
+        {"id":"furnishing41","type":"Furnishing","item":"table_night","at":[10336.1905,220],"width":400,"length":400,"height":500,"rotation":180},
+        {"id":"builtin42","type":"BuiltIn","style":"closet","from":[10950,3300],"to":[8882.381,3300]},
+        {"id":"builtin43","type":"BuiltIn","style":"counter","from":[3200,9740],"to":[100,9740]},
+        {"id":"furnishing44","type":"Furnishing","item":"fridge","at":[2880,9695],"width":600,"length":650,"height":1850},
+        {"id":"furnishing45","type":"Furnishing","item":"kitchen_sink","at":[1680,9770],"width":800,"length":500,"height":920},
+        {"id":"furnishing46","type":"Furnishing","item":"hob","at":[480,9760],"width":600,"length":520,"height":920},
+        {"id":"furnishing47","type":"Furnishing","item":"table_dining_4","at":[2580,8340],"width":1200,"length":800,"height":750},
+        {"id":"furnishing48","type":"Furnishing","item":"chair_dining","at":[2280,7680],"width":450,"length":500,"height":900,"rotation":180},
+        {"id":"furnishing49","type":"Furnishing","item":"chair_dining","at":[2880,7680],"width":450,"length":500,"height":900,"rotation":180},
+        {"id":"furnishing50","type":"Furnishing","item":"sofa_triple","at":[5161.8182,5510],"width":2200,"length":900,"height":850,"rotation":180},
+        {"id":"furnishing51","type":"Furnishing","item":"table_coffee","at":[5161.8182,6740],"width":1200,"length":600,"height":450,"rotation":180},
+        {"id":"furnishing52","type":"Furnishing","item":"table_side","at":[3761.8182,5310],"width":500,"length":500,"height":550,"rotation":180},
+        {"id":"furnishing53","type":"Furnishing","item":"bed_queen_xl","at":[9021.8182,9020],"width":1600,"length":2000,"height":500},
+        {"id":"furnishing54","type":"Furnishing","item":"table_night","at":[8001.8182,9820],"width":400,"length":400,"height":500},
+        {"id":"furnishing55","type":"Furnishing","item":"table_night","at":[10041.8182,9820],"width":400,"length":400,"height":500},
+        {"id":"builtin56","type":"BuiltIn","style":"closet","from":[8293.6364,5340],"to":[10950,5340]},
+        {"id":"platform57","type":"Platform","kind":"deck","at":[5500,-1440],"width":11480,"length":2400,"elevation":0,"railing":"none","supports":"none"},
+        {"id":"roof58","type":"Roof","from":[-240,-1440],"to":[11240,-1440],"width":2400,"eaveHeight":2269.8773,"shape":"Shed","pitch":9,"overhang":200,"finish":"metal-sheet"},
+        {
+          "id": "shape59",
+          "type": "Shape",
+          "name": "Porch posts",
+          "at": [5500,-2540],
+          "rotation": 270,
+          "parts": [
+            {"name":"beam","solid":"box","at":[0,0,2119.8773],"size":[150,11430,150],"color":"#f2efe8"},
+            {"name":"post 1","solid":"box","at":[0,-5640,0],"size":[150,150,2119.8773],"color":"#f2efe8"},
+            {"name":"post 2","solid":"box","at":[0,-2820,0],"size":[150,150,2119.8773],"color":"#f2efe8"},
+            {"name":"post 3","solid":"box","size":[150,150,2119.8773],"color":"#f2efe8"},
+            {"name":"post 4","solid":"box","at":[0,2820,0],"size":[150,150,2119.8773],"color":"#f2efe8"},
+            {"name":"post 5","solid":"box","at":[0,5640,0],"size":[150,150,2119.8773],"color":"#f2efe8"}
+          ]
+        },
+        {"id":"boundary60","type":"Boundary","from":[-8420,-8400],"to":[15580,-8400]},
+        {"id":"boundary61","type":"Boundary","from":[15580,-8400],"to":[15580,23600]},
+        {"id":"boundary62","type":"Boundary","from":[15580,23600],"to":[-8420,23600]},
+        {"id":"boundary63","type":"Boundary","from":[-8420,23600],"to":[-8420,-8400]},
+        {"id":"surface64","type":"Surface","kind":"lawn","at":[3580,7600],"width":23600,"length":31600},
+        {"id":"surface65","type":"Surface","kind":"path","at":[900,-5520],"width":1200,"length":5760},
+        {"id":"surface66","type":"Surface","kind":"driveway","at":[-2240,-3800],"width":3200,"length":9200},
+        {"id":"furnishing67","type":"Furnishing","item":"carport","at":[-2240,2700],"width":3200,"length":5800,"height":2520},
+        {"id":"furnishing68","type":"Furnishing","item":"car_hatchback","at":[-2240,2500],"width":1960,"length":4100,"height":1470},
+        {"id":"surface69","type":"Surface","kind":"patio","at":[5500,12080],"width":3600,"length":6000,"rotation":270},
+        {"id":"furnishing70","type":"Furnishing","item":"dining_set_4","at":[4200,12080],"width":1200,"length":1400,"height":900,"rotation":90},
+        {"id":"surface71","type":"Surface","kind":"bed","at":[-5120,22200],"width":1200,"length":5400,"rotation":270},
+        {"id":"fence72","type":"Fence","style":"pickets","from":[-8420,-8400],"to":[-3940,-8400]},
+        {"id":"fence73","type":"Fence","style":"pickets","from":[-540,-8400],"to":[200,-8400]},
+        {"id":"fence74","type":"Fence","style":"pickets","from":[1600,-8400],"to":[15580,-8400]},
+        {"id":"fence75","type":"Fence","style":"boards","from":[-8420,-8400],"to":[-8420,23600]},
+        {"id":"fence76","type":"Fence","style":"boards","from":[15580,-8400],"to":[15580,23600]},
+        {"id":"fence77","type":"Fence","style":"hedge","from":[-8420,23600],"to":[15580,23600]},
+        {"id":"furnishing78","type":"Furnishing","item":"tree_deciduous","at":[-5420,19600],"width":5000,"length":5000,"height":7000},
+        {"id":"furnishing79","type":"Furnishing","item":"tree_fruit","at":[11580,19600],"width":3500,"length":3500,"height":4000},
+        {"id":"furnishing80","type":"Furnishing","item":"shrub","at":[14080,11780],"width":1500,"length":1500,"height":1300},
+        {"id":"roof81","type":"Roof","from":[-240,5020],"to":[11240,5020],"width":10520,"eaveHeight":2700}
+      ]
+    }
+  ],
+  "cameras": [
+    {"name":"Street","mode":"orbit","eye":[-8360,-23760,10890],"target":[5500,5020,2000]},
+    {"name":"Garden","mode":"orbit","eye":[21340,31820,7920],"target":[5500,5020,1800]}
+  ],
+  "editor": {
+    "settings": {
+      "wallWidth": 240,
+      "wallMaterial": "Generic",
+      "wallShape": "line",
+      "doorType": "Door",
+      "windowType": "Window",
+      "snapEnabled": true,
+      "snap": {
+        "grid": true,
+        "vertices": true,
+        "midpoints": true,
+        "alignment": true
+      },
+      "connectedVertices": true,
+      "connectedObjects": false,
+      "groupMode": true,
+      "localTransforms": false,
+      "visibility": {
+        "World": true,
+        "Walls": true,
+        "Rooms": true,
+        "Roofs": true,
+        "Doors": true,
+        "Windows": true,
+        "Stairs": true,
+        "Built-ins": true,
+        "Railings": true,
+        "Furnishings": true,
+        "Labels": true,
+        "Arrows": true,
+        "Measurement guides": true,
+        "Outdoor": true,
+        "Platforms": true,
+        "Shapes": true,
+        "Services": true,
+        "Sections": true
+      },
+      "showGrid": true,
+      "showMeasurements": false,
+      "showFpsCounter": false,
+      "showCoordinates": false,
+      "showShortcutHints": false,
+      "buildSettings": {
+        "wallWidths": [8,12,16,24],
+        "openingSizes": {
+          "Door": 90,
+          "GlassDoor": 90,
+          "SlidingDoor": 90,
+          "PocketDoor": 90,
+          "BarnDoor": 90,
+          "BifoldDoor": 120,
+          "GarageDoor": 250,
+          "OpenDoorway": 90,
+          "Window": 120,
+          "SilledWindow": 120,
+          "CasementWindow": 60
+        },
+        "openingHeights": {
+          "Door": 210,
+          "GlassDoor": 210,
+          "SlidingDoor": 210,
+          "PocketDoor": 210,
+          "BarnDoor": 210,
+          "BifoldDoor": 210,
+          "GarageDoor": 220,
+          "OpenDoorway": 210,
+          "Window": 120,
+          "SilledWindow": 120,
+          "CasementWindow": 120
+        },
+        "openingElevations": {
+          "Door": 0,
+          "GlassDoor": 0,
+          "SlidingDoor": 0,
+          "PocketDoor": 0,
+          "BarnDoor": 0,
+          "BifoldDoor": 0,
+          "GarageDoor": 0,
+          "OpenDoorway": 0,
+          "Window": 90,
+          "SilledWindow": 90,
+          "CasementWindow": 90
+        },
+        "miscSizes": {
+          "Stair": 100,
+          "Railing": 8,
+          "Pillar": 30
+        },
+        "miscHeights": {
+          "Railing": 100
+        }
+      },
+      "viewportSettings": {
+        "overall": 1,
+        "major": 0.169,
+        "minor": 0.083,
+        "origin": 0.305
+      },
+      "measurementSettings": {
+        "doors": 1,
+        "windows": 1,
+        "stairs": 2,
+        "builtIns": 2
+      },
+      "measurementVisibility": {
+        "walls": true,
+        "stairs": true,
+        "builtIns": true,
+        "railings": false
+      },
+      "collisionSettings": {
+        "walls": true,
+        "architectural": true,
+        "furnishings": true
+      },
+      "railingSpacings": {
+        "minimum": 90,
+        "maximum": 150,
+        "target": 120
+      },
+      "stairStepSizes": {
+        "minimum": 25,
+        "maximum": 30
+      },
+      "lineworkSettings": {
+        "baseWidth": 4,
+        "walls": 1,
+        "architectural": 0.5,
+        "furnishings": 0.25,
+        "dimensions": 0.25
+      },
+      "unitsMode": "Adaptive Metric",
+      "uiTheme": "System",
+      "canvasTheme": "System",
+      "planStyle": "drawing",
+      "exportSettings": {}
+    },
+    "view": {
+      "zoom": 0.3,
+      "pan": [0,0]
+    },
+    "ui": {
+      "geometry": "",
+      "size": [1440,900],
+      "mainSplitter": [1600,500]
+    }
+  }
+}
