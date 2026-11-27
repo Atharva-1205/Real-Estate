@@ -4,6 +4,42 @@ This model reconstructs the selected Three-story house from its Simple House Pla
 
 ## Rebuild
 
+### Current premium browser model
+
+The editable source for the three-storey property is `output/discover_estates_premium.blend`. It contains packed image textures, Principled materials, two stair flights, twelve animated-door pivots, fourteen room groups, a daylight rig and a matched walkthrough camera. The geometry was recovered from the shipped premium GLB. Meshes retain the floor, room and material batches of that export. The repaired pre-premium master beside it retains the earlier individually authored construction parts.
+
+From the repository root, using Node 24 and Blender 4.5.9 LTS:
+
+```powershell
+npm ci --prefix blender/tools --ignore-scripts
+npm run export:premium
+```
+
+The command checks `BLENDER_BIN`, the local portable Blender installation under `.sites-runtime/blender-4.5.9-windows-x64`, and then the system PATH. It exports the `Premium building` collection into a temporary GLB, preserves the embedded KTX2 mip chains for unchanged PNGs, and encodes edited textures with Basis Universal. The bundled Windows encoder is used by default. Set `BASISU_PATH` for another platform. The tooling lockfile pins the exporter dependencies separately from the website.
+
+The exporter validates room IDs, stair connections, normals, UV sets, floor AO, scene bounds and structural vertex positions before replacing the viewer GLB. To export to an alternate file, run `node scripts/export-premium.mjs <output.glb> <report.json>`. Content-addressed originals in `assets/premium-ktx2/` allow unchanged maps to bypass a second lossy compression. Packed PNGs in the master remain editable.
+
+To reproduce the matched render, run the following command. The preview script applies the viewer's initial closed-door state in memory and enables adaptive Cycles sampling.
+
+```powershell
+blender -b blender/output/discover_estates_premium.blend --python-exit-code 1 -P blender/scripts/render_premium.py -o '//premium/blender-living-' -F PNG -f 1
+```
+
+The capture uses the guided living-room camera, a 60-degree vertical field of view and the recorded canvas dimensions. The compositor mirrors the image horizontally to match the browser's reflected plan axis. The Blender lighting rig stays out of the GLB. Current comparison images, timings and verification evidence are in `output/premium/`.
+
+For the browser half, run `npm run build` and start the static server with `node scripts/preview-static.mjs`. In another PowerShell window run:
+
+```powershell
+$env:VIEWER_ORIGIN = 'http://127.0.0.1:3002'
+$env:CHECK_OUTPUT = 'blender/output/premium/browser'
+node scripts/check-premium-appearance.mjs
+node blender/tools/compare-renders.mjs
+```
+
+The comparison checks the captured camera pose and image dimensions before composing the two full-resolution frames. The Chrome checks use the repository's Windows Chrome setup. [Performance and visual report](output/premium/report.md)
+
+### Earlier architectural reconstruction
+
 From the repository root, with Blender 4.5.9 LTS or compatible 4.5.x:
 
 ```powershell

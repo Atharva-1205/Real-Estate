@@ -73,6 +73,7 @@ function Diagnostics({motion,targets}:{motion:DoorMotion;targets:DoorTargets}){
     canvas.dataset.environment=String(!!scene.environment);canvas.dataset.background=scene.background&&'isTexture' in scene.background?'Texture':'Color';
     let ceilings=0,wallHeight=0;scene.traverse(object=>{if(object.userData.isCeiling)ceilings++;if(object.userData.wallHeight)wallHeight=Math.max(wallHeight,object.userData.wallHeight);});canvas.dataset.ceilings=String(ceilings);canvas.dataset.wallHeight=String(wallHeight);
     canvas.dataset.exposure=String(gl.toneMappingExposure);canvas.dataset.outputSpace=gl.outputColorSpace;
+    if('fov' in camera)canvas.dataset.verticalFov=String(camera.fov);
     const lamps:{id:string;on:boolean;x:number;y:number;distance:number}[]=[];
     scene.traverse(object=>{if(!object.userData.lampId)return;const world=object.localToWorld(new Vector3(0,.35,0)),distance=camera.position.distanceTo(world),point=world.clone().project(camera);if(Math.abs(point.x)<=1&&Math.abs(point.y)<=1&&point.z<1)lamps.push({id:object.userData.lampId,on:object.userData.lampOn,x:(point.x+1)/2,y:(1-point.y)/2,distance});});canvas.dataset.lamps=JSON.stringify(lamps);
     const clickable:{key:string;x:number;y:number}[]=[],ray=new Raycaster();
@@ -81,8 +82,30 @@ function Diagnostics({motion,targets}:{motion:DoorMotion;targets:DoorTargets}){
   return null;
 }
 
-export function Scene({floor,floors,floorIndex,allFloors,mode,room,reset,onRoom,movement,modelUrl,defaultPosition,category,targets,motion,onToggle,onNearby,exploring,onReady,onLevel,showRoof}:{showRoof?:boolean;onLevel?:(i:number)=>void;exploring:boolean;onReady:()=>void;floor:Floor;floors:Floor[];floorIndex:number;allFloors:boolean;mode:ViewingMode;room:Room|null;reset:number;onRoom:(r:Room)=>void;movement:React.RefObject<Movement>;modelUrl?:string;defaultPosition:[number,number,number];category:Property['category'];targets:DoorTargets;motion:DoorMotion;onToggle:(key:string)=>void;onNearby:(key:string|null)=>void}){
+function PremiumResolution({mobile,onResolution}:{mobile:boolean;onResolution:(ratio:number)=>void}){
+  const sample=useRef({seconds:0,frames:0,stable:0});
+  useFrame(({viewport},delta)=>{
+    const window=sample.current;
+    if(document.hidden || delta>1){window.seconds=window.frames=window.stable=0;return;}
+    window.seconds+=delta;
+    window.frames++;
+    if(window.seconds<.8)return;
+    const fps=window.frames/window.seconds;
+    window.stable=fps>=58?window.stable+window.seconds:0;
+    window.seconds=window.frames=0;
+    const current=viewport.dpr;
+    if(fps<52){
+      onResolution(Math.max(.6,Math.floor(current*Math.sqrt(fps/60)*20)/20));
+    }else if(window.stable>4){
+      onResolution(Math.min(current+.05,globalThis.devicePixelRatio,mobile?1.15:1.5));
+      window.stable=0;
+    }
+  });
+  return null;
+}
+
+export function Scene({onResolution,floor,floors,floorIndex,allFloors,mode,room,reset,onRoom,movement,modelUrl,defaultPosition,category,targets,motion,onToggle,onNearby,exploring,onReady,onLevel,showRoof}:{onResolution:(ratio:number)=>void;showRoof?:boolean;onLevel?:(i:number)=>void;exploring:boolean;onReady:()=>void;floor:Floor;floors:Floor[];floorIndex:number;allFloors:boolean;mode:ViewingMode;room:Room|null;reset:number;onRoom:(r:Room)=>void;movement:React.RefObject<Movement>;modelUrl?:string;defaultPosition:[number,number,number];category:Property['category'];targets:DoorTargets;motion:DoorMotion;onToggle:(key:string)=>void;onNearby:(key:string|null)=>void}){
   const{size,setDpr}=useThree();const[mobile]=useState(()=>matchMedia('(pointer:coarse)').matches||((navigator as Navigator & {deviceMemory?:number}).deviceMemory??8)<=4);const span=Math.max(floor.bounds.maxX-floor.bounds.minX,floor.bounds.maxZ-floor.bounds.minZ);let elevation=0;
-  return <>{mode!=='walk'&&<color attach="background" args={['#e5e6dc']}/>}<Lighting floor={floor} mobile={mobile} walk={mode==='walk'}/><PerformanceMonitor bounds={()=>[42,58]} onChange={({factor})=>setDpr(Math.min(window.devicePixelRatio,.75+factor*(mobile?.35:.75)))} flipflops={3} onFallback={()=>setDpr(.75)}/>{mode==='plan'?<OrthographicCamera makeDefault zoom={Math.min(size.width,size.height)/(span+3)} near={.1} far={1000}/>:<PerspectiveCamera makeDefault fov={mode==='walk'?60:45} near={.05} far={1000}/>}<CameraRig floors={floors} onLevel={onLevel} exploring={exploring} onReady={onReady} floor={floor} floorIndex={floorIndex} mode={mode} room={room} reset={reset} movement={movement} defaultPosition={defaultPosition} stackHeight={allFloors&&mode==='dollhouse'?modelUrl?8.7:floors.reduce((total,f)=>total+f.height+1,0)-1:floor.height} motion={motion} onNearby={onNearby} onToggle={onToggle}/>{modelUrl?<><UnifiedModel showRoof={showRoof} url={modelUrl} floors={floors} floorIndex={floorIndex} mode={mode} allFloors={allFloors} targets={targets} motion={motion} onToggle={onToggle}/>{mode!=='walk'&&floor.rooms.map(r=><RoomMarker key={r.id} room={r} y={(floor.elevation||0)+(mode==='plan'?.5:1.45)} onSelect={()=>onRoom(r)}/>)}</>:allFloors&&mode==='dollhouse'?floors.map((f,i)=>{const y=elevation;elevation+=f.height+1;return <MaterialProvider key={i} category={category} floor={f} mode={mode} elevation={y}><group position={[0,y,0]}><Architecture floor={f} floorIndex={i} mode={mode} targets={targets} motion={motion} onToggle={onToggle} elevation={y}/></group></MaterialProvider>;}):<MaterialProvider category={category} floor={floor} mode={mode}><Architecture floor={floor} floorIndex={floorIndex} mode={mode} targets={targets} motion={motion} onToggle={onToggle}/>{mode==='walk'?<><CeilingFixtures floor={floor}/><WindowDrapery floor={floor}/></>:floor.rooms.map(r=><RoomMarker key={r.id} room={r} y={mode==='plan'?.5:1.45} onSelect={()=>onRoom(r)}/>)}</MaterialProvider>}<Diagnostics motion={motion} targets={targets}/></>;
+  return <>{mode!=='walk'&&<color attach="background" args={['#e5e6dc']}/>}<Lighting floor={floor} mobile={mobile} walk={mode==='walk'}/>{modelUrl?<PremiumResolution mobile={mobile} onResolution={onResolution}/>:<PerformanceMonitor bounds={()=>[42,58]} onChange={({factor})=>setDpr(Math.min(window.devicePixelRatio,.75+factor*(mobile?.35:.75)))} flipflops={3} onFallback={()=>setDpr(.75)}/>}{mode==='plan'?<OrthographicCamera makeDefault zoom={Math.min(size.width,size.height)/(span+3)} near={.1} far={1000}/>:<PerspectiveCamera makeDefault fov={mode==='walk'?60:45} near={.05} far={1000}/>}<CameraRig floors={floors} onLevel={onLevel} exploring={exploring} onReady={onReady} floor={floor} floorIndex={floorIndex} mode={mode} room={room} reset={reset} movement={movement} defaultPosition={defaultPosition} stackHeight={allFloors&&mode==='dollhouse'?modelUrl?8.7:floors.reduce((total,f)=>total+f.height+1,0)-1:floor.height} motion={motion} onNearby={onNearby} onToggle={onToggle}/>{modelUrl?<><UnifiedModel showRoof={showRoof} url={modelUrl} floors={floors} floorIndex={floorIndex} mode={mode} allFloors={allFloors} targets={targets} motion={motion} onToggle={onToggle}/>{mode!=='walk'&&floor.rooms.map(r=><RoomMarker key={r.id} room={r} y={(floor.elevation||0)+(mode==='plan'?.5:1.45)} onSelect={()=>onRoom(r)}/>)}</>:allFloors&&mode==='dollhouse'?floors.map((f,i)=>{const y=elevation;elevation+=f.height+1;return <MaterialProvider key={i} category={category} floor={f} mode={mode} elevation={y}><group position={[0,y,0]}><Architecture floor={f} floorIndex={i} mode={mode} targets={targets} motion={motion} onToggle={onToggle} elevation={y}/></group></MaterialProvider>;}):<MaterialProvider category={category} floor={floor} mode={mode}><Architecture floor={floor} floorIndex={floorIndex} mode={mode} targets={targets} motion={motion} onToggle={onToggle}/>{mode==='walk'?<><CeilingFixtures floor={floor}/><WindowDrapery floor={floor}/></>:floor.rooms.map(r=><RoomMarker key={r.id} room={r} y={mode==='plan'?.5:1.45} onSelect={()=>onRoom(r)}/>)}</MaterialProvider>}<Diagnostics motion={motion} targets={targets}/></>;
 }
 

@@ -2,6 +2,7 @@ import {chromium} from '@playwright/test';
 import fs from 'node:fs';
 import path from 'node:path';
 const out=process.env.CHECK_OUTPUT;
+fs.mkdirSync(out,{recursive:true});
 const base=process.env.VIEWER_ORIGIN||'http://127.0.0.1:3000';
 const browser=await chromium.launch({executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe',headless:true,args:['--use-angle=d3d11']});
 const results=[];
@@ -16,7 +17,20 @@ try {
     await page.getByRole('button',{name:'Enter fullscreen',exact:true}).click();
     await page.waitForFunction(()=>document.querySelector('.viewer-stage')?.getAttribute('aria-busy')==='false');
     await page.waitForTimeout(1000);
-    if(!mobile)await page.screenshot({path:path.join(out,'browser-living.png')});
+    if (!mobile) {
+      const pose = await canvas.evaluate(c => ({
+        position: JSON.parse(c.dataset.camera),
+        quaternion: JSON.parse(c.dataset.quaternion),
+        verticalFov: Number(c.dataset.verticalFov),
+        width: c.clientWidth,
+        height: c.clientHeight,
+      }));
+      fs.writeFileSync(path.join(out, 'camera.json'), JSON.stringify(pose, null, 2));
+      await canvas.screenshot({
+        path: path.join(out, 'browser-living.png'),
+        style: '.viewer-stage button, .viewer-stage .movement-pad { visibility: hidden !important; }',
+      });
+    }
     await page.getByRole('button',{name:'Explore freely',exact:true}).click();
     await canvas.focus();
     if(!mobile)await page.keyboard.down('w');

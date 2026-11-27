@@ -1,0 +1,159 @@
+{
+  "uncompressedBytes": 28022800,
+  "optimizedBytes": 10140320,
+  "nodes": 260,
+  "meshes": 188,
+  "materials": 41,
+  "images": 64,
+  "rooms": 14,
+  "requiredExtensions": [
+    "EXT_meshopt_compression",
+    "KHR_mesh_quantization",
+    "KHR_texture_basisu"
+  ],
+  "ao": [
+    {
+      "material": "stone | floor 0 contact",
+      "uv": 1,
+      "texture": true
+    },
+    {
+      "material": "wood | floor 0 contact",
+      "uv": 1,
+      "texture": true
+    },
+    {
+      "material": "stone | floor 1 contact",
+      "uv": 1,
+      "texture": true
+    },
+    {
+      "material": "bath | floor 1 contact",
+      "uv": 1,
+      "texture": true
+    },
+    {
+      "material": "wood | floor 1 contact",
+      "uv": 1,
+      "texture": true
+    },
+    {
+      "material": "stone | floor 2 contact",
+      "uv": 1,
+      "texture": true
+    },
+    {
+      "material": "bath | floor 2 contact",
+      "uv": 1,
+      "texture": true
+    },
+    {
+      "material": "wood | floor 2 contact",
+      "uv": 1,
+      "texture": true
+    }
+  ],
+  "bounds": {
+    "min": [
+      -4.100854422897896,
+      -0.2893078402050844,
+      -22
+    ],
+    "max": [
+      11.90085461363276,
+      9.09981040530825,
+      6
+    ]
+  },
+  "sha256": "eda8569f3475d0756ee496376a2c7cc5fafcf161ba4ca9330ae524d9340dabf9",
+  "structuralComparison": {
+    "gridMillimetres": 1,
+    "neighborCells": 1,
+    "groups": [
+      {
+        "group": "slab/0",
+        "originalCells": 8,
+        "rebuiltCells": 8,
+        "missing": 0,
+        "added": 0
+      },
+      {
+        "group": "wall/0",
+        "originalCells": 3781,
+        "rebuiltCells": 3781,
+        "missing": 0,
+        "added": 0
+      },
+      {
+        "group": "landing/0",
+        "originalCells": 16,
+        "rebuiltCells": 16,
+        "missing": 0,
+        "added": 0
+      },
+      {
+        "group": "landing/1",
+        "originalCells": 50,
+        "rebuiltCells": 50,
+        "missing": 0,
+        "added": 0
+      },
+      {
+        "group": "slab/1",
+        "originalCells": 50,
+        "rebuiltCells": 50,
+        "missing": 0,
+        "added": 0
+      },
+      {
+        "group": "wall/1",
+        "originalCells": 3959,
+        "rebuiltCells": 3959,
+        "missing": 0,
+        "added": 0
+      },
+      {
+        "group": "landing/2",
+        "originalCells": 50,
+        "rebuiltCells": 50,
+        "missing": 0,
+        "added": 0
+      },
+      {
+        "group": "slab/2",
+        "originalCells": 50,
+        "rebuiltCells": 50,
+        "missing": 0,
+        "added": 0
+      },
+      {
+        "group": "wall/2",
+        "originalCells": 3942,
+        "rebuiltCells": 3942,
+        "missing": 0,
+        "added": 0
+      },
+      {
+        "group": "roof/-1",
+        "originalCells": 276,
+        "rebuiltCells": 276,
+        "missing": 0,
+        "added": 0
+      },
+      {
+        "group": "stair/0",
+        "originalCells": 5445,
+        "rebuiltCells": 5445,
+        "missing": 0,
+        "added": 0
+      },
+      {
+        "group": "stair/1",
+        "originalCells": 5440,
+        "rebuiltCells": 5440,
+        "missing": 0,
+        "added": 0
+      }
+    ]
+  }
+}

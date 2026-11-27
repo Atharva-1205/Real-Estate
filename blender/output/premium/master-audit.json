@@ -1,0 +1,51 @@
+{
+  "blender": "4.5.9 LTS",
+  "master": "discover_estates_premium.blend",
+  "buildingObjects": 260,
+  "meshObjects": 227,
+  "meshInstancesTriangles": 474978,
+  "assignedMaterials": 41,
+  "principledMaterials": 41,
+  "packedImages": 65,
+  "externalImages": [],
+  "imageDimensions": {
+    "512x512": 47,
+    "768x768": 6,
+    "1536x1536": 1,
+    "208x248": 3,
+    "1024x512": 1,
+    "1024x1024": 7
+  },
+  "uvLayersPerMesh": {
+    "1": 198,
+    "2": 29
+  },
+  "unitScale": 1.0,
+  "lights": {
+    "SUN": 1,
+    "AREA": 35
+  },
+  "camera": "Matched living room",
+  "verticalFovDegrees": 60.000001669652114,
+  "resolution": [
+    1200,
+    701
+  ],
+  "toneMapping": "AgX",
+  "stairs": [
+    {
+      "name": "Flight_00_to_01",
+      "levels": [
+        0,
+        1
+      ]
+    },
+    {
+      "name": "Flight_01_to_02",
+      "levels": [
+        1,
+        2
+      ]
+    }
+  ]
+}

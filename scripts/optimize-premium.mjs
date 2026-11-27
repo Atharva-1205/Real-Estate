@@ -1,13 +1,14 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import os from 'node:os';
+import {createHash} from 'node:crypto';
 import {execFile} from 'node:child_process';
 import {promisify} from 'node:util';
 const run=promisify(execFile);
 import {createRequire} from 'node:module';
 import {fileURLToPath} from 'node:url';
 const repo=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
-const require=createRequire(path.join(repo,'.sites-runtime/models-tools/package.json'));
+const require=createRequire(path.join(repo,'blender/tools/package.json'));
 const {NodeIO,getBounds}=require('@gltf-transform/core');
 const {ALL_EXTENSIONS,KHRTextureBasisu}=require('@gltf-transform/extensions');
 const {dedup,weld,meshopt}=require('@gltf-transform/functions');
@@ -21,10 +22,19 @@ const doc=await io.read(raw),scene=doc.getRoot().listScenes()[0],before=getBound
 const mats=doc.getRoot().listMaterials();
 doc.createExtension(KHRTextureBasisu).setRequired(true);
 const tmp=await fs.mkdtemp(path.join(os.tmpdir(),'estate-textures-'));
-const encoder=process.env.BASISU_PATH||path.join(repo,'.sites-runtime/texture-tools/node_modules/basisu/bin/win/x64/basisu.exe');
+const encoder=process.env.BASISU_PATH||path.join(repo,'blender/tools/node_modules/basisu/bin/win/x64/basisu.exe');
 try {
   let index=0;
   for(const t of doc.getRoot().listTextures()){
+    const digest=createHash('sha256').update(t.getImage()).digest('hex');
+    const stored=path.join(repo,'blender/assets/premium-ktx2',digest+'.ktx2');
+    try {
+      const bytes=await fs.readFile(stored);
+      t.setImage(bytes).setMimeType('image/ktx2').setURI('');
+      continue;
+    } catch (error) {
+      if(error.code!=='ENOENT')throw error;
+    }
     const color=mats.some(m=>m.getBaseColorTexture()===t||m.getEmissiveTexture()===t);
     const normal=mats.some(m=>m.getNormalTexture()===t);
     const max=color?1536:normal?512:512;
@@ -42,6 +52,22 @@ await doc.transform(dedup(),weld(),meshopt({encoder:MeshoptEncoder,level:'high'}
 await fs.mkdir(path.dirname(model),{recursive:true});
 await io.write(model,doc);
 const check=await io.read(model),r=check.getRoot(),bounds=getBounds(r.listScenes()[0]);
+const plan=JSON.parse(await fs.readFile(path.join(repo,'public/plans/three-storey-house.json'),'utf8'));
+const expectedRooms=plan.floors.flatMap(f=>f.rooms.map(room=>room.id)).sort();
+const nodes=r.listNodes();
+const roomIds=nodes.filter(n=>n.getName().startsWith('room')&&n.getExtras().roomId).map(n=>n.getExtras().roomId).sort();
+if(JSON.stringify(expectedRooms)!==JSON.stringify(roomIds))throw Error('Room hierarchy differs from the plan.');
+for(const [i] of plan.floors.entries()){
+  if(!nodes.some(n=>n.getName()==='FLOOR_0'+i))throw Error('Missing floor '+i);
+  if(i && !nodes.some(n=>JSON.stringify(n.getExtras().connects)===JSON.stringify([i-1,i])))throw Error('Missing flight to level '+i);
+}
+for(const primitive of r.listMeshes().flatMap(m=>m.listPrimitives())){
+  const material=primitive.getMaterial();
+  if(!primitive.getAttribute('NORMAL'))throw Error('Missing vertex normals');
+  for(const info of [material?.getBaseColorTextureInfo(),material?.getNormalTextureInfo(),material?.getOcclusionTextureInfo()]){
+    if(info&&!primitive.getAttribute('TEXCOORD_'+info.getTexCoord()))throw Error('Missing UV channel on '+material.getName());
+  }
+}
 for(let i=0;i<3;i++)if(Math.abs(bounds.min[i]-before.min[i])>.004||Math.abs(bounds.max[i]-before.max[i])>.004)throw Error('Bounds changed in optimization');
 const ao=r.listMaterials().filter(m=>m.getName().includes('contact')).map(m=>({material:m.getName(),uv:m.getOcclusionTextureInfo()?.getTexCoord(),texture:!!m.getOcclusionTexture()}));
 if(!ao.length||ao.some(a=>a.uv!==1||!a.texture))throw Error('Floor contact UV validation failed '+JSON.stringify(ao));
