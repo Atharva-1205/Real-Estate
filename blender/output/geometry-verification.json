@@ -1,0 +1,199 @@
+{
+  "blender": "4.5.9 LTS",
+  "objects": 1125,
+  "meshObjects": 1011,
+  "headroomChecks": [
+    {
+      "flight": 0,
+      "tread": 0,
+      "headroom2m": true,
+      "obstruction": null
+    },
+    {
+      "flight": 0,
+      "tread": 1,
+      "headroom2m": true,
+      "obstruction": null
+    },
+    {
+      "flight": 0,
+      "tread": 2,
+      "headroom2m": true,
+      "obstruction": null
+    },
+    {
+      "flight": 0,
+      "tread": 3,
+      "headroom2m": true,
+      "obstruction": null
+    },
+    {
+      "flight": 0,
+      "tread": 4,
+      "headroom2m": true,
+      "obstruction": null
+    },
+    {
+      "flight": 0,
+      "tread": 5,
+      "headroom2m": true,
+      "obstruction": null
+    },
+    {
+      "flight": 0,
+      "tread": 6,
+      "headroom2m": true,
+      "obstruction": null
+    },
+    {
+      "flight": 0,
+      "tread": 7,
+      "headroom2m": true,
+      "obstruction": null
+    },
+    {
+      "flight": 0,
+      "tread": 8,
+      "headroom2m": true,
+      "obstruction": null
+    },
+    {
+      "flight": 0,
+      "tread": 9,
+      "headroom2m": true,
+      "obstruction": null
+    },
+    {
+      "flight": 0,
+      "tread": 10,
+      "headroom2m": true,
+      "obstruction": null
+    },
+    {
+      "flight": 0,
+      "tread": 11,
+      "headroom2m": true,
+      "obstruction": null
+    },
+    {
+      "flight": 0,
+      "tread": 12,
+      "headroom2m": true,
+      "obstruction": null
+    },
+    {
+      "flight": 0,
+      "tread": 13,
+      "headroom2m": true,
+      "obstruction": null
+    },
+    {
+      "flight": 0,
+      "tread": 14,
+      "headroom2m": true,
+      "obstruction": null
+    },
+    {
+      "flight": 1,
+      "tread": 0,
+      "headroom2m": true,
+      "obstruction": null
+    },
+    {
+      "flight": 1,
+      "tread": 1,
+      "headroom2m": true,
+      "obstruction": null
+    },
+    {
+      "flight": 1,
+      "tread": 2,
+      "headroom2m": true,
+      "obstruction": null
+    },
+    {
+      "flight": 1,
+      "tread": 3,
+      "headroom2m": true,
+      "obstruction": null
+    },
+    {
+      "flight": 1,
+      "tread": 4,
+      "headroom2m": true,
+      "obstruction": null
+    },
+    {
+      "flight": 1,
+      "tread": 5,
+      "headroom2m": true,
+      "obstruction": null
+    },
+    {
+      "flight": 1,
+      "tread": 6,
+      "headroom2m": true,
+      "obstruction": null
+    },
+    {
+      "flight": 1,
+      "tread": 7,
+      "headroom2m": true,
+      "obstruction": null
+    },
+    {
+      "flight": 1,
+      "tread": 8,
+      "headroom2m": true,
+      "obstruction": null
+    },
+    {
+      "flight": 1,
+      "tread": 9,
+      "headroom2m": true,
+      "obstruction": null
+    },
+    {
+      "flight": 1,
+      "tread": 10,
+      "headroom2m": true,
+      "obstruction": null
+    },
+    {
+      "flight": 1,
+      "tread": 11,
+      "headroom2m": true,
+      "obstruction": null
+    },
+    {
+      "flight": 1,
+      "tread": 12,
+      "headroom2m": true,
+      "obstruction": null
+    },
+    {
+      "flight": 1,
+      "tread": 13,
+      "headroom2m": true,
+      "obstruction": null
+    },
+    {
+      "flight": 1,
+      "tread": 14,
+      "headroom2m": true,
+      "obstruction": null
+    }
+  ],
+  "headroomPassed": true,
+  "floorElevations": [
+    0,
+    2.9,
+    5.8
+  ],
+  "stairwellVoid": [
+    0.08,
+    0.1,
+    1.14,
+    3.6
+  ]
+}

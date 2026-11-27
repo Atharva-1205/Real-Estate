@@ -1,0 +1,58 @@
+DISCOVER ESTATES - SOURCE DIMENSIONAL AUDIT
+Selected property: Three-story house (three-storey-house)
+
+Catalogue inventory: 18 designs; {'pdf': 11, 'plan': 11, 'dxf': 8, 'txt': 1}
+Only selected property has undergone detailed dimensional audit.
+Source: Simple House Planner v3 JSON .plan + 5-page metric PDF.
+PDF: three floor plans and four elevations; 1:100 at A3 with 2 m scale bar.
+Coordinates are millimetres in source; model units metres.
+All floors share exterior 8.28 x 9.92 m footprint; exterior walls 240 mm; partitions 120 mm.
+Confirmed levels: 0.00, 2.90, 5.80 m; clear heights 2.70 m.
+
+ROOM SCHEDULE (dimensions are derived bounding rectangles, NOT certified room dimensions; net areas from PDF):
+
+Ground floor - elevation 0.00 m; PDF net total 71.52 m2
+  room10 Hall: bounding 3.720 x 4.920 m; PDF net 13.39 m2
+  room11 Shower room: bounding 2.211 x 3.600 m; PDF net 7.96 m2
+  room12 Office: bounding 2.949 x 3.600 m; PDF net 10.61 m2
+  room13 Living and kitchen: bounding 7.800 x 5.720 m; PDF net 39.55 m2
+  5 doors; 7 windows; 9 authored walls. Exact IDs/positions/sizes in JSON.
+
+First floor - elevation 2.90 m; PDF net total 70.66 m2
+  room71 Landing: bounding 6.420 x 4.920 m; PDF net 16.63 m2
+  room72 Bathroom: bounding 2.580 x 3.600 m; PDF net 9.29 m2
+  room73 Bathroom: bounding 2.580 x 3.600 m; PDF net 9.29 m2
+  room74 Main bedroom: bounding 4.267 x 4.400 m; PDF net 18.77 m2
+  room75 Bedroom: bounding 3.413 x 5.720 m; PDF net 16.68 m2
+  4 doors; 7 windows; 10 authored walls. Exact IDs/positions/sizes in JSON.
+
+Second floor - elevation 5.80 m; PDF net total 70.68 m2
+  room112 Landing: bounding 6.300 x 4.920 m; PDF net 16.49 m2
+  room113 Bathroom: bounding 2.360 x 3.600 m; PDF net 8.50 m2
+  room114 Study: bounding 2.800 x 3.600 m; PDF net 10.08 m2
+  room115 Bedroom: bounding 3.840 x 4.400 m; PDF net 16.90 m2
+  room116 Bedroom: bounding 3.840 x 5.720 m; PDF net 18.72 m2
+  4 doors; 7 windows; 10 authored walls. Exact IDs/positions/sizes in JSON.
+
+STAIRCASE
+Two aligned straight flights: x=.60 centre; y=.15 to 3.60; width 1.00 m; rise 2.90 m each.
+Connect ground-first and first-second; no stair to roof specified.
+Openings, side approach and landing details require explicit modeling, not a continuous slab.
+
+DIMENSIONS/ASSUMPTIONS/MISSING INFORMATION
+A01 [inferred] Slab thickness: PDF floor-to-floor 2.90 m minus .plan clear height 2.70 m; construction buildup/structural slab versus finishes not specified.
+A02 [missing] Stair construction: No detailed section, specified riser count, tread/nosing geometry, waist thickness, handrail height, guard spacing or certified headroom. Existing normalized 16 steps is generated, not an authored source count.
+A03 [provisional] Stairwell opening: Top-floor PDF depicts arrival/void; exact slab opening edges and structural trimming are not dimensioned. Preserve shared stair footprint x=0.10..1.10 m, y=0.15..3.60 m and verify a sufficiently large void and exit landing in generated geometry.
+A04 [source_conflict] Site: Source brief says site=flat, slope=15, downhill=north. Units of slope not given. Use level presentation ground only as provisional; no surveyed terrain reconstruction.
+A05 [illustrative] Interiors and finish specifications: Original footprints constrain placements; detailed furniture forms, upholstery, fixtures, trim, lighting design and supplementary decoration are not specified. Existing normalized fitted items are generated additions.
+A06 [source_conflict] Area: Source brief area=220 m2; PDF room schedules total 212.86 m2 (71.52+70.66+70.68). These are different measures; neither establishes saleable/gross construction area.
+A07 [missing] Structure: No structural sections, reinforcement, beam/column schedules or load-bearing analysis. Do not invent visible columns or claim structural adequacy.
+A08 [confirmed] Roof: Source specifies flat roof, gravel finish, 400 mm parapet, no roof terrace. Roof centerline from (3.90,-.24) to (3.90,9.68) m, width 8.28 m, eaveHeight=2.70 m relative to top floor. Elevation drawing overall top segment is 3.29 m; detailed buildup is absent.
+
+POTENTIAL CONFLICTS AND VERIFICATION LIMITS
+[design_review] Bottom stair approach: Flight begins y=.15 m, only .15 m from south interior wall y=0. No full-width straight bottom landing can fit ahead of it; access must turn from the side corridor. Any bottom landing/winder/rail termination treatment is provisional and must not be presented as source-confirmed.
+[design_review] Stair pitch: Straight run 3.45 m / rise 2.90 m gives 40.05 degrees. A generated 16-riser solution has 181.25 mm risers; 15 goings would be 230 mm. Source does not certify these details or jurisdiction compliance.
+[avoid_added_conflict] Bathroom mirrors and windows: All bathroom sinks sit at y=.27 m facing the south wall. Ground sink x=3.84 (width .60) overlaps horizontally with window at x=3.6257 (width .70, sill 1.50); first-floor sinks x=4.21 and 6.91 similarly overlap windows x=3.81 and 6.51; second-floor sink x=3.99 overlaps window x=3.70. Full-height mirrors above sinks must avoid covering these windows.
+[avoid_added_conflict] Bed headboards: Source beds extend to y=9.42 m; rear interior wall is y=9.44 m, leaving 20 mm. Added headboards must remain within the footprint or move the bed and corresponding navigation obstacle explicitly.
+[avoid_added_conflict] Living furniture rear clearance: Source sofa back footprint and side table start y=5.06 m; nearby partition north face is y=5.04 m. Only 20 mm clearance exists; oversizing upholstery or adding panels outside footprint can intersect the wall.
+[not_verified] Door sweep and walking clearance: Authored doors contain width/height/offset, mostly no handedness/swing fields. Existing normalized hinge/swing is derived. Clearance must be tested with final door motion and actual furniture geometry; this audit does not certify absence of intersections.

@@ -4,6 +4,7 @@ import {useFrame,useThree} from '@react-three/fiber';
 import {Euler,Vector3,Quaternion} from 'three';
 import type {Floor,Wall} from '@/types/property';
 import {furnitureColliders,moveWithCollision} from '@/lib/collision.mjs';
+import {resolveUnifiedStep} from '@/lib/unified-building.mjs';
 import {doorColliders,doorKey,nearestDoor} from '@/lib/doors.mjs';
 import type {DoorMotion} from './architecture';
 export type Movement={forward:boolean;back:boolean;left:boolean;right:boolean};
@@ -12,13 +13,14 @@ export function fixedObstacles(floor:Floor):Wall[]{
   return [...floor.walls,...furnitureColliders(floor.furniture),...(floor.stairs||[]).map(s=>({x:s.x,z:s.z,length:s.width,thickness:s.length,height:s.height,y:s.height/2,angle:s.rotation}))];
 }
 
-export function FirstPersonControls({floor,floorIndex,movement,motion,onNearby,onToggle,exploring}:{exploring:boolean;floor:Floor;floorIndex:number;movement:React.RefObject<Movement>;motion:DoorMotion;onNearby:(key:string|null)=>void;onToggle:(key:string)=>void}){
+export function FirstPersonControls({floor,floorIndex,movement,motion,onNearby,onToggle,exploring,floors,onLevel}:{floors?:Floor[];onLevel?:(index:number)=>void;exploring:boolean;floor:Floor;floorIndex:number;movement:React.RefObject<Movement>;motion:DoorMotion;onNearby:(key:string|null)=>void;onToggle:(key:string)=>void}){
   const{camera,gl}=useThree();const keys=useRef(new Set<string>()),euler=useRef(new Euler(0,0,0,'YXZ'));
   const drag=useRef<{x:number;y:number;distance:number}|null>(null),velocity=useRef(new Vector3()),nearby=useRef<string|null>(null),elapsed=useRef(0);
   const callbacks=useRef({onNearby,onToggle});callbacks.current={onNearby,onToggle};
-  const obstacles=useMemo(()=>fixedObstacles(floor),[floor]);
+  const obstacles=useMemo(()=>floor.unified?[...floor.walls,...furnitureColliders(floor.furniture)]:fixedObstacles(floor),[floor]);
   const surfaces=useMemo(()=>[...(floor.surfaces||[]),...(floor.platforms||[]).filter(p=>!p.elevation)],[floor]);
   const directions=useMemo(()=>({forward:new Vector3(),right:new Vector3(),desired:new Vector3()}),[]);
+  const contact=useRef<{feet:number; eye:number; x:number; z:number}|null>(null);
   const lookTarget=useRef(new Quaternion()),lastRotation=useRef(new Quaternion()),looking=useRef(false);
   useEffect(()=>{
     const canvas=gl.domElement;nearby.current=null;canvas.tabIndex=0;canvas.setAttribute('aria-label','3D property view. Drag to look around.');
@@ -42,7 +44,7 @@ export function FirstPersonControls({floor,floorIndex,movement,motion,onNearby,o
     const lock=()=>{if(exploring&&matchMedia('(pointer:fine)').matches)canvas.requestPointerLock?.()?.catch?.(()=>{});};
     window.addEventListener('keydown',down);window.addEventListener('keyup',up);window.addEventListener('blur',clear);
     canvas.addEventListener('pointerdown',start);canvas.addEventListener('pointerup',end);canvas.addEventListener('pointercancel',end);canvas.addEventListener('lostpointercapture',end);canvas.addEventListener('pointermove',look);canvas.addEventListener('dblclick',lock);
-    return()=>{clear();callbacks.current.onNearby(null);window.removeEventListener('keydown',down);window.removeEventListener('keyup',up);window.removeEventListener('blur',clear);canvas.removeEventListener('pointerdown',start);canvas.removeEventListener('pointerup',end);canvas.removeEventListener('pointercancel',end);canvas.removeEventListener('lostpointercapture',end);canvas.removeEventListener('pointermove',look);canvas.removeEventListener('dblclick',lock);if(document.pointerLockElement===canvas)document.exitPointerLock();};
+    return()=>{if(!floor.unified)clear();callbacks.current.onNearby(null);window.removeEventListener('keydown',down);window.removeEventListener('keyup',up);window.removeEventListener('blur',clear);canvas.removeEventListener('pointerdown',start);canvas.removeEventListener('pointerup',end);canvas.removeEventListener('pointercancel',end);canvas.removeEventListener('lostpointercapture',end);canvas.removeEventListener('pointermove',look);canvas.removeEventListener('dblclick',lock);if(document.pointerLockElement===canvas)document.exitPointerLock();};
   },[camera,gl,floor,floorIndex,movement,exploring]);
   useFrame((_,dt)=>{
     const delta=Math.min(dt,.05),k=keys.current,m=movement.current;
@@ -59,7 +61,18 @@ export function FirstPersonControls({floor,floorIndex,movement,motion,onNearby,o
     if(velocity.current.lengthSq()>.00001){
       const dynamic=[...obstacles,...doorColliders(floor.doors||[],motion.current,floorIndex)];
       const next=moveWithCollision(camera.position,velocity.current.x*delta,velocity.current.z*delta,dynamic,floor.bounds,surfaces);
-      camera.position.set(next.x,1.65,next.z);
+      if(floor.unified){
+        const last=contact.current;
+        const same=last&&Math.hypot(camera.position.x-last.x,camera.position.z-last.z)<.005&&Math.abs(camera.position.y-last.eye)<.01;
+        const feet=same?last.feet:camera.position.y-1.65;
+        const step=resolveUnifiedStep({x:camera.position.x,y:feet+1.65,z:camera.position.z},next);
+        if(step){camera.position.x=step.x;camera.position.z=step.z;contact.current={feet:step.elevation,eye:camera.position.y,x:step.x,z:step.z};if(step.floorIndex!==floorIndex)onLevel?.(step.floorIndex);}
+      }else camera.position.set(next.x,1.65,next.z);
+    }
+    const last=contact.current;
+    if(floor.unified&&last){
+      if(Math.hypot(camera.position.x-last.x,camera.position.z-last.z)>.005||Math.abs(camera.position.y-last.eye)>.01)contact.current=null;
+      else {camera.position.y+=(last.feet+1.65-camera.position.y)*(1-Math.exp(-delta*17));last.eye=camera.position.y;}
     }
     elapsed.current+=dt;
     if(elapsed.current>.15){elapsed.current=0;const door=nearestDoor(floor.doors||[],camera.position,floor.walls);const key=door?doorKey(floorIndex,door.id):null;if(nearby.current!==key){nearby.current=key;callbacks.current.onNearby(key);}}

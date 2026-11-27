@@ -1,0 +1,13 @@
+{
+  "client": "Existing Discover Estates static build, served on loopback with repaired GLB at the model URL for this test",
+  "file": "discover_estates_property_repaired.glb",
+  "loaded": true,
+  "floorSelectors": [
+    0,
+    1,
+    2
+  ],
+  "allFloorDollhouse": true,
+  "drawCalls": 145,
+  "pageErrors": []
+}

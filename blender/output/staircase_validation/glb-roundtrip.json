@@ -1,0 +1,16 @@
+{
+  "glb": "discover_estates_property_repaired.glb",
+  "sha256": "72964cf0add15159a5468329212b2dfb55e05539ab87eee71866421638438dfb",
+  "bytes": 30057620,
+  "blender": "4.5.9 LTS",
+  "importedMeshes": 126,
+  "gltfScenes": 1,
+  "materials": 24,
+  "embeddedImages": 38,
+  "routeSamples": 1344,
+  "bodySweepSegments": 6630,
+  "minimumHeadroom": 2.468000114440918,
+  "separateRunNodes": true,
+  "validationStudioOmitted": true,
+  "failures": []
+}

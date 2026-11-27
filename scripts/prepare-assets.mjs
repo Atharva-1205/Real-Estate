@@ -224,6 +224,10 @@ for (const [index, dir] of dirs.entries()) {
   model.modelKind = raw ? 'plan' : 'illustrative';
   model.sourceNote = raw ? 'Simplified geometry derived from the supplied .plan. Walls, openings, room locations and furniture footprints follow the plan; materials and furniture forms are illustrative.'
     : 'Illustrative demo geometry. This model is not a reconstruction of the supplied DXF drawing. Refer to the original source drawing for the actual design.';
+  if(slug==='three-storey-house'){model.floors.forEach((floor,i)=>{floor.elevation=i*2.9;floor.unified=true;});const ground=model.floors[0];
+    Object.assign(ground.doors.find(d=>d.id==='door14'),{hinge:-1,swing:1,label:'Front entry door'});
+    Object.assign(ground.rooms.find(r=>r.id==='room13'),{spawn:{x:7.4,z:8.9},viewTarget:{x:4.7,z:5.55,height:1}});
+    model.sourceNote='Unified Blender reconstruction. Levels 0/2.9/5.8 m follow source elevations; stair detailing and finishes are provisional. See building metadata.';}
   fs.writeFileSync(path.join(publicDir, 'plans', `${slug}.json`), JSON.stringify(model));
   const dxfName = filenames.find(n => n.includes('ground-floor') && n.endsWith('.dxf')) || filenames.find(n => n.endsWith('.dxf'));
   const preview = raw ? planSvg(model, name) : dxfSvg(fs.readFileSync(path.join(dir, dxfName), 'utf8'), name);

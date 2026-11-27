@@ -1,0 +1,45 @@
+{
+  "property": "three-storey-house",
+  "units": "metres",
+  "blenderAxes": "X east, Y north, Z up",
+  "gltfAxes": "X east, Y up, Z south; viewer reflects Z to match legacy plan coordinates",
+  "floors": [
+    {
+      "id": "ground",
+      "elevation": 0.0,
+      "clearHeight": 2.7
+    },
+    {
+      "id": "first",
+      "elevation": 2.9,
+      "clearHeight": 2.7
+    },
+    {
+      "id": "second",
+      "elevation": 5.8,
+      "clearHeight": 2.7
+    }
+  ],
+  "staircase": {
+    "connects": [
+      "ground",
+      "first",
+      "second"
+    ],
+    "continuous": true,
+    "void": [
+      0.08,
+      0.1,
+      1.14,
+      3.6
+    ],
+    "width": 1.0,
+    "rise": 0.18125,
+    "going": 0.23,
+    "risersPerStorey": 16,
+    "provisional": [
+      "Lower side-entry landing and guard termination",
+      "Riser count, tread profile and concrete waist"
+    ]
+  }
+}

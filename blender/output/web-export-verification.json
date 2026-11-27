@@ -1,0 +1,24 @@
+{
+  "bytes": 10827784,
+  "uncompressedBytes": 29788704,
+  "bounds": {
+    "min": [
+      -4.100854422897896,
+      -0.2893078402050844,
+      -22
+    ],
+    "max": [
+      11.90085461363276,
+      9.099810414912808,
+      6
+    ]
+  },
+  "nodes": 196,
+  "meshes": 96,
+  "extensions": [
+    "EXT_meshopt_compression",
+    "KHR_mesh_quantization",
+    "KHR_texture_transform"
+  ],
+  "notes": "Static meshes batched by floor and material. Meshopt compression; architecture not decimated. JPEG colour at up to 1024px, PNG normal/ORM at up to 512px."
+}

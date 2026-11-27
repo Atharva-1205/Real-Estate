@@ -1,0 +1,168 @@
+{
+  "root": "C:\\Users\\hp\\OneDrive\\Documents\\Personal\\Real Estate\\habitat-3d\\assets",
+  "format_counts": {
+    "pdf": 11,
+    "plan": 11,
+    "dxf": 8,
+    "txt": 1
+  },
+  "design_folder_count": 18,
+  "files": [
+    {
+      "path": "assets/01_1BHK/01_Tiny_1BHK/one-bedroom-tiny-house-metric.pdf",
+      "format": "pdf",
+      "bytes": 66883
+    },
+    {
+      "path": "assets/01_1BHK/01_Tiny_1BHK/one-bedroom-tiny-house.plan",
+      "format": "plan",
+      "bytes": 11888
+    },
+    {
+      "path": "assets/01_1BHK/02_Cottage_1BHK/one-bedroom-cottage-metric.pdf",
+      "format": "pdf",
+      "bytes": 87970
+    },
+    {
+      "path": "assets/01_1BHK/02_Cottage_1BHK/one-bedroom-cottage.plan",
+      "format": "plan",
+      "bytes": 11336
+    },
+    {
+      "path": "assets/01_1BHK/03_Modern_1BHK/one-bedroom-modern-house-metric.pdf",
+      "format": "pdf",
+      "bytes": 78904
+    },
+    {
+      "path": "assets/01_1BHK/03_Modern_1BHK/one-bedroom-modern-house.plan",
+      "format": "plan",
+      "bytes": 11926
+    },
+    {
+      "path": "assets/02_2BHK/01_2BHK_Apartment/2bhk-apartment-plan-drawing.dxf",
+      "format": "dxf",
+      "bytes": 302546
+    },
+    {
+      "path": "assets/02_2BHK/02_2BHK_With_Garage/two-bedroom-two-bath-house-with-one-car-garage-plan-drawing.dxf",
+      "format": "dxf",
+      "bytes": 407621
+    },
+    {
+      "path": "assets/02_2BHK/03_Duplex_2BHK/two-bedroom-two-story-house-metric.pdf",
+      "format": "pdf",
+      "bytes": 113834
+    },
+    {
+      "path": "assets/02_2BHK/03_Duplex_2BHK/two-bedroom-two-story-house.plan",
+      "format": "plan",
+      "bytes": 15875
+    },
+    {
+      "path": "assets/03_3BHK/01_Compact_3BHK/compact-three-bedroom-house-metric.pdf",
+      "format": "pdf",
+      "bytes": 91772
+    },
+    {
+      "path": "assets/03_3BHK/01_Compact_3BHK/compact-three-bedroom-house.plan",
+      "format": "plan",
+      "bytes": 13957
+    },
+    {
+      "path": "assets/03_3BHK/02_Duplex_3BHK/three-bedroom-two-story-house-metric.pdf",
+      "format": "pdf",
+      "bytes": 127095
+    },
+    {
+      "path": "assets/03_3BHK/02_Duplex_3BHK/three-bedroom-two-story-house.plan",
+      "format": "plan",
+      "bytes": 16635
+    },
+    {
+      "path": "assets/03_3BHK/03_L_Shaped_3BHK/three-bedroom-l-shaped-house-metric.pdf",
+      "format": "pdf",
+      "bytes": 132026
+    },
+    {
+      "path": "assets/03_3BHK/03_L_Shaped_3BHK/three-bedroom-l-shaped-house.plan",
+      "format": "plan",
+      "bytes": 17687
+    },
+    {
+      "path": "assets/04_Multi_Storey_Bungalows/01_Indian_G_plus_1_Bungalow/3bhk-house-first-floor-plan-60-x-120-ft-north-facing-plot.dxf",
+      "format": "dxf",
+      "bytes": 235653
+    },
+    {
+      "path": "assets/04_Multi_Storey_Bungalows/01_Indian_G_plus_1_Bungalow/3bhk-house-ground-floor-plan-60-x-120-ft-north-facing-plot.dxf",
+      "format": "dxf",
+      "bytes": 302168
+    },
+    {
+      "path": "assets/04_Multi_Storey_Bungalows/02_Modern_G_plus_1_Bungalow/modern-house-14-x-10-m-ground-and-first-floor-plans-1-100.dxf",
+      "format": "dxf",
+      "bytes": 256600
+    },
+    {
+      "path": "assets/04_Multi_Storey_Bungalows/03_Three_Storey_House/three-story-house-metric.pdf",
+      "format": "pdf",
+      "bytes": 146254
+    },
+    {
+      "path": "assets/04_Multi_Storey_Bungalows/03_Three_Storey_House/three-story-house.plan",
+      "format": "plan",
+      "bytes": 20538
+    },
+    {
+      "path": "assets/05_Villas/01_40x60_House_Plan/FreeHousePlanner_40x60ft_G.dxf",
+      "format": "dxf",
+      "bytes": 5450
+    },
+    {
+      "path": "assets/05_Villas/02_Mediterranean_Villa/mediterranean-villa-plan-drawing.dxf",
+      "format": "dxf",
+      "bytes": 754311
+    },
+    {
+      "path": "assets/05_Villas/03_Two_Storey_Villa/two-storey-villa-plan-drawing.dxf",
+      "format": "dxf",
+      "bytes": 602029
+    },
+    {
+      "path": "assets/06_Farmhouses/01_Small_Farmhouse/small-farmhouse-metric.pdf",
+      "format": "pdf",
+      "bytes": 74620
+    },
+    {
+      "path": "assets/06_Farmhouses/01_Small_Farmhouse/small-farmhouse.plan",
+      "format": "plan",
+      "bytes": 14703
+    },
+    {
+      "path": "assets/06_Farmhouses/02_One_Storey_Farmhouse/one-story-farmhouse-metric.pdf",
+      "format": "pdf",
+      "bytes": 106871
+    },
+    {
+      "path": "assets/06_Farmhouses/02_One_Storey_Farmhouse/one-story-farmhouse.plan",
+      "format": "plan",
+      "bytes": 19303
+    },
+    {
+      "path": "assets/06_Farmhouses/03_Modern_Farmhouse/modern-farmhouse-metric.pdf",
+      "format": "pdf",
+      "bytes": 109767
+    },
+    {
+      "path": "assets/06_Farmhouses/03_Modern_Farmhouse/modern-farmhouse.plan",
+      "format": "plan",
+      "bytes": 20177
+    },
+    {
+      "path": "assets/README.txt",
+      "format": "txt",
+      "bytes": 661
+    }
+  ],
+  "scope": "Inventory of all source catalogue files, detailed dimensional audit of selected three-storey-house only."
+}

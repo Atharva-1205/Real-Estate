@@ -1,0 +1,189 @@
+{
+  "openedInBlender": true,
+  "blender": "4.5.9 LTS",
+  "meshes": 121,
+  "upperLandingsPresent": true,
+  "stairHeadroomChecks": [
+    {
+      "flight": 0,
+      "tread": 0,
+      "clear": true,
+      "obstruction": null
+    },
+    {
+      "flight": 0,
+      "tread": 1,
+      "clear": true,
+      "obstruction": null
+    },
+    {
+      "flight": 0,
+      "tread": 2,
+      "clear": true,
+      "obstruction": null
+    },
+    {
+      "flight": 0,
+      "tread": 3,
+      "clear": true,
+      "obstruction": null
+    },
+    {
+      "flight": 0,
+      "tread": 4,
+      "clear": true,
+      "obstruction": null
+    },
+    {
+      "flight": 0,
+      "tread": 5,
+      "clear": true,
+      "obstruction": null
+    },
+    {
+      "flight": 0,
+      "tread": 6,
+      "clear": true,
+      "obstruction": null
+    },
+    {
+      "flight": 0,
+      "tread": 7,
+      "clear": true,
+      "obstruction": null
+    },
+    {
+      "flight": 0,
+      "tread": 8,
+      "clear": true,
+      "obstruction": null
+    },
+    {
+      "flight": 0,
+      "tread": 9,
+      "clear": true,
+      "obstruction": null
+    },
+    {
+      "flight": 0,
+      "tread": 10,
+      "clear": true,
+      "obstruction": null
+    },
+    {
+      "flight": 0,
+      "tread": 11,
+      "clear": true,
+      "obstruction": null
+    },
+    {
+      "flight": 0,
+      "tread": 12,
+      "clear": true,
+      "obstruction": null
+    },
+    {
+      "flight": 0,
+      "tread": 13,
+      "clear": true,
+      "obstruction": null
+    },
+    {
+      "flight": 0,
+      "tread": 14,
+      "clear": true,
+      "obstruction": null
+    },
+    {
+      "flight": 1,
+      "tread": 0,
+      "clear": true,
+      "obstruction": null
+    },
+    {
+      "flight": 1,
+      "tread": 1,
+      "clear": true,
+      "obstruction": null
+    },
+    {
+      "flight": 1,
+      "tread": 2,
+      "clear": true,
+      "obstruction": null
+    },
+    {
+      "flight": 1,
+      "tread": 3,
+      "clear": true,
+      "obstruction": null
+    },
+    {
+      "flight": 1,
+      "tread": 4,
+      "clear": true,
+      "obstruction": null
+    },
+    {
+      "flight": 1,
+      "tread": 5,
+      "clear": true,
+      "obstruction": null
+    },
+    {
+      "flight": 1,
+      "tread": 6,
+      "clear": true,
+      "obstruction": null
+    },
+    {
+      "flight": 1,
+      "tread": 7,
+      "clear": true,
+      "obstruction": null
+    },
+    {
+      "flight": 1,
+      "tread": 8,
+      "clear": true,
+      "obstruction": null
+    },
+    {
+      "flight": 1,
+      "tread": 9,
+      "clear": true,
+      "obstruction": null
+    },
+    {
+      "flight": 1,
+      "tread": 10,
+      "clear": true,
+      "obstruction": null
+    },
+    {
+      "flight": 1,
+      "tread": 11,
+      "clear": true,
+      "obstruction": null
+    },
+    {
+      "flight": 1,
+      "tread": 12,
+      "clear": true,
+      "obstruction": null
+    },
+    {
+      "flight": 1,
+      "tread": 13,
+      "clear": true,
+      "obstruction": null
+    },
+    {
+      "flight": 1,
+      "tread": 14,
+      "clear": true,
+      "obstruction": null
+    }
+  ],
+  "camerasAndLightsOmitted": true
+}

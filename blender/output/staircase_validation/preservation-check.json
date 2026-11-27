@@ -1,0 +1,32 @@
+{
+  "beforeObjects": 1125,
+  "afterObjects": 1318,
+  "retainedObjects": 983,
+  "changedRetainedObjects": {
+    "F0_door14_Handle": [
+      "worldMatrix",
+      "worldMin",
+      "worldMax",
+      "origin"
+    ],
+    "F0_door14_Handle.001": [
+      "worldMatrix",
+      "worldMin",
+      "worldMax",
+      "origin"
+    ],
+    "F0_door14_Panel": [
+      "worldMatrix",
+      "worldMin",
+      "worldMax",
+      "origin"
+    ],
+    "F0_door14_Pivot": [
+      "worldMatrix",
+      "worldMin",
+      "worldMax",
+      "origin"
+    ]
+  },
+  "identicalRetainedObjects": 979
+}
