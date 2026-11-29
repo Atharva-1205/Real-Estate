@@ -2,10 +2,11 @@ import {chromium} from '@playwright/test';
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
 const out=process.env.CHECK_OUTPUT;fs.mkdirSync(out,{recursive:true});
+const base=process.env.VIEWER_ORIGIN||'http://127.0.0.1:3000';
 const browser=await chromium.launch({executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe',headless:true,args:['--use-angle=d3d11']});
 const page=await browser.newPage({viewport:{width:1000,height:800}});page.setDefaultTimeout(120000);const errors=[];page.on('pageerror',e=>errors.push(e.message));
 try{
- await page.goto('http://127.0.0.1:3000/property/three-storey-house/?debug3d',{waitUntil:'domcontentloaded'});
+ await page.goto(base+'/property/three-storey-house/?debug3d',{waitUntil:'domcontentloaded'});
  const canvas=page.locator('canvas');await canvas.waitFor();await page.waitForFunction(()=>document.querySelector('canvas')?.dataset.unifiedModel==='true');
  await page.getByRole('button',{name:'Enter fullscreen',exact:true}).click();await page.getByLabel('Navigate to room',{exact:true}).selectOption('room10');await page.waitForTimeout(900);
  await page.getByRole('button',{name:'Explore freely',exact:true}).click();
@@ -26,11 +27,16 @@ try{
    await face(x,z);await canvas.focus();await page.keyboard.down('w');await page.waitForTimeout(Math.min(400,Math.max(60,distance/1.35*700)));await page.keyboard.up('w');await page.waitForTimeout(150);
   }throw Error('Target timeout');
  }
- const up=async()=>{await move(1.75,4.40);await move(1.75,.52);await move(1.17,.52);await move(.76,.72);await move(.61,1.18);await move(.61,4.40);};
+ const up=async level=>{
+  await move(1.75,4.40);await move(1.75,.52);await move(1.17,.52);await move(.76,.72);await move(.61,1.18);
+  await face(.61,4.40);await page.screenshot({path:out+'/flight-'+level+'.png'});
+  await move(.61,4.40);
+ };
  const down=async()=>{await move(.61,1.18);await move(.76,.72);await move(1.17,.52);await move(1.75,.52);};
- await up();assert.equal((await state()).level,1);
+ await up(0);assert.equal((await state()).level,1);
+ await face(.61,2.3);
  await page.screenshot({path:out+'/first-landing.png'});
- await up();assert.equal((await state()).level,2);
+ await up(1);assert.equal((await state()).level,2);
  await face(.61,2.3);await page.screenshot({path:out+'/second-landing.png'});
  await down();assert.equal((await state()).level,1);
  await move(1.75,4.40);await move(.61,4.40);await down();assert.equal((await state()).level,0);

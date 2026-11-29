@@ -6,9 +6,10 @@ import sharp from 'sharp';
 
 const directory=fileURLToPath(new URL('../output/premium/',import.meta.url));
 const readPose=async folder=>JSON.parse(await fs.readFile(path.join(directory,folder,'camera.json'),'utf8'));
-const pose=await readPose('browser');
+const browserFolder=process.argv[2]||'browser';
+const pose=await readPose(browserFolder);
 assert.deepEqual(pose,await readPose('baseline'),'Camera/framing differs from the pose used to create the master');
-const views=['blender-living-0001.png','browser/browser-living.png'];
+const views=['blender-living-0001.png',path.join(browserFolder,'browser-living.png')];
 const panels=[];
 for(const [i,file] of views.entries()){
   const input=path.join(directory,file);
@@ -30,4 +31,4 @@ const labels=Buffer.from(`<svg width="${width}" height="54" xmlns="http://www.w3
 </svg>`);
 await sharp({create:{width,height:pose.height+54,channels:3,background:'#f5f4ef'}})
   .composite([{input:labels,left:0,top:0},...panels])
-  .jpeg({quality:92,chromaSubsampling:'4:4:4'}).toFile(path.join(directory,'matched-comparison.jpg'));
+  .jpeg({quality:92,chromaSubsampling:'4:4:4'}).toFile(path.join(directory,process.argv[2]||'','matched-comparison.jpg'));

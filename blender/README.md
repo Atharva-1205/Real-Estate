@@ -31,9 +31,11 @@ For the browser half, run `npm run build` and start the static server with `node
 
 ```powershell
 $env:VIEWER_ORIGIN = 'http://127.0.0.1:3002'
-$env:CHECK_OUTPUT = 'blender/output/premium/browser'
+$env:CHECK_OUTPUT = 'blender/output/premium/unified-visibility'
 node scripts/check-premium-appearance.mjs
-node blender/tools/compare-renders.mjs
+node scripts/check-unified-browser.mjs
+node scripts/check-unified-stairs.mjs
+node blender/tools/compare-renders.mjs unified-visibility
 ```
 
 The comparison checks the captured camera pose and image dimensions before composing the two full-resolution frames. The Chrome checks use the repository's Windows Chrome setup. [Performance and visual report](output/premium/report.md)

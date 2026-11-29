@@ -1,0 +1,263 @@
+{
+  "errors": [],
+  "responses": [
+    {
+      "url": "http://127.0.0.1:3054/models/three-storey-house/discover_estates_premium.glb",
+      "status": 200
+    }
+  ],
+  "missingIcons": [
+    "http://127.0.0.1:3054/favicon.ico"
+  ],
+  "metrics": {
+    "engine": "three.js r181",
+    "modelVisibility": "{\"detail/0\":12,\"doorPanel/0\":4,\"furniture/0\":44,\"glass/0\":2,\"slab/0\":1,\"wall/0\":6,\"floor/0\":4,\"landing/0\":1,\"landing/1\":1,\"ceiling/0\":1,\"landing/2\":1,\"guard/-1\":4,\"stair/-1\":6}",
+    "contactAo": "8",
+    "modelMaterials": "51",
+    "modelTextures": "69",
+    "compressedMipBytes": "34632944",
+    "transmissiveMaterials": "1",
+    "textureSpaces": "{\"map\":[\"srgb\"],\"normalMap\":[\"srgb-linear\"],\"roughnessMap\":[\"srgb-linear\"],\"metalnessMap\":[\"srgb-linear\"],\"aoMap\":[\"srgb-linear\"]}",
+    "anisotropy": "4",
+    "unifiedModel": "true",
+    "activeLevel": "0",
+    "unifiedDoorCenters": "{\"0:door14\":[1.7499999105930328,1.0499999523162842,-0.11999999731779093],\"0:door15\":[2.9700003266334534,1.0499999523162842,3.6600000858306885],\"0:door16\":[5.351400434970856,1.0499999523162842,3.6600000858306885],\"0:door25\":[5.599999866517033,1.0499999523162842,9.560000444117657],\"1:door76\":[2.9700003266334534,3.950000286102295,3.6600000858306885],\"1:door77\":[5.670000195503235,3.950000286102295,3.6600000858306885],\"1:door78\":[0.5000007599592209,3.950000286102295,4.980000019073486],\"1:door79\":[4.886700600385666,3.950000286102295,4.980000019073486],\"2:door117\":[2.9700003266334534,6.850000858306885,3.6600000858306885],\"2:door118\":[5.500000566244125,6.850000858306885,3.6600000858306885],\"2:door119\":[0.5000007599592209,6.850000858306885,4.980000019073486],\"2:door120\":[4.460000395774841,6.850000858306885,4.980000019073486]}",
+    "camera": "[7.4,1.65,8.9]",
+    "quaternion": "[-0.07063109852501255,0.33178441206931053,0.024920102992943616,0.9403772329739768]",
+    "doorProgress": "{\"0:door14\":0,\"0:door15\":0,\"0:door16\":0,\"0:door25\":0,\"1:door76\":0,\"1:door77\":0,\"1:door78\":0,\"1:door79\":0,\"2:door117\":0,\"2:door118\":0,\"2:door119\":0,\"2:door120\":0}",
+    "doorTargets": "{}",
+    "drawCalls": "166",
+    "triangles": "273850",
+    "environment": "true",
+    "background": "Texture",
+    "exposure": "1.2745606273192622",
+    "outputSpace": "srgb",
+    "verticalFov": "60"
+  },
+  "rooms": [
+    "room10",
+    "room11",
+    "room12",
+    "room13",
+    "room71",
+    "room72",
+    "room73",
+    "room74",
+    "room75",
+    "room112",
+    "room113",
+    "room114",
+    "room115",
+    "room116"
+  ],
+  "doors": [
+    "0:door14",
+    "0:door15",
+    "0:door16",
+    "0:door25",
+    "1:door76",
+    "1:door77",
+    "1:door78",
+    "1:door79",
+    "2:door117",
+    "2:door118",
+    "2:door119",
+    "2:door120"
+  ],
+  "views": {
+    "walk-0": {
+      "detail/0": 12,
+      "doorPanel/0": 4,
+      "furniture/0": 44,
+      "glass/0": 2,
+      "slab/0": 1,
+      "wall/0": 6,
+      "floor/0": 4,
+      "landing/0": 1,
+      "landing/1": 1,
+      "ceiling/0": 1,
+      "landing/2": 1,
+      "guard/-1": 4,
+      "stair/-1": 6
+    },
+    "walk-1": {
+      "landing/0": 1,
+      "detail/1": 12,
+      "doorPanel/1": 4,
+      "furniture/1": 45,
+      "glass/1": 2,
+      "landing/1": 1,
+      "slab/1": 1,
+      "wall/1": 6,
+      "floor/1": 5,
+      "landing/2": 1,
+      "ceiling/1": 1,
+      "guard/-1": 4,
+      "stair/-1": 6
+    },
+    "walk-2": {
+      "landing/0": 1,
+      "landing/1": 1,
+      "detail/2": 12,
+      "doorPanel/2": 4,
+      "furniture/2": 41,
+      "glass/2": 2,
+      "landing/2": 1,
+      "slab/2": 1,
+      "wall/2": 6,
+      "floor/2": 5,
+      "guard/-1": 4,
+      "stair/-1": 6,
+      "ceiling/2": 1
+    },
+    "dollhouse-0": {
+      "detail/0": 12,
+      "doorPanel/0": 4,
+      "furniture/0": 44,
+      "glass/0": 2,
+      "slab/0": 1,
+      "wall/0": 6,
+      "floor/0": 4,
+      "landing/0": 1,
+      "landing/1": 1,
+      "landing/2": 1,
+      "guard/-1": 4,
+      "stair/-1": 6
+    },
+    "dollhouse-1": {
+      "landing/0": 1,
+      "detail/1": 12,
+      "doorPanel/1": 4,
+      "furniture/1": 45,
+      "glass/1": 2,
+      "landing/1": 1,
+      "slab/1": 1,
+      "wall/1": 6,
+      "floor/1": 5,
+      "landing/2": 1,
+      "guard/-1": 4,
+      "stair/-1": 6
+    },
+    "dollhouse-2": {
+      "landing/0": 1,
+      "landing/1": 1,
+      "detail/2": 12,
+      "doorPanel/2": 4,
+      "furniture/2": 41,
+      "glass/2": 2,
+      "landing/2": 1,
+      "slab/2": 1,
+      "wall/2": 6,
+      "floor/2": 5,
+      "guard/-1": 4,
+      "stair/-1": 6
+    },
+    "dollhouse-all": {
+      "detail/0": 12,
+      "doorPanel/0": 4,
+      "furniture/0": 44,
+      "glass/0": 2,
+      "slab/0": 1,
+      "wall/0": 6,
+      "floor/0": 4,
+      "landing/0": 1,
+      "detail/1": 12,
+      "doorPanel/1": 4,
+      "furniture/1": 45,
+      "glass/1": 2,
+      "landing/1": 1,
+      "slab/1": 1,
+      "wall/1": 6,
+      "floor/1": 5,
+      "detail/2": 12,
+      "doorPanel/2": 4,
+      "furniture/2": 41,
+      "glass/2": 2,
+      "landing/2": 1,
+      "slab/2": 1,
+      "wall/2": 6,
+      "floor/2": 5,
+      "site/-1": 2,
+      "guard/-1": 4,
+      "stair/-1": 6
+    },
+    "plan-0": {
+      "detail/0": 12,
+      "doorPanel/0": 4,
+      "furniture/0": 44,
+      "glass/0": 2,
+      "slab/0": 1,
+      "wall/0": 6,
+      "floor/0": 4,
+      "landing/0": 1,
+      "guard/-1": 4,
+      "stair/-1": 6
+    },
+    "plan-1": {
+      "detail/1": 12,
+      "doorPanel/1": 4,
+      "furniture/1": 45,
+      "glass/1": 2,
+      "landing/1": 1,
+      "slab/1": 1,
+      "wall/1": 6,
+      "floor/1": 5,
+      "guard/-1": 4,
+      "stair/-1": 6
+    },
+    "plan-2": {
+      "detail/2": 12,
+      "doorPanel/2": 4,
+      "furniture/2": 41,
+      "glass/2": 2,
+      "landing/2": 1,
+      "slab/2": 1,
+      "wall/2": 6,
+      "floor/2": 5,
+      "guard/-1": 4,
+      "stair/-1": 6
+    }
+  },
+  "timings": {
+    "all-floor cutaway orbit": {
+      "meanFPS": 60,
+      "p95Ms": 16.8,
+      "drawCalls": 472,
+      "triangles": 948884,
+      "drawingBuffer": [
+        750,
+        456
+      ]
+    },
+    "plan-0": {
+      "meanFPS": 60,
+      "p95Ms": 16.9,
+      "drawCalls": 172,
+      "triangles": 336284,
+      "drawingBuffer": [
+        800,
+        485
+      ]
+    },
+    "plan-1": {
+      "meanFPS": 60,
+      "p95Ms": 16.9,
+      "drawCalls": 177,
+      "triangles": 356566,
+      "drawingBuffer": [
+        850,
+        515
+      ]
+    },
+    "plan-2": {
+      "meanFPS": 60,
+      "p95Ms": 16.9,
+      "drawCalls": 169,
+      "triangles": 352446,
+      "drawingBuffer": [
+        900,
+        546
+      ]
+    }
+  }
+}

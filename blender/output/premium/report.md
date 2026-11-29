@@ -1,5 +1,7 @@
 # Discover Estates premium model verification
 
+The November 28 viewer revision uses physical window transmission and floor-specific interior visibility. The latest report includes the matched Cycles/Chrome comparison, screenshots from every floor, stair traversal and frame timings. The earlier export and performance measurements below document the model's history. [Current viewer verification](unified-visibility/report.md)
+
 The editable master contains 260 building objects, 41 assigned Principled materials and 65 packed images including the HDR environment. All mesh objects have UVs. The master uses metres, and the archived repaired construction scene remains available for work on individual building parts. Premium furnishings retain the room and material grouping recovered from the shipped model. [Master audit](master-audit.json)
 
 ## Export and layout

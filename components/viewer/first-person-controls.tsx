@@ -15,7 +15,8 @@ export function fixedObstacles(floor:Floor):Wall[]{
 
 export function FirstPersonControls({floor,floorIndex,movement,motion,onNearby,onToggle,exploring,floors,onLevel}:{floors?:Floor[];onLevel?:(index:number)=>void;exploring:boolean;floor:Floor;floorIndex:number;movement:React.RefObject<Movement>;motion:DoorMotion;onNearby:(key:string|null)=>void;onToggle:(key:string)=>void}){
   const{camera,gl}=useThree();const keys=useRef(new Set<string>()),euler=useRef(new Euler(0,0,0,'YXZ'));
-  const drag=useRef<{x:number;y:number;distance:number}|null>(null),velocity=useRef(new Vector3()),nearby=useRef<string|null>(null),elapsed=useRef(0);
+  const drag=useRef<{id:number;x:number;y:number;distance:number}|null>(null),velocity=useRef(new Vector3()),nearby=useRef<string|null>(null),elapsed=useRef(0);
+  const walkTouch=useRef<{id:number;x:number;y:number}|null>(null);
   const callbacks=useRef({onNearby,onToggle});callbacks.current={onNearby,onToggle};
   const obstacles=useMemo(()=>floor.unified?[...floor.walls,...furnitureColliders(floor.furniture)]:fixedObstacles(floor),[floor]);
   const surfaces=useMemo(()=>[...(floor.surfaces||[]),...(floor.platforms||[]).filter(p=>!p.elevation)],[floor]);
@@ -31,11 +32,29 @@ export function FirstPersonControls({floor,floorIndex,movement,motion,onNearby,o
       if(exploring&&['w','a','s','d','arrowup','arrowdown','arrowleft','arrowright'].includes(key)){e.preventDefault();keys.current.add(key);}
     };
     const up=(e:KeyboardEvent)=>keys.current.delete(e.key.toLowerCase());
-    const clear=()=>{keys.current.clear();drag.current=null;velocity.current.set(0,0,0);Object.keys(movement.current).forEach(k=>movement.current[k as keyof Movement]=false);};
-    const start=(e:PointerEvent)=>{if(e.button!==0)return;canvas.focus({preventScroll:true});drag.current={x:e.clientX,y:e.clientY,distance:0};canvas.setPointerCapture(e.pointerId);};
-    const end=()=>{drag.current=null;};
+    const stopTouch=()=>{walkTouch.current=null;movement.current={forward:false,back:false,left:false,right:false};};
+    const clear=()=>{keys.current.clear();drag.current=null;stopTouch();velocity.current.set(0,0,0);};
+    const start=(e:PointerEvent)=>{
+      if(e.button!==0)return;
+      canvas.focus({preventScroll:true});
+      canvas.setPointerCapture(e.pointerId);
+      const bounds=canvas.getBoundingClientRect();
+      if(e.pointerType==='touch'&&canvas.closest('.viewer-shell.expanded')&&e.clientX<bounds.left+bounds.width/2){
+        walkTouch.current={id:e.pointerId,x:e.clientX,y:e.clientY};
+      }else drag.current={id:e.pointerId,x:e.clientX,y:e.clientY,distance:0};
+    };
+    const end=(e:PointerEvent)=>{
+      if(walkTouch.current?.id===e.pointerId)stopTouch();
+      if(drag.current?.id===e.pointerId)drag.current=null;
+    };
     const look=(e:PointerEvent)=>{
-      const locked=document.pointerLockElement===canvas,point=drag.current;if(!locked&&!point)return;
+      const touch=walkTouch.current;
+      if(touch?.id===e.pointerId){
+        const dx=e.clientX-touch.x,dy=e.clientY-touch.y;
+        movement.current={forward:dy < -12,back:dy>12,left:dx < -12,right:dx>12};
+        return;
+      }
+      const locked=document.pointerLockElement===canvas,point=drag.current;if(!locked&&point?.id!==e.pointerId)return;
       const dx=locked?e.movementX:e.clientX-point!.x,dy=locked?e.movementY:e.clientY-point!.y;
       if(point){point.x=e.clientX;point.y=e.clientY;point.distance+=Math.abs(dx)+Math.abs(dy);if(point.distance<5)return;}
       if(!looking.current)euler.current.setFromQuaternion(camera.quaternion);
