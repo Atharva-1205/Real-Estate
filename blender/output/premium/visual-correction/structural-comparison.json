@@ -1,0 +1,90 @@
+{
+  "gridMillimetres": 1,
+  "neighborCells": 1,
+  "groups": [
+    {
+      "group": "slab/0",
+      "originalCells": 8,
+      "rebuiltCells": 8,
+      "missing": 0,
+      "added": 0
+    },
+    {
+      "group": "wall/0",
+      "originalCells": 3781,
+      "rebuiltCells": 3781,
+      "missing": 0,
+      "added": 0
+    },
+    {
+      "group": "landing/0",
+      "originalCells": 16,
+      "rebuiltCells": 16,
+      "missing": 0,
+      "added": 0
+    },
+    {
+      "group": "landing/1",
+      "originalCells": 50,
+      "rebuiltCells": 50,
+      "missing": 0,
+      "added": 0
+    },
+    {
+      "group": "slab/1",
+      "originalCells": 50,
+      "rebuiltCells": 50,
+      "missing": 0,
+      "added": 0
+    },
+    {
+      "group": "wall/1",
+      "originalCells": 3959,
+      "rebuiltCells": 3959,
+      "missing": 0,
+      "added": 0
+    },
+    {
+      "group": "landing/2",
+      "originalCells": 50,
+      "rebuiltCells": 50,
+      "missing": 0,
+      "added": 0
+    },
+    {
+      "group": "slab/2",
+      "originalCells": 50,
+      "rebuiltCells": 50,
+      "missing": 0,
+      "added": 0
+    },
+    {
+      "group": "wall/2",
+      "originalCells": 3942,
+      "rebuiltCells": 3942,
+      "missing": 0,
+      "added": 0
+    },
+    {
+      "group": "roof/-1",
+      "originalCells": 276,
+      "rebuiltCells": 276,
+      "missing": 0,
+      "added": 0
+    },
+    {
+      "group": "stair/0",
+      "originalCells": 5445,
+      "rebuiltCells": 5445,
+      "missing": 0,
+      "added": 0
+    },
+    {
+      "group": "stair/1",
+      "originalCells": 5440,
+      "rebuiltCells": 5440,
+      "missing": 0,
+      "added": 0
+    }
+  ]
+}

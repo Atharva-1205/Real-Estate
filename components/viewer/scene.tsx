@@ -52,15 +52,17 @@ function Lighting({floor,mobile,walk}:{floor:Floor;mobile:boolean;walk:boolean})
   useEffect(()=>{gl.shadowMap.autoUpdate=false;gl.shadowMap.needsUpdate=true;return()=>{gl.shadowMap.autoUpdate=true;};},[gl,floor,walk,mobile]);
   const b=floor.bounds,cx=(b.minX+b.maxX)/2,cz=(b.minZ+b.maxZ)/2,span=Math.max(b.maxX-b.minX,b.maxZ-b.minZ);
   const window=[...(floor.windows||[])].sort((a,b)=>b.width*b.height-a.width*a.height)[0],sun=new Vector3(window?window.x-cx:8,0,window?window.z-cz:-10).normalize().multiplyScalar(18);
+  // Match the Blender sun orientation after the viewer's plan-axis reflection.
+  if(floor.unified)sun.set(-.543,.8214,-.1745).multiplyScalar(18);
   const target=useMemo(()=>{const object=new Object3D();object.position.set(cx,0,cz);return object;},[cx,cz]);
   const interior=walk&&floor.unified;
-  return <><Environment files={textureManifest.environment.hdr} environmentIntensity={walk?(floor.unified?.66:.35):.65}/>{walk&&<GardenBackdrop/>}
-    <ambientLight color={interior?'#ffe2c3':'white'} intensity={interior?.95:walk?.025:.18}/>
-    <primitive object={target}/><directionalLight position={[cx+sun.x,9,cz+sun.z]} target={target} intensity={interior?2:walk?3.2:2} color="#fff0d8" castShadow shadow-mapSize={[mobile?1024:2048,mobile?1024:2048]} shadow-camera-left={-span*.7} shadow-camera-right={span*.7} shadow-camera-top={span*.7} shadow-camera-bottom={-span*.7} shadow-camera-near={.1} shadow-camera-far={80} shadow-bias={-.00015} shadow-normalBias={.015} shadow-radius={3}/></>;
+  return <><Environment files={textureManifest.environment.hdr} environmentIntensity={walk?(floor.unified?.72:.35):.65}/>{walk&&<GardenBackdrop premium={!!floor.unified}/>}
+    <ambientLight color={interior?'#ffe2c3':'white'} intensity={interior?.39:walk?.025:.18}/>
+    <primitive object={target}/><directionalLight position={[cx+sun.x,floor.unified?sun.y:9,cz+sun.z]} target={target} intensity={interior?2:walk?3.2:2} color="#fff0d8" castShadow shadow-mapSize={[mobile?1024:2048,mobile?1024:2048]} shadow-camera-left={-span*.7} shadow-camera-right={span*.7} shadow-camera-top={span*.7} shadow-camera-bottom={-span*.7} shadow-camera-near={.1} shadow-camera-far={80} shadow-bias={-.00015} shadow-normalBias={.015} shadow-radius={3}/></>;
 }
 
-function GardenBackdrop(){
-  const texture=useLoader(TextureLoader,textureManifest.environment.background);
+function GardenBackdrop({premium}:{premium:boolean}){
+  const texture=useLoader(TextureLoader,premium?'/models/three-storey-house/garden-4k.jpg':textureManifest.environment.background);
   useMemo(()=>{texture.mapping=EquirectangularReflectionMapping;texture.colorSpace=SRGBColorSpace;},[texture]);
   return <primitive object={texture} attach="background"/>;
 }

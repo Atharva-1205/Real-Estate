@@ -9,7 +9,8 @@ const readPose=async folder=>JSON.parse(await fs.readFile(path.join(directory,fo
 const browserFolder=process.argv[2]||'browser';
 const pose=await readPose(browserFolder);
 assert.deepEqual(pose,await readPose('baseline'),'Camera/framing differs from the pose used to create the master');
-const views=['blender-living-0001.png',path.join(browserFolder,'browser-living.png')];
+const newReference=path.join(browserFolder,'blender-living-0001.png');
+const views=[await fs.access(path.join(directory,newReference)).then(()=>newReference,()=> 'blender-living-0001.png'),path.join(browserFolder,'browser-living.png')];
 const panels=[];
 for(const [i,file] of views.entries()){
   const input=path.join(directory,file);

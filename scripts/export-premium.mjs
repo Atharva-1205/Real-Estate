@@ -31,6 +31,8 @@ try {
   summary.structuralComparison = JSON.parse(await fs.readFile(layout, 'utf8'));
   await fs.mkdir(path.dirname(report), {recursive: true});
   await fs.writeFile(report, JSON.stringify(summary, null, 2));
+  const bounce=path.join(scratch,'interior-bounce.jpg');
+  if(await fs.access(bounce).then(()=>true,()=>false))await fs.copyFile(bounce,path.join(path.dirname(target),'interior-bounce.jpg'));
   await fs.rename(model, target);
 } finally {
   await fs.rm(scratch, {recursive: true, force: true});

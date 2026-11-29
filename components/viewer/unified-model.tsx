@@ -2,15 +2,18 @@
 import {useEffect,useMemo,useRef} from 'react';
 import {GLTFLoader} from 'three/examples/jsm/loaders/GLTFLoader.js';
 import {MeshoptDecoder} from 'three/examples/jsm/libs/meshopt_decoder.module.js';
+import {RectAreaLightUniformsLib} from 'three/examples/jsm/lights/RectAreaLightUniformsLib.js';
 import {textureLoader} from './asset-loaders';
 import {useFrame,useThree,useLoader} from '@react-three/fiber';
-import {BufferGeometry,Mesh,Plane,Vector3,Object3D,Group,PointLight,MeshPhysicalMaterial,Texture,type Material} from 'three';
+import {BufferGeometry,Mesh,Plane,Vector3,Object3D,Group,SpotLight,MeshPhysicalMaterial,MeshStandardMaterial,Texture,TextureLoader,SRGBColorSpace,type Material} from 'three';
 import type {Floor,ViewingMode} from '@/types/property';
 import {advanceDoor,doorKey} from '@/lib/doors.mjs';
 import type {DoorMotion,DoorTargets} from './architecture';
 
 function RoomLights({floor}:{floor:Floor}){
   const group=useRef<Group>(null);
+  const window=useMemo(()=>[...(floor.windows??[])].sort((a,b)=>b.width*b.height-a.width*a.height)[0],[floor]);
+  useMemo(()=>RectAreaLightUniformsLib.init(),[]);
   const last=useRef(new Vector3(Infinity,Infinity,Infinity));
   const lights=useMemo(()=>floor.rooms.map(room=>({room,distance:0})),[floor]);
   useEffect(()=>{last.current.set(Infinity,Infinity,Infinity);},[floor]);
@@ -19,17 +22,23 @@ function RoomLights({floor}:{floor:Floor}){
     last.current.copy(camera.position);
     for(const light of lights)light.distance=Math.hypot(light.room.x-camera.position.x,light.room.z-camera.position.z);
     lights.sort((a,b)=>a.distance-b.distance);
-    // Fade at the third-room boundary so replacing a distant fixture is continuous.
-    const cutoff=lights[2]?.distance??Infinity;
+    // Fade the overhead fixture at the boundary between its two nearest rooms.
+    const cutoff=lights[1]?.distance??Infinity;
     group.current.children.forEach((child,index)=>{
       const {room,distance}=lights[index];
-      const light=child as PointLight;
+      const light=child as SpotLight;
       light.position.set(room.x,(floor.elevation??0)+2.45,room.z);
-      light.intensity=6*Math.min(1,(cutoff-distance)/.8);
+      light.target.position.set(room.x,(floor.elevation??0),room.z);
+      light.target.updateMatrixWorld();
+      light.intensity=5*Math.min(1,(cutoff-distance)/.8);
     });
   });
-  return <group ref={group}>{lights.slice(0,2).map((_,i)=><pointLight key={i} intensity={0}
-    distance={7} decay={2} color="#fff0dc"/>)}</group>;
+  const centerX=(floor.bounds.minX+floor.bounds.maxX)/2,centerZ=(floor.bounds.minZ+floor.bounds.maxZ)/2;
+  const y=(floor.elevation??0)+(window?.sill??0)+(window?.height??0)/2;
+  return <><group ref={group}>{lights.slice(0,1).map((_,i)=><spotLight key={i} intensity={0} angle={1.32} penumbra={.85}
+    distance={7} decay={2} color="#fff0dc"/>)}</group>
+    {window&&<rectAreaLight position={[window.x,y,window.z]} width={window.width} height={window.height}
+      intensity={8} color="#fff0dc" onUpdate={light=>light.lookAt(centerX,y-.25,centerZ)}/>}</>;
 }
 
 type ModelMetadata={floorIndex?:number;role?:string};
@@ -50,6 +59,7 @@ function isVisibleInMode({floorIndex:objectFloor,role}:ModelMetadata,selectedFlo
   if(role==='landing'&&mode!=='plan')return true;
   if(role==='ceiling')return mode==='walk'&&objectFloor===selectedFloor;
   if(role==='site')return mode==='dollhouse'&&allFloors;
+  if(role==='landscape')return mode==='walk'||(mode==='dollhouse'&&allFloors&&showRoof);
   if(objectFloor===undefined)return true;
   if(objectFloor===-1)return mode!=='walk';
   if(mode==='walk')return objectFloor===selectedFloor;
@@ -80,8 +90,12 @@ function ceilingFaces(mesh:Mesh,height:number){
 
 export function UnifiedModel({url,floors,floorIndex,mode,allFloors,targets,motion,onToggle,showRoof}:{showRoof?:boolean;url:string;floors:Floor[];floorIndex:number;mode:ViewingMode;allFloors:boolean;targets:DoorTargets;motion:DoorMotion;onToggle:(key:string)=>void}){
   const {camera,gl}=useThree();
+  const bounce=useLoader(TextureLoader,'/models/three-storey-house/interior-bounce.jpg');
   const {scene:source}=useLoader(GLTFLoader,url,loader=>loader.setMeshoptDecoder(MeshoptDecoder).setKTX2Loader(textureLoader(gl)));
   const {scene,metadata,materials,ceilings,textures}=useMemo(()=>{
+    bounce.colorSpace=SRGBColorSpace;
+    bounce.flipY=false;
+    bounce.channel=1;
     const scene=source.clone(true);
     scene.updateMatrixWorld(true);
     const meshes:Mesh[]=[],ceilings:BufferGeometry[]=[];
@@ -123,6 +137,10 @@ export function UnifiedModel({url,floors,floorIndex,mode,allFloors,targets,motio
         if(!copy){
           copy=original.clone() as Material;
           cache.set(key,copy);
+          if(copy instanceof MeshStandardMaterial&&original.userData.indirectUV===1){
+            copy.lightMap=bounce;
+            copy.lightMapIntensity=.72;
+          }
           for(const texture of Object.values(copy))if(texture instanceof Texture)textures.add(texture);
           if(copy instanceof MeshPhysicalMaterial&&copy.transmission>0){
             copy.opacity=1;
@@ -141,12 +159,12 @@ export function UnifiedModel({url,floors,floorIndex,mode,allFloors,targets,motio
       texture.needsUpdate=true;
     }
     return {scene,metadata,materials:[...cache.values()],ceilings,textures};
-  },[source,gl,floors]);
+  },[source,gl,floors,bounce]);
   const diagnostics=useMemo(()=>new URLSearchParams(window.location.search).has('debug3d'),[]);
   const debugTime=useRef(0);
   useEffect(()=>{
     const scale=gl.transmissionResolutionScale;
-    gl.transmissionResolutionScale=.5;
+    gl.transmissionResolutionScale=matchMedia('(pointer:coarse)').matches?.5:.75;
     return ()=>{gl.transmissionResolutionScale=scale;materials.forEach(m=>m.dispose());ceilings.forEach(g=>g.dispose());};
   },[gl,materials,ceilings]);
   useEffect(()=>{

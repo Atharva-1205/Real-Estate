@@ -1,0 +1,1004 @@
+{
+  "roomFurniture": {
+    "Floor fixtures": [
+      {
+        "mesh": "Lever backplate",
+        "triangles": 124,
+        "materials": [
+          "burnished-bronze"
+        ]
+      },
+      {
+        "mesh": "Lever backplate.001",
+        "triangles": 124,
+        "materials": [
+          "burnished-bronze"
+        ]
+      },
+      {
+        "mesh": "Lever backplate.002",
+        "triangles": 124,
+        "materials": [
+          "burnished-bronze"
+        ]
+      },
+      {
+        "mesh": "Lever backplate.003",
+        "triangles": 124,
+        "materials": [
+          "burnished-bronze"
+        ]
+      },
+      {
+        "mesh": "Lever backplate.004",
+        "triangles": 124,
+        "materials": [
+          "burnished-bronze"
+        ]
+      },
+      {
+        "mesh": "Lever backplate.005",
+        "triangles": 124,
+        "materials": [
+          "burnished-bronze"
+        ]
+      },
+      {
+        "mesh": "L0  furniture burnished-bronze",
+        "triangles": 392,
+        "materials": [
+          "burnished-bronze"
+        ]
+      },
+      {
+        "mesh": "Lever backplate.006",
+        "triangles": 124,
+        "materials": [
+          "burnished-bronze"
+        ]
+      },
+      {
+        "mesh": "Lever backplate.007",
+        "triangles": 124,
+        "materials": [
+          "burnished-bronze"
+        ]
+      },
+      {
+        "mesh": "Lever backplate.008",
+        "triangles": 124,
+        "materials": [
+          "burnished-bronze"
+        ]
+      },
+      {
+        "mesh": "Lever backplate.009",
+        "triangles": 124,
+        "materials": [
+          "burnished-bronze"
+        ]
+      },
+      {
+        "mesh": "Lever backplate.010",
+        "triangles": 124,
+        "materials": [
+          "burnished-bronze"
+        ]
+      },
+      {
+        "mesh": "Lever backplate.011",
+        "triangles": 124,
+        "materials": [
+          "burnished-bronze"
+        ]
+      },
+      {
+        "mesh": "Lever backplate.012",
+        "triangles": 124,
+        "materials": [
+          "burnished-bronze"
+        ]
+      },
+      {
+        "mesh": "Lever backplate.013",
+        "triangles": 124,
+        "materials": [
+          "burnished-bronze"
+        ]
+      },
+      {
+        "mesh": "L1  furniture burnished-bronze",
+        "triangles": 392,
+        "materials": [
+          "burnished-bronze"
+        ]
+      },
+      {
+        "mesh": "Lever backplate.014",
+        "triangles": 124,
+        "materials": [
+          "burnished-bronze"
+        ]
+      },
+      {
+        "mesh": "Lever backplate.015",
+        "triangles": 124,
+        "materials": [
+          "burnished-bronze"
+        ]
+      },
+      {
+        "mesh": "Lever backplate.016",
+        "triangles": 124,
+        "materials": [
+          "burnished-bronze"
+        ]
+      },
+      {
+        "mesh": "Lever backplate.017",
+        "triangles": 124,
+        "materials": [
+          "burnished-bronze"
+        ]
+      },
+      {
+        "mesh": "Lever backplate.018",
+        "triangles": 124,
+        "materials": [
+          "burnished-bronze"
+        ]
+      },
+      {
+        "mesh": "Lever backplate.019",
+        "triangles": 124,
+        "materials": [
+          "burnished-bronze"
+        ]
+      },
+      {
+        "mesh": "Lever backplate.020",
+        "triangles": 124,
+        "materials": [
+          "burnished-bronze"
+        ]
+      },
+      {
+        "mesh": "Lever backplate.021",
+        "triangles": 124,
+        "materials": [
+          "burnished-bronze"
+        ]
+      },
+      {
+        "mesh": "L2  furniture burnished-bronze",
+        "triangles": 392,
+        "materials": [
+          "burnished-bronze"
+        ]
+      }
+    ],
+    "room10 | Hall": [
+      {
+        "mesh": "L0 room10 furniture burnished-bronze",
+        "triangles": 36,
+        "materials": [
+          "burnished-bronze"
+        ]
+      },
+      {
+        "mesh": "L0 room10 furniture flax-linen",
+        "triangles": 3120,
+        "materials": [
+          "flax-linen"
+        ]
+      }
+    ],
+    "room11 | Shower room": [
+      {
+        "mesh": "L0 room11 furniture Architectural clear glass",
+        "triangles": 24,
+        "materials": [
+          "Architectural clear glass"
+        ]
+      },
+      {
+        "mesh": "L0 room11 furniture Brushed nickel",
+        "triangles": 476,
+        "materials": [
+          "Brushed nickel"
+        ]
+      },
+      {
+        "mesh": "L0 room11 furniture burnished-bronze",
+        "triangles": 124,
+        "materials": [
+          "burnished-bronze"
+        ]
+      },
+      {
+        "mesh": "L0 room11 furniture ceramic",
+        "triangles": 1096,
+        "materials": [
+          "ceramic"
+        ]
+      },
+      {
+        "mesh": "L0 room11 furniture dark",
+        "triangles": 440,
+        "materials": [
+          "dark"
+        ]
+      },
+      {
+        "mesh": "L0 room11 furniture Ivory stoneware",
+        "triangles": 1078,
+        "materials": [
+          "Ivory stoneware"
+        ]
+      },
+      {
+        "mesh": "L0 room11 furniture metal",
+        "triangles": 380,
+        "materials": [
+          "metal"
+        ]
+      },
+      {
+        "mesh": "L0 room11 furniture oak",
+        "triangles": 220,
+        "materials": [
+          "oak"
+        ]
+      }
+    ],
+    "room12 | Office": [
+      {
+        "mesh": "L0 room12 furniture dark",
+        "triangles": 108,
+        "materials": [
+          "dark"
+        ]
+      },
+      {
+        "mesh": "L0 room12 furniture fabric",
+        "triangles": 216,
+        "materials": [
+          "fabric"
+        ]
+      },
+      {
+        "mesh": "L0 room12 furniture metal",
+        "triangles": 692,
+        "materials": [
+          "metal"
+        ]
+      },
+      {
+        "mesh": "L0 room12 furniture smoked-walnut",
+        "triangles": 108,
+        "materials": [
+          "smoked-walnut"
+        ]
+      }
+    ],
+    "room13 | Living and kitchen": [
+      {
+        "mesh": "L0 room13 furniture Brushed nickel",
+        "triangles": 1554,
+        "materials": [
+          "Brushed nickel"
+        ]
+      },
+      {
+        "mesh": "L0 room13 furniture burnished-bronze",
+        "triangles": 2212,
+        "materials": [
+          "burnished-bronze"
+        ]
+      },
+      {
+        "mesh": "L0 room13 furniture Cabinet lacquer",
+        "triangles": 3440,
+        "materials": [
+          "Cabinet lacquer"
+        ]
+      },
+      {
+        "mesh": "L0 room13 furniture calacatta",
+        "triangles": 224,
+        "materials": [
+          "calacatta"
+        ]
+      },
+      {
+        "mesh": "L0 room13 furniture dark",
+        "triangles": 2168,
+        "materials": [
+          "dark"
+        ]
+      },
+      {
+        "mesh": "L0 room13 furniture dining_chair_02",
+        "triangles": 22998,
+        "materials": [
+          "dining_chair_02",
+          "Sage hopsack upholstery"
+        ]
+      },
+      {
+        "mesh": "L0 room13 furniture flax-linen",
+        "triangles": 17760,
+        "materials": [
+          "flax-linen"
+        ]
+      },
+      {
+        "mesh": "L0 room13 furniture Forest pigment",
+        "triangles": 194,
+        "materials": [
+          "Forest pigment"
+        ]
+      },
+      {
+        "mesh": "L0 room13 furniture GlamVelvetSofa_feet",
+        "triangles": 648,
+        "materials": [
+          "GlamVelvetSofa_feet"
+        ]
+      },
+      {
+        "mesh": "L0 room13 furniture GlamVelvetSofa_legs",
+        "triangles": 306,
+        "materials": [
+          "GlamVelvetSofa_legs"
+        ]
+      },
+      {
+        "mesh": "L0 room13 furniture Ivory stoneware",
+        "triangles": 32,
+        "materials": [
+          "Ivory stoneware"
+        ]
+      },
+      {
+        "mesh": "L0 room13 furniture metal",
+        "triangles": 1136,
+        "materials": [
+          "metal"
+        ]
+      },
+      {
+        "mesh": "L0 room13 furniture modern_coffee_table_01",
+        "triangles": 4504,
+        "materials": [
+          "modern_coffee_table_01"
+        ]
+      },
+      {
+        "mesh": "L0 room13 furniture Ochre pigment",
+        "triangles": 2110,
+        "materials": [
+          "Ochre pigment"
+        ]
+      },
+      {
+        "mesh": "L0 room13 furniture Oxide pigment",
+        "triangles": 35,
+        "materials": [
+          "Oxide pigment"
+        ]
+      },
+      {
+        "mesh": "L0 room13 furniture potted_plant_04",
+        "triangles": 29669,
+        "materials": [
+          "potted_plant_04"
+        ]
+      },
+      {
+        "mesh": "L0 room13 furniture smoked-walnut",
+        "triangles": 1386,
+        "materials": [
+          "smoked-walnut"
+        ]
+      },
+      {
+        "mesh": "L0 room13 furniture stone",
+        "triangles": 76,
+        "materials": [
+          "stone"
+        ]
+      },
+      {
+        "mesh": "L0 room13 furniture trim",
+        "triangles": 216,
+        "materials": [
+          "trim"
+        ]
+      },
+      {
+        "mesh": "L0 room13 furniture wool-loop",
+        "triangles": 108,
+        "materials": [
+          "Bound wool flatweave | baked daylight"
+        ]
+      },
+      {
+        "mesh": "Living room | Sage hopsack upholstery",
+        "triangles": 12388,
+        "materials": [
+          "Sage hopsack upholstery"
+        ]
+      },
+      {
+        "mesh": "Living room | Linen welt cord",
+        "triangles": 3816,
+        "materials": [
+          "Linen welt cord"
+        ]
+      },
+      {
+        "mesh": "Living room | flax-linen",
+        "triangles": 1276,
+        "materials": [
+          "flax-linen"
+        ]
+      },
+      {
+        "mesh": "Living room | saddle-leather",
+        "triangles": 1276,
+        "materials": [
+          "saddle-leather"
+        ]
+      },
+      {
+        "mesh": "Living room | smoked-walnut",
+        "triangles": 11508,
+        "materials": [
+          "smoked-walnut"
+        ]
+      },
+      {
+        "mesh": "Living room | burnished-bronze",
+        "triangles": 2904,
+        "materials": [
+          "burnished-bronze"
+        ]
+      },
+      {
+        "mesh": "Living room | calacatta",
+        "triangles": 2292,
+        "materials": [
+          "calacatta"
+        ]
+      },
+      {
+        "mesh": "Living room | Reactive celadon glaze",
+        "triangles": 2492,
+        "materials": [
+          "Reactive celadon glaze"
+        ]
+      },
+      {
+        "mesh": "Living room | Pleated parchment",
+        "triangles": 5368,
+        "materials": [
+          "Pleated parchment"
+        ]
+      },
+      {
+        "mesh": "Living room | Opal glass",
+        "triangles": 1144,
+        "materials": [
+          "Opal glass"
+        ]
+      }
+    ],
+    "room72 | Bathroom": [
+      {
+        "mesh": "L1 room72 furniture Architectural clear glass",
+        "triangles": 24,
+        "materials": [
+          "Architectural clear glass"
+        ]
+      },
+      {
+        "mesh": "L1 room72 furniture Brushed nickel",
+        "triangles": 476,
+        "materials": [
+          "Brushed nickel"
+        ]
+      },
+      {
+        "mesh": "L1 room72 furniture burnished-bronze",
+        "triangles": 124,
+        "materials": [
+          "burnished-bronze"
+        ]
+      },
+      {
+        "mesh": "L1 room72 furniture ceramic",
+        "triangles": 1096,
+        "materials": [
+          "ceramic"
+        ]
+      },
+      {
+        "mesh": "L1 room72 furniture dark",
+        "triangles": 440,
+        "materials": [
+          "dark"
+        ]
+      },
+      {
+        "mesh": "L1 room72 furniture Ivory stoneware",
+        "triangles": 1078,
+        "materials": [
+          "Ivory stoneware"
+        ]
+      },
+      {
+        "mesh": "L1 room72 furniture metal",
+        "triangles": 380,
+        "materials": [
+          "metal"
+        ]
+      },
+      {
+        "mesh": "L1 room72 furniture oak",
+        "triangles": 220,
+        "materials": [
+          "oak"
+        ]
+      }
+    ],
+    "room73 | Bathroom": [
+      {
+        "mesh": "L1 room73 furniture Architectural clear glass",
+        "triangles": 24,
+        "materials": [
+          "Architectural clear glass"
+        ]
+      },
+      {
+        "mesh": "L1 room73 furniture Brushed nickel",
+        "triangles": 476,
+        "materials": [
+          "Brushed nickel"
+        ]
+      },
+      {
+        "mesh": "L1 room73 furniture burnished-bronze",
+        "triangles": 124,
+        "materials": [
+          "burnished-bronze"
+        ]
+      },
+      {
+        "mesh": "L1 room73 furniture ceramic",
+        "triangles": 1096,
+        "materials": [
+          "ceramic"
+        ]
+      },
+      {
+        "mesh": "L1 room73 furniture dark",
+        "triangles": 440,
+        "materials": [
+          "dark"
+        ]
+      },
+      {
+        "mesh": "L1 room73 furniture Ivory stoneware",
+        "triangles": 1078,
+        "materials": [
+          "Ivory stoneware"
+        ]
+      },
+      {
+        "mesh": "L1 room73 furniture metal",
+        "triangles": 380,
+        "materials": [
+          "metal"
+        ]
+      },
+      {
+        "mesh": "L1 room73 furniture oak",
+        "triangles": 220,
+        "materials": [
+          "oak"
+        ]
+      }
+    ],
+    "room74 | Main bedroom": [
+      {
+        "mesh": "L1 room74 furniture burnished-bronze",
+        "triangles": 948,
+        "materials": [
+          "burnished-bronze"
+        ]
+      },
+      {
+        "mesh": "L1 room74 furniture flax-linen",
+        "triangles": 23696,
+        "materials": [
+          "flax-linen"
+        ]
+      },
+      {
+        "mesh": "L1 room74 furniture metal",
+        "triangles": 864,
+        "materials": [
+          "metal"
+        ]
+      },
+      {
+        "mesh": "L1 room74 furniture moss-boucle",
+        "triangles": 4532,
+        "materials": [
+          "moss-boucle"
+        ]
+      },
+      {
+        "mesh": "L1 room74 furniture oak",
+        "triangles": 216,
+        "materials": [
+          "oak"
+        ]
+      },
+      {
+        "mesh": "L1 room74 furniture potted_plant_04",
+        "triangles": 29669,
+        "materials": [
+          "potted_plant_04"
+        ]
+      },
+      {
+        "mesh": "L1 room74 furniture saddle-leather",
+        "triangles": 108,
+        "materials": [
+          "saddle-leather"
+        ]
+      },
+      {
+        "mesh": "L1 room74 furniture smoked-walnut",
+        "triangles": 1404,
+        "materials": [
+          "smoked-walnut"
+        ]
+      },
+      {
+        "mesh": "L1 room74 furniture stone",
+        "triangles": 76,
+        "materials": [
+          "stone"
+        ]
+      },
+      {
+        "mesh": "L1 room74 furniture wool-loop",
+        "triangles": 108,
+        "materials": [
+          "wool-loop"
+        ]
+      }
+    ],
+    "room75 | Bedroom": [
+      {
+        "mesh": "L1 room75 furniture burnished-bronze",
+        "triangles": 796,
+        "materials": [
+          "burnished-bronze"
+        ]
+      },
+      {
+        "mesh": "L1 room75 furniture flax-linen",
+        "triangles": 23696,
+        "materials": [
+          "flax-linen"
+        ]
+      },
+      {
+        "mesh": "L1 room75 furniture metal",
+        "triangles": 864,
+        "materials": [
+          "metal"
+        ]
+      },
+      {
+        "mesh": "L1 room75 furniture moss-boucle",
+        "triangles": 4532,
+        "materials": [
+          "moss-boucle"
+        ]
+      },
+      {
+        "mesh": "L1 room75 furniture oak",
+        "triangles": 216,
+        "materials": [
+          "oak"
+        ]
+      },
+      {
+        "mesh": "L1 room75 furniture potted_plant_04",
+        "triangles": 29669,
+        "materials": [
+          "potted_plant_04"
+        ]
+      },
+      {
+        "mesh": "L1 room75 furniture saddle-leather",
+        "triangles": 108,
+        "materials": [
+          "saddle-leather"
+        ]
+      },
+      {
+        "mesh": "L1 room75 furniture smoked-walnut",
+        "triangles": 1188,
+        "materials": [
+          "smoked-walnut"
+        ]
+      },
+      {
+        "mesh": "L1 room75 furniture stone",
+        "triangles": 76,
+        "materials": [
+          "stone"
+        ]
+      },
+      {
+        "mesh": "L1 room75 furniture wool-loop",
+        "triangles": 108,
+        "materials": [
+          "wool-loop"
+        ]
+      }
+    ],
+    "room113 | Bathroom": [
+      {
+        "mesh": "L2 room113 furniture Architectural clear glass",
+        "triangles": 24,
+        "materials": [
+          "Architectural clear glass"
+        ]
+      },
+      {
+        "mesh": "L2 room113 furniture Brushed nickel",
+        "triangles": 476,
+        "materials": [
+          "Brushed nickel"
+        ]
+      },
+      {
+        "mesh": "L2 room113 furniture burnished-bronze",
+        "triangles": 124,
+        "materials": [
+          "burnished-bronze"
+        ]
+      },
+      {
+        "mesh": "L2 room113 furniture ceramic",
+        "triangles": 1096,
+        "materials": [
+          "ceramic"
+        ]
+      },
+      {
+        "mesh": "L2 room113 furniture dark",
+        "triangles": 440,
+        "materials": [
+          "dark"
+        ]
+      },
+      {
+        "mesh": "L2 room113 furniture Ivory stoneware",
+        "triangles": 1078,
+        "materials": [
+          "Ivory stoneware"
+        ]
+      },
+      {
+        "mesh": "L2 room113 furniture metal",
+        "triangles": 380,
+        "materials": [
+          "metal"
+        ]
+      },
+      {
+        "mesh": "L2 room113 furniture oak",
+        "triangles": 220,
+        "materials": [
+          "oak"
+        ]
+      }
+    ],
+    "room114 | Study": [
+      {
+        "mesh": "L2 room114 furniture dark",
+        "triangles": 108,
+        "materials": [
+          "dark"
+        ]
+      },
+      {
+        "mesh": "L2 room114 furniture fabric",
+        "triangles": 216,
+        "materials": [
+          "fabric"
+        ]
+      },
+      {
+        "mesh": "L2 room114 furniture metal",
+        "triangles": 692,
+        "materials": [
+          "metal"
+        ]
+      },
+      {
+        "mesh": "L2 room114 furniture smoked-walnut",
+        "triangles": 108,
+        "materials": [
+          "smoked-walnut"
+        ]
+      }
+    ],
+    "room115 | Bedroom": [
+      {
+        "mesh": "L2 room115 furniture burnished-bronze",
+        "triangles": 948,
+        "materials": [
+          "burnished-bronze"
+        ]
+      },
+      {
+        "mesh": "L2 room115 furniture flax-linen",
+        "triangles": 23696,
+        "materials": [
+          "flax-linen"
+        ]
+      },
+      {
+        "mesh": "L2 room115 furniture metal",
+        "triangles": 864,
+        "materials": [
+          "metal"
+        ]
+      },
+      {
+        "mesh": "L2 room115 furniture moss-boucle",
+        "triangles": 4532,
+        "materials": [
+          "moss-boucle"
+        ]
+      },
+      {
+        "mesh": "L2 room115 furniture oak",
+        "triangles": 216,
+        "materials": [
+          "oak"
+        ]
+      },
+      {
+        "mesh": "L2 room115 furniture potted_plant_04",
+        "triangles": 29669,
+        "materials": [
+          "potted_plant_04"
+        ]
+      },
+      {
+        "mesh": "L2 room115 furniture saddle-leather",
+        "triangles": 108,
+        "materials": [
+          "saddle-leather"
+        ]
+      },
+      {
+        "mesh": "L2 room115 furniture smoked-walnut",
+        "triangles": 1404,
+        "materials": [
+          "smoked-walnut"
+        ]
+      },
+      {
+        "mesh": "L2 room115 furniture stone",
+        "triangles": 76,
+        "materials": [
+          "stone"
+        ]
+      },
+      {
+        "mesh": "L2 room115 furniture wool-loop",
+        "triangles": 108,
+        "materials": [
+          "wool-loop"
+        ]
+      }
+    ],
+    "room116 | Bedroom": [
+      {
+        "mesh": "L2 room116 furniture burnished-bronze",
+        "triangles": 948,
+        "materials": [
+          "burnished-bronze"
+        ]
+      },
+      {
+        "mesh": "L2 room116 furniture flax-linen",
+        "triangles": 23696,
+        "materials": [
+          "flax-linen"
+        ]
+      },
+      {
+        "mesh": "L2 room116 furniture metal",
+        "triangles": 864,
+        "materials": [
+          "metal"
+        ]
+      },
+      {
+        "mesh": "L2 room116 furniture moss-boucle",
+        "triangles": 4532,
+        "materials": [
+          "moss-boucle"
+        ]
+      },
+      {
+        "mesh": "L2 room116 furniture oak",
+        "triangles": 216,
+        "materials": [
+          "oak"
+        ]
+      },
+      {
+        "mesh": "L2 room116 furniture potted_plant_04",
+        "triangles": 29669,
+        "materials": [
+          "potted_plant_04"
+        ]
+      },
+      {
+        "mesh": "L2 room116 furniture saddle-leather",
+        "triangles": 108,
+        "materials": [
+          "saddle-leather"
+        ]
+      },
+      {
+        "mesh": "L2 room116 furniture smoked-walnut",
+        "triangles": 1404,
+        "materials": [
+          "smoked-walnut"
+        ]
+      },
+      {
+        "mesh": "L2 room116 furniture stone",
+        "triangles": 76,
+        "materials": [
+          "stone"
+        ]
+      },
+      {
+        "mesh": "L2 room116 furniture wool-loop",
+        "triangles": 108,
+        "materials": [
+          "wool-loop"
+        ]
+      }
+    ]
+  },
+  "sceneUnits": "METRIC",
+  "packedImages": 72,
+  "externalImages": [],
+  "camera": "Matched living room",
+  "stairConnections": [
+    [
+      0,
+      1
+    ],
+    [
+      1,
+      2
+    ]
+  ]
+}

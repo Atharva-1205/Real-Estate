@@ -6,7 +6,7 @@ This model reconstructs the selected Three-story house from its Simple House Pla
 
 ### Current premium browser model
 
-The editable source for the three-storey property is `output/discover_estates_premium.blend`. It contains packed image textures, Principled materials, two stair flights, twelve animated-door pivots, fourteen room groups, a daylight rig and a matched walkthrough camera. The geometry was recovered from the shipped premium GLB. Meshes retain the floor, room and material batches of that export. The repaired pre-premium master beside it retains the earlier individually authored construction parts.
+The editable source for the three-storey property is `output/discover_estates_premium.blend`. It contains packed image textures, Principled materials, two stair flights, twelve animated-door pivots, fourteen room groups, a daylight rig and a matched walkthrough camera. The geometry was recovered from the shipped premium GLB. Meshes retain the floor, room and material batches of that export. The living-room upholstery, joinery, lighting bakes and exterior planting are editable in this master.
 
 From the repository root, using Node 24 and Blender 4.5.9 LTS:
 
@@ -15,14 +15,14 @@ npm ci --prefix blender/tools --ignore-scripts
 npm run export:premium
 ```
 
-The command checks `BLENDER_BIN`, the local portable Blender installation under `.sites-runtime/blender-4.5.9-windows-x64`, and then the system PATH. It exports the `Premium building` collection into a temporary GLB, preserves the embedded KTX2 mip chains for unchanged PNGs, and encodes edited textures with Basis Universal. The bundled Windows encoder is used by default. Set `BASISU_PATH` for another platform. The tooling lockfile pins the exporter dependencies separately from the website.
+The command checks `BLENDER_BIN`, the local portable Blender installation under `.sites-runtime/blender-4.5.9-windows-x64`, and then the system PATH. It exports the `Premium building` collection into a temporary GLB, preserves the embedded KTX2 mip chains for unchanged PNGs, and encodes new colour maps as WebP with lossless WebP for new data maps. The UV1 indoor diffuse-bounce JPEG is exported beside the GLB from the packed master. Set `BASISU_PATH` to an available Basis Universal encoder to opt into KTX2 for edited textures. The tooling lockfile pins the exporter dependencies separately from the website.
 
 The exporter validates room IDs, stair connections, normals, UV sets, floor AO, scene bounds and structural vertex positions before replacing the viewer GLB. To export to an alternate file, run `node scripts/export-premium.mjs <output.glb> <report.json>`. Content-addressed originals in `assets/premium-ktx2/` allow unchanged maps to bypass a second lossy compression. Packed PNGs in the master remain editable.
 
 To reproduce the matched render, run the following command. The preview script applies the viewer's initial closed-door state in memory and enables adaptive Cycles sampling.
 
 ```powershell
-blender -b blender/output/discover_estates_premium.blend --python-exit-code 1 -P blender/scripts/render_premium.py -o '//premium/blender-living-' -F PNG -f 1
+blender -b blender/output/discover_estates_premium.blend --python-exit-code 1 -P blender/scripts/render_premium.py -o '//premium/visual-correction/blender-living-' -F PNG -f 1
 ```
 
 The capture uses the guided living-room camera, a 60-degree vertical field of view and the recorded canvas dimensions. The compositor mirrors the image horizontally to match the browser's reflected plan axis. The Blender lighting rig stays out of the GLB. Current comparison images, timings and verification evidence are in `output/premium/`.
@@ -31,11 +31,11 @@ For the browser half, run `npm run build` and start the static server with `node
 
 ```powershell
 $env:VIEWER_ORIGIN = 'http://127.0.0.1:3002'
-$env:CHECK_OUTPUT = 'blender/output/premium/unified-visibility'
+$env:CHECK_OUTPUT = 'blender/output/premium/visual-correction'
 node scripts/check-premium-appearance.mjs
-node scripts/check-unified-browser.mjs
+node scripts/check-viewer-fullscreen.mjs
 node scripts/check-unified-stairs.mjs
-node blender/tools/compare-renders.mjs unified-visibility
+node blender/tools/compare-renders.mjs visual-correction
 ```
 
 The comparison checks the captured camera pose and image dimensions before composing the two full-resolution frames. The Chrome checks use the repository's Windows Chrome setup. [Performance and visual report](output/premium/report.md)
@@ -75,7 +75,7 @@ Existing PBR maps are used for wood, plaster, stone and fabric. Brick and white 
 
 The three-storey catalogue entry points to the optimized complete-building GLB. Walking keeps the connected shell, stairs and landings visible, and displays furnishings on the active floor. Stair height and floor changes follow the continuous source-aligned flights; guarded side entry and abrupt drops are rejected. Floor isolation keeps the staircase core and upper landings. Dollhouse exposes the floors with wall cutaways; Show roof displays the complete exterior. Floor-plan mode clips above the selected level. Existing room selection, door controls, routes and catalogue remain.
 
-Browser checks: `node scripts/check-unified-browser.mjs` and `node scripts/check-unified-stairs.mjs`, with `CHECK_OUTPUT` set to a writable directory and the existing local dev server at port 3000. The stair test uses mouse and keyboard controls to ascend both flights and descend back to ground. The broader check exercises all 14 rooms, three floors, dollhouse, roof and plan modes.
+Browser checks: `node scripts/check-viewer-fullscreen.mjs` and `node scripts/check-unified-stairs.mjs`, with `CHECK_OUTPUT` set to a writable directory and the existing local dev server at port 3000. The stair test uses mouse and keyboard controls to ascend both flights and descend back to ground. The broader check exercises all 14 rooms, three floors, dollhouse, roof and plan modes.
 
 ## Deliverables and evidence
 

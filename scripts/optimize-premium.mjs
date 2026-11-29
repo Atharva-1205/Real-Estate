@@ -10,7 +10,7 @@ import {fileURLToPath} from 'node:url';
 const repo=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const require=createRequire(path.join(repo,'blender/tools/package.json'));
 const {NodeIO,getBounds}=require('@gltf-transform/core');
-const {ALL_EXTENSIONS,KHRTextureBasisu}=require('@gltf-transform/extensions');
+const {ALL_EXTENSIONS,KHRTextureBasisu,EXTTextureWebP}=require('@gltf-transform/extensions');
 const {dedup,weld,meshopt}=require('@gltf-transform/functions');
 const {MeshoptEncoder,MeshoptDecoder}=require('meshoptimizer');
 const sharp=require('sharp');
@@ -22,7 +22,7 @@ const doc=await io.read(raw),scene=doc.getRoot().listScenes()[0],before=getBound
 const mats=doc.getRoot().listMaterials();
 doc.createExtension(KHRTextureBasisu).setRequired(true);
 const tmp=await fs.mkdtemp(path.join(os.tmpdir(),'estate-textures-'));
-const encoder=process.env.BASISU_PATH||path.join(repo,'blender/tools/node_modules/basisu/bin/win/x64/basisu.exe');
+const encoder=process.env.BASISU_PATH;
 try {
   let index=0;
   for(const t of doc.getRoot().listTextures()){
@@ -37,7 +37,15 @@ try {
     }
     const color=mats.some(m=>m.getBaseColorTexture()===t||m.getEmissiveTexture()===t);
     const normal=mats.some(m=>m.getNormalTexture()===t);
-    const max=color?1536:normal?512:512;
+    const max=color?1536:t.getName().includes('Room contact')?1024:512;
+    if(!encoder){
+      doc.createExtension(EXTTextureWebP).setRequired(true);
+      const pixels=sharp(t.getImage()).resize({width:max,height:max,fit:'inside',withoutEnlargement:true});
+      t.setImage(await pixels.webp(color?{quality:92,effort:5}:{lossless:true,effort:5}).toBuffer())
+        .setMimeType('image/webp').setURI('');
+      console.log('WebP',t.getName());
+      continue;
+    }
     const source=path.join(tmp,index+'.png'),target=path.join(tmp,index+'.ktx2');
     await sharp(t.getImage()).resize({width:max,height:max,fit:'inside',withoutEnlargement:true}).png().toFile(source);
     const args=['-ktx2','-file',source,'-output_file',target,'-mipmap','-max_threads','3'];

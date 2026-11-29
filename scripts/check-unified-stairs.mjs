@@ -8,8 +8,16 @@ const page=await browser.newPage({viewport:{width:1000,height:800}});page.setDef
 try{
  await page.goto(base+'/property/three-storey-house/?debug3d',{waitUntil:'domcontentloaded'});
  const canvas=page.locator('canvas');await canvas.waitFor();await page.waitForFunction(()=>document.querySelector('canvas')?.dataset.unifiedModel==='true');
- await page.getByRole('button',{name:'Enter fullscreen',exact:true}).click();await page.getByLabel('Navigate to room',{exact:true}).selectOption('room10');await page.waitForTimeout(900);
- await page.getByRole('button',{name:'Explore freely',exact:true}).click();
+ await page.getByRole('button',{name:'Floor plan',exact:true}).click();
+ await page.waitForFunction(()=>document.querySelector('[aria-label="Viewing mode"] button:last-child')?.getAttribute('aria-pressed')==='true'&&getComputedStyle(document.querySelector('.view-curtain')).opacity==='0');
+ await canvas.scrollIntoViewIfNeeded();
+ const box=await canvas.boundingBox();
+ const plan=JSON.parse(fs.readFileSync('public/plans/three-storey-house.json','utf8')).floors[0];
+ const hall=plan.rooms.find(r=>r.id==='room10'),b=plan.bounds;
+ const zoom=Math.min(box.width,box.height)/(Math.max(b.maxX-b.minX,b.maxZ-b.minZ)+3);
+ await page.mouse.click(box.x+box.width/2+(hall.x-(b.minX+b.maxX)/2)*zoom,box.y+box.height/2+(hall.z-(b.minZ+b.maxZ)/2)*zoom);
+ await page.waitForFunction(()=>document.querySelector('[aria-label="Viewing mode"] button')?.getAttribute('aria-pressed')==='true'&&getComputedStyle(document.querySelector('.view-curtain')).opacity==='0');
+ await page.getByRole('button',{name:'Enter fullscreen',exact:true}).click();
  const state=()=>canvas.evaluate(c=>({p:JSON.parse(c.dataset.camera),q:JSON.parse(c.dataset.quaternion),level:+c.dataset.activeLevel}));
  const trace=[];
  async function face(x,z){
